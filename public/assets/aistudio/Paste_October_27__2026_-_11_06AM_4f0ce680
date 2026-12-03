@@ -1,0 +1,724 @@
+Redesign the existing website for **Robust HRM Services Pvt Ltd** using the first reference screenshot as the visual design inspiration and the second reference screenshot as the source of truth for all website information. Build a premium, modern, highly attractive, fully responsive corporate website using **React.js, Tailwind CSS, and shadcn/ui**, suitable for a professional HRM, workforce management, recruitment, and staffing solutions company.
+
+**Critical requirement:** The first screenshot represents the target design and visual style. The second screenshot contains the actual company information, services, content, client logos, and business identity that must be preserved. Recreate the visual hierarchy, premium layout, warm off-white backgrounds, orange accents, strong typography, image-led sections, elegant cards, dark consultation banner, client logo strip, and polished corporate aesthetic of the first screenshot, while retaining the identity and information of Robust HRM Services Pvt Ltd from the second screenshot. Do not copy the electrical services business content from the first screenshot.
+
+The final website should look like a professionally designed, high-end corporate website from a premium ThemeForest template, not a generic AI-generated landing page. It should be visually rich, trustworthy, conversion-focused, and polished on desktop, tablet, and mobile. Use the first screenshot as the primary reference for the overall appearance and the second screenshot as the authoritative content reference.
+
+## 2. Design System
+
+### Color palette
+
+Use a refined corporate palette inspired by the first reference design, adapted to the staffing and HR services industry.
+
+- **Primary orange:** `#F36B21` — buttons, highlights, icons, active navigation, and important calls to action.
+- **Deep charcoal:** `#171717` — headings, dark banners, footer, and high-contrast sections.
+- **Warm off-white:** `#F7F5EF` — hero backgrounds, alternating sections, and subtle textured surfaces.
+- **Pure white:** `#FFFFFF` — cards, navigation, and clean content areas.
+- **Body text:** `#343434` — paragraphs and descriptive content.
+- **Muted gray:** `#777777` — secondary text, captions, and metadata.
+- **Soft border:** `#E8E4DC` — card borders, separators, and subtle outlines.
+- **Light orange:** `#FFF0E5` — icon backgrounds, highlighted cards, and small accent surfaces.
+- **Deep navy:** `#162B3A` — optional supporting accent for logistics and industrial staffing imagery.
+- **Success green:** `#2F8B62` — optional subtle accent for workforce quality, reliability, and achievement indicators.
+
+Do not use the original screenshot's dominant pale cyan background or purple headings. Replace them with the sophisticated warm-white, black, and orange visual identity of the first reference.
+
+### Typography
+
+Use Google Fonts such as **Plus Jakarta Sans** for the primary interface and **Poppins** for headings if appropriate. Use a consistent typography system throughout the site.
+
+- H1: 52–64px desktop, 36–44px tablet, 32–36px mobile; weight 700–800; tight line-height.
+- H2: 36–42px desktop, 28–32px mobile; weight 700; line-height 1.15.
+- H3: 19–23px; weight 650–700.
+- Body: 14–16px; weight 400; line-height 1.7.
+- Small descriptions: 12–14px; weight 400.
+- Eyebrow labels: 10–12px; weight 700; uppercase; subtle letter spacing.
+- Navigation: 12–13px desktop; weight 600.
+- Buttons: 12–14px; weight 700.
+
+Use uppercase headings sparingly for section labels, and use orange to emphasize selected words in major headings. Maintain excellent contrast and avoid excessively small text.
+
+### Spacing and layout rules
+
+- Use a centered content container with a maximum width of 1240px.
+- Desktop horizontal padding: 36–48px.
+- Tablet horizontal padding: 24px.
+- Mobile horizontal padding: 16–20px.
+- Use a 12-column desktop grid and consistent alignment between sections.
+- Main section spacing: 80–110px desktop, 56–72px tablet, 40–56px mobile.
+- Card grid gaps: 16–24px desktop and 12–16px mobile.
+- Hero section: approximately 520–620px high on desktop, depending on the image and consultation panel.
+- Navbar: approximately 76–84px high on desktop and 68–72px on mobile.
+- Use generous whitespace and clear visual hierarchy without making the website feel empty.
+- Breakpoints: 640px, 768px, 1024px, and 1280px.
+- All sections must align to the same container width, except full-width image bands and background treatments.
+
+### Borders and radius
+
+- Buttons: 3–5px border radius for the clean, premium style of the first reference.
+- Cards: 4–8px radius.
+- Input fields: 3–5px radius.
+- Image collages: 2–4px radius.
+- Use thin, warm-gray borders.
+- Avoid excessive pill-shaped cards, oversized rounded corners, or bubbly SaaS styling.
+
+### Shadows and effects
+
+- Cards: subtle shadow such as `0 4px 18px rgba(25, 25, 25, 0.05)`.
+- Floating consultation panels: `0 12px 35px rgba(0, 0, 0, 0.12)`.
+- Navigation: minimal shadow or a thin bottom border.
+- Buttons: slightly darker orange on hover with a 150–220ms transition.
+- Images: use intentional crops, balanced contrast, and consistent aspect ratios.
+- Use subtle background grid textures or very faint geometric patterns where appropriate.
+- Keep the design elegant and restrained. Do not add excessive gradients, glassmorphism, neon colors, or decorative animations.
+
+## 3. Page Structure
+
+Build the entire website as a complete, cohesive corporate website. Preserve all important information from the original Robust HRM Services Pvt Ltd website while transforming its layout and presentation.
+
+### Section 1: Premium Navbar
+
+Create a white, horizontal navbar inspired by the first reference screenshot.
+
+**Left side:**
+- Company logo featuring the existing Robust HRM Services Pvt Ltd brand identity.
+- If the original logo asset is available, reuse it. Otherwise, create a clean typographic logo reading "ROBUST HRM" with "SERVICES PVT LTD" as a smaller subtitle. Do not invent an unrelated brand identity.
+
+**Center navigation:**
+- Home
+- About Us
+- Services
+- Why Choose Us
+- Our Clients
+- Contact
+
+**Right side:**
+- An orange "GET A QUOTE" button.
+- A phone icon and the existing company phone number, if available in the project assets or original website content.
+- A small search icon only if it fits the design.
+
+Use compact spacing and understated navigation styling. Highlight the active section with orange. Make the navbar sticky on scroll, without obscuring section headings.
+
+On mobile, show the logo and a functional hamburger menu. The menu should open a clean dropdown or slide-out navigation panel.
+
+### Section 2: Hero — Corporate Workforce Solutions
+
+Recreate the overall composition of the first reference's hero section: a split layout with bold text on the left and a compelling full-height industrial workforce photograph on the right.
+
+**Left column:**
+- Small trust badge: "RELIABLE WORKFORCE SOLUTIONS".
+- Main heading using the following copy:
+
+  "ROBUST HRM SERVICES"
+
+  "RELIABLE WORKFORCE"
+
+  "AND STAFFING SOLUTIONS."
+
+- Highlight "WORKFORCE" or "STAFFING SOLUTIONS" in orange.
+- Supporting paragraph explaining that Robust HRM Services Pvt Ltd delivers workforce management, staffing, recruitment, and related business support services. Keep the description consistent with the actual service information in the second screenshot.
+- Primary orange button: "EXPLORE OUR SERVICES".
+- Secondary text link: "ABOUT OUR COMPANY", with a small circular play or arrow icon if appropriate.
+
+**Right column:**
+- A high-quality photograph of an Indian industrial worker, warehouse professional, staffing team, or logistics employee in a real workplace.
+- Use a large rectangular image with natural lighting and a premium editorial appearance.
+- Add a small orange geometric accent overlapping the image.
+- Optionally include a compact floating badge reading "PEOPLE. PERFORMANCE. PROGRESS.".
+
+**Composition:**
+- Use an approximately 45/55 split on desktop.
+- Use a warm off-white background with a subtle grid texture.
+- Align the hero text vertically with the image.
+- Ensure the headline remains readable and visually dominant.
+- On mobile, stack the text and image with the text first.
+
+Do not use electrician photographs, electrical tools, wiring, or electrical-service language.
+
+### Section 3: Workforce Consultation / Lead Generation Banner
+
+Create a dark consultation panel overlapping the lower edge of the hero, inspired by the black consultation form in the first reference.
+
+Use a near-black background with a subtle technical line pattern or geometric texture.
+
+**Heading:** "LET'S BUILD YOUR WORKFORCE"
+
+**Supporting text:** "Tell us what your business needs. Our team will help you find the right workforce solution."
+
+Create a compact form with:
+- Full Name
+- Work Email
+- Phone Number
+- Service Required dropdown
+- Message
+
+Use an orange "REQUEST A CONSULTATION" button with a right-arrow icon.
+
+The Service Required dropdown should reflect the actual service categories from the original website. Do not invent highly specific services if they are not present in the source.
+
+Form requirements:
+- Clear labels or accessible placeholder text.
+- Required-field validation.
+- Email and phone validation.
+- Functional submission handling.
+- Display a success message after a successful submission.
+- If no backend exists, use a clearly implemented demo submission state rather than pretending a real inquiry has been sent.
+
+On desktop, arrange the fields in a compact grid with the button visually prominent. On mobile, stack all fields vertically.
+
+### Section 4: Why Choose Us — Commitment to Excellence
+
+Create a white section with a small eyebrow label:
+
+"WHY CHOOSE US"
+
+Main heading:
+
+"WAVERING COMMITMENT TO EXCELLENCE"
+
+Correct this to the natural brand message **"UNWAVERING COMMITMENT TO EXCELLENCE."** Use orange to highlight "EXCELLENCE."
+
+Preserve the key themes from the second screenshot's existing "WHY CHOOSE US" content and present them as four attractive feature cards.
+
+Use the following four cards based on the source content:
+
+1. **Industry Expertise** — Highlight knowledge of industry requirements and workforce needs.
+2. **Tailored Solutions** — Explain that solutions are aligned with client-specific staffing and operational requirements.
+3. **Commitment to Quality** — Emphasize reliable service, quality standards, and client satisfaction.
+4. **Dedicated Support** — Highlight ongoing assistance, responsive communication, and dependable service.
+
+Use relevant Lucide icons such as `users`, `target`, `shield-check`, and `handshake`.
+
+Each card should contain:
+- Orange line icon.
+- Short uppercase heading.
+- Concise supporting paragraph.
+- Consistent card height and spacing.
+
+Use a four-column grid on desktop, two columns on tablet, and a single column on small mobile screens.
+
+### Section 5: Client Logo Strip
+
+Create a full-width horizontal client-logo band similar to the logo strip in the first screenshot.
+
+Use a warm off-white background divided into six evenly spaced cells on desktop. Display the existing client logos from the second screenshot where available.
+
+The source screenshot contains recognizable client brands including:
+
+- Bajaj
+- VIP
+- DHL
+- Neeman's
+- Prozo
+- Reliance
+- Vodafone
+- PepsiCo
+- Coca-Cola
+- Flipkart
+- Godrej
+- Unicon Logistics
+- Glovis
+- Mars
+- Other logos visible in the source image
+
+**Important:** Preserve the existing client relationships and logo identities. Do not replace them with electrical industry clients from the first screenshot.
+
+Use the actual logo files already available in the project whenever possible. If a logo is unavailable, use a clean text-based representation of the correct brand name rather than inventing a different client logo.
+
+Use monochrome or naturally colored logos depending on the available assets. Preserve each brand's aspect ratio and recognizable appearance.
+
+The logo strip should feel premium, spacious, and professionally aligned. On mobile, use a two-column grid or a horizontally scrollable strip with accessible controls.
+
+### Section 6: About Us — Reliable Workforce Solutions
+
+Recreate the first reference's editorial image-and-text section.
+
+Use a two-column layout.
+
+**Left column:**
+Create a striking collage of three workforce photographs:
+- A professional Indian industrial or logistics worker as the main image.
+- A warehouse or operations employee in a supporting image.
+- A team member in a staffing, production, or workplace environment.
+
+Use varied image heights, clean rectangular crops, and a small overlapping circular brand badge. Ensure the collage looks intentional rather than like three equally sized generic cards.
+
+**Right column:**
+Eyebrow: "ABOUT OUR COMPANY"
+
+Heading:
+
+"RELIABLE WORKFORCE SOLUTIONS FOR YOUR BUSINESS"
+
+Highlight "WORKFORCE SOLUTIONS" in orange.
+
+Preserve the actual company background, introduction, capabilities, and business positioning from the second screenshot. Rewrite long or poorly formatted text into clear, professional paragraphs without changing its meaning or inventing company facts.
+
+Include relevant content about the company's actual workforce, staffing, logistics, or operational capabilities only where supported by the source content.
+
+Add a concise bullet list based on existing information, using small orange check icons.
+
+Use a small founder or leadership signature block only if actual founder or leadership information and assets are available. Do not invent names, portraits, titles, or signatures.
+
+Add an orange "LEARN MORE" button linking to the About section or an existing About page.
+
+On desktop, keep the image collage on the left and text on the right. On mobile, stack the image collage above the text.
+
+### Section 7: Our Services
+
+This section is essential. Preserve the service categories and descriptions shown in the original second screenshot.
+
+Eyebrow: "WHAT WE DO"
+
+Heading: "OUR RELIABLE SERVICES"
+
+Supporting text: A concise introduction explaining how Robust HRM Services Pvt Ltd helps businesses meet their staffing and operational needs.
+
+Create a visually polished service-card grid inspired by the reference template's clean, editorial card styling.
+
+Use eight cards if the source content supports eight distinct offerings; otherwise, display every genuine service category from the original screenshot without inventing extra ones.
+
+The second screenshot visibly includes service-related themes such as:
+- Manpower Planning
+- Industrial Manpower / Workforce Support
+- Cost-Effective Workforce Solutions
+- Advanced Tooling or operational support, where supported by the source
+- Administrative or business support services
+- 24/7 workforce availability, if confirmed by the source
+- Workforce recruitment and placement
+- Logistics and operational workforce support
+
+**Content fidelity requirement:** The labels above are visual clues, not permission to invent service offerings. Inspect the original website's content and any available project files to determine the exact service names and descriptions. Keep all confirmed original service categories. If a label in the screenshot is unclear, preserve its original meaning as accurately as possible.
+
+Each service card should include:
+- A relevant, high-quality workforce, logistics, staffing, or industrial photograph.
+- A small category label or icon.
+- A clear service title.
+- A concise description based on the source.
+- A subtle "LEARN MORE" link with an arrow.
+
+Card design:
+- White background.
+- Thin warm-gray border.
+- Square or slightly rounded corners.
+- Large image occupying approximately 45–55% of the card.
+- Compact, well-spaced typography.
+- Subtle shadow and orange hover accent.
+
+Use a four-column grid on large desktop screens, three columns on medium desktop, two columns on tablet, and one column on small mobile.
+
+Avoid excessive animation and oversized rounded cards. The overall appearance should be consistent with a premium corporate services template.
+
+### Section 8: Full-Width Industrial Image Banner
+
+Add a full-width industrial or logistics photograph between the services section and the strategic capabilities section.
+
+Use a high-quality image of a warehouse aisle, industrial facility, logistics operations, or a professional workforce team.
+
+Apply a subtle dark overlay for contrast.
+
+Place a short, impactful heading over the image:
+
+"PEOPLE POWERING BUSINESS PERFORMANCE"
+
+Add a compact orange button: "DISCUSS YOUR REQUIREMENTS".
+
+Do not introduce unsupported company statistics or claims.
+
+The image must be edge-to-edge, visually striking, and consistent with the premium look of the first reference.
+
+### Section 9: Scale Up Strategy
+
+Create a high-impact strategy section inspired by the dark consultation and technical-pattern section in the first screenshot.
+
+Use a charcoal or deep navy background with a subtle technical texture. Add an orange eyebrow label and a strong heading:
+
+"SCALING YOUR WORKFORCE. STRENGTHENING YOUR BUSINESS."
+
+Use four compact white cards in a two-by-two grid on desktop, with content drawn from the original website's actual capabilities.
+
+Suggested presentation themes, only where supported by the source:
+- Workforce Planning
+- Recruitment and Staffing
+- Workforce Management
+- Operational and Logistics Support
+
+Each card should contain a short title, one or two lines of explanatory text, and a small orange icon.
+
+Use a bright orange top border or icon accent to connect the cards visually with the rest of the site.
+
+Ensure the text remains readable and the section does not become visually overcrowded.
+
+### Section 10: Key Areas of Specialization
+
+Preserve the original website's "KEY AREAS OF SPECIALIZATION" section.
+
+Use a warm-white or light neutral background.
+
+Heading: "KEY AREAS OF SPECIALIZATION"
+
+Display the actual specialization categories and descriptions from the second screenshot in three or four horizontally aligned cards.
+
+The source screenshot includes themes relating to:
+- Warehousing and Logistics Expertise
+- Production Staffing and Support
+- Hospitality Staffing Excellence
+
+Preserve these themes if confirmed in the original content. Retain any additional actual specialization categories that are present.
+
+Each card should feature:
+- A clear title.
+- A short description.
+- A subtle icon or small supporting image.
+- A restrained orange accent.
+
+Use white cards with consistent padding and subtle borders. Avoid the purple and green gradient cards used in the original website. The new version should match the warm, editorial aesthetic of the first reference.
+
+On mobile, stack cards vertically.
+
+### Section 11: Our Esteemed Clients
+
+Create a dedicated client section that preserves the complete set of client logos visible in the original screenshot.
+
+Eyebrow: "TRUSTED PARTNERS"
+
+Heading: "OUR ESTEEMED CLIENTS"
+
+Supporting line: "Building lasting partnerships through reliable workforce and business support solutions." Use only if consistent with the company's actual positioning.
+
+Display the existing client brands in a clean, evenly spaced grid of white logo cards.
+
+Preserve all available recognizable client logos from the original screenshot, including Bajaj, VIP, DHL, Neeman's, Prozo, Reliance, Vodafone, PepsiCo, Coca-Cola, Flipkart, Godrej, Unicon Logistics, Glovis, Mars, and the other visible brands.
+
+Requirements:
+- Maintain the original client identities.
+- Preserve logo proportions.
+- Use original logo assets whenever possible.
+- Keep backgrounds clean and consistent.
+- Do not distort, recolor aggressively, or recreate client logos inaccurately.
+- Use 4–5 columns on desktop, 3 columns on tablet, and 2 columns on mobile.
+- Add a subtle border and gentle hover effect.
+- Do not use a carousel that hides most client logos on initial load.
+
+### Section 12: Contact Us / Get in Touch
+
+Create a clean, attractive contact section with a two-column desktop layout.
+
+**Left column:**
+Eyebrow: "LET'S CONNECT"
+
+Heading: "LET'S BUILD A STRONGER WORKFORCE TOGETHER"
+
+Supporting copy inviting businesses to discuss their staffing, workforce, and operational requirements.
+
+Show only the actual contact details available in the original website:
+- Office address.
+- Telephone number.
+- Email address.
+- Business hours, if available.
+
+Do not fabricate addresses, phone numbers, email addresses, or opening hours. If the source screenshot makes a detail unreadable, check existing project assets or original website content. If it still cannot be verified, omit the detail rather than displaying invented information.
+
+**Right column:**
+Create a clean white contact form with:
+- Full Name
+- Email Address
+- Phone Number
+- Service Interest
+- Message
+- Orange "SEND INQUIRY" button
+
+Use accessible labels, validation, and a functional submission state.
+
+The section should feel professional, friendly, and easy to use.
+
+### Section 13: Premium Footer
+
+Create a dark charcoal footer inspired by the polished corporate aesthetic of the first screenshot.
+
+Include:
+- Company logo and actual company name.
+- A concise company description derived from the original About Us content.
+- Quick links.
+- Actual service category links.
+- Verified contact information.
+- Social media icons only for platforms where actual company accounts are available.
+- A copyright line for Robust HRM Services Pvt Ltd.
+
+Use subtle orange separators, consistent typography, and generous spacing.
+
+Include a compact orange "BACK TO TOP" control.
+
+The footer must be fully responsive and should not include the electrical company's details or branding.
+
+## 4. Component Specs (shadcn/ui)
+
+Use reusable React components built with shadcn/ui and Tailwind CSS.
+
+Required components:
+
+- `Button` for all primary and secondary calls to action.
+- `Card`, `CardHeader`, `CardTitle`, `CardDescription`, and `CardContent` for service, feature, strategy, and client cards.
+- `Badge` for trust labels and section identifiers.
+- `Input` for name, email, and phone fields.
+- `Textarea` for message fields.
+- `Select`, `SelectTrigger`, `SelectContent`, `SelectItem`, and `SelectValue` for service selection.
+- `Label` for accessible form labels.
+- `Sheet` for the mobile navigation menu.
+- `Separator` for subtle section divisions where appropriate.
+- `Accordion` only if an FAQ or expandable service detail section is supported by actual content.
+- `Tooltip` only where an icon genuinely needs explanatory text.
+- `Form` and validation using the project's available form libraries, such as React Hook Form and Zod, if installed.
+
+Use Lucide React icons for:
+- Users
+- BriefcaseBusiness
+- ShieldCheck
+- Target
+- Handshake
+- Building2
+- Warehouse
+- Truck
+- ArrowRight
+- Phone
+- Mail
+- MapPin
+- Menu
+- X
+- Check
+- ChevronDown
+- MoveUpRight
+
+Select appropriate icon names supported by the installed Lucide React version.
+
+### Button variants
+
+**Primary button:**
+- Orange background `#F36B21`.
+- White text.
+- Compact rectangular form.
+- 44–48px height.
+- Horizontal padding of 20–24px.
+- Bold, uppercase or sentence-case label according to context.
+- Small arrow icon on the right.
+- Hover: slightly darker orange and a subtle upward movement of 1–2px.
+- Focus: visible high-contrast ring.
+
+**Secondary button:**
+- Transparent or white background.
+- Dark text.
+- Thin warm-gray border.
+- Hover: orange border and text.
+
+**Text link:**
+- Dark text with an orange arrow icon.
+- Orange hover state.
+- No unnecessary button container.
+
+### Reusable components
+
+Implement and reuse these components throughout the website:
+
+- `Navbar`
+- `MobileNav`
+- `HeroSection`
+- `ConsultationForm`
+- `SectionHeading`
+- `FeatureCard`
+- `ClientLogoStrip`
+- `AboutSection`
+- `ServiceCard`
+- `StrategyCard`
+- `SpecializationCard`
+- `ClientLogoGrid`
+- `ContactForm`
+- `ContactInformation`
+- `Footer`
+- `BackToTop`
+
+Use shared design tokens for colors, spacing, borders, shadows, typography, and transitions. Maintain consistent visual alignment, button heights, card spacing, and heading hierarchy across all sections.
+
+Do not use a generic shadcn/ui starter layout without customization. Style the components to reproduce the visual character of the first reference screenshot.
+
+## 5. Interactions and Motion
+
+Keep interactions subtle, fast, and professional.
+
+### Navbar
+
+- Sticky navbar with a clean background while scrolling.
+- Smooth-scroll navigation to the relevant sections.
+- Active section indicator in orange where practical.
+- Functional mobile navigation using a sheet or slide-out menu.
+- Close the mobile menu after selecting a navigation item.
+
+### Hero
+
+- Smooth hover transitions on both CTA buttons.
+- Subtle image zoom of approximately 1.02–1.03 on hover, where appropriate.
+- No intrusive hero video, autoplay animation, or parallax effect.
+
+### Cards
+
+- On hover, slightly elevate cards using a subtle shadow.
+- Add a thin orange border or small orange accent.
+- Use a transition of approximately 180–220ms.
+- Avoid excessive bouncing, spinning, or large transformations.
+
+### Forms
+
+- Visible focus rings for every field.
+- Inline validation messages.
+- Clear required-field indicators.
+- Service dropdown opens and closes correctly.
+- Show a success state only when the form handler confirms the appropriate submission result.
+- Ensure keyboard navigation works throughout.
+
+### Scrolling
+
+- Use smooth scrolling for internal anchor links.
+- Use a restrained fade-up reveal only if the project already supports it or it can be implemented accessibly.
+- Respect `prefers-reduced-motion`.
+- Do not delay the initial display of important content with animation.
+
+### Client logos
+
+- Use subtle hover effects without changing the recognizable appearance of logos.
+- Do not force continuous auto-scrolling.
+- Keep all client identities visible and accessible.
+
+### Back to top
+
+- Show a small back-to-top control near the bottom-right corner after the user scrolls down.
+- Use a subtle fade transition.
+- Ensure it remains unobtrusive on mobile.
+
+## 6. Images and Icons
+
+Use relevant, high-quality Unsplash images that match the HRM, staffing, logistics, warehousing, and industrial workforce niche.
+
+Use the Unsplash Source images through stable, direct image URLs or the project's existing image-loading strategy. Do not depend on random image endpoints that may return inconsistent results.
+
+Suggested image subjects:
+- Indian industrial workers in safety equipment.
+- Professional warehouse and logistics teams.
+- Warehouse aisles with organized inventory.
+- Recruitment or staffing professionals interviewing candidates.
+- Production and manufacturing workforce.
+- Operations managers in industrial environments.
+- Professional teams collaborating in a modern workplace.
+
+Suggested image URLs to evaluate for suitable crops:
+
+- Hero workforce photograph: `https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=85`
+- Industrial team photograph: `https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85`
+- Manufacturing environment: `https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=85`
+- Warehouse and logistics: `https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85`
+- Business collaboration: `https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85`
+- Professional team: `https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85`
+
+Verify that each selected image loads and visually matches its intended use. Replace unsuitable or unavailable URLs with verified alternatives.
+
+Use `object-cover` with carefully chosen `object-position` values to keep the people and important subjects visible.
+
+**Image requirements:**
+- Hero: one strong landscape or portrait-oriented industrial workforce image.
+- About section: three coordinated photographs forming a professional collage.
+- Services: individual images relevant to each actual service category.
+- Industrial banner: a dramatic, wide logistics or warehouse image.
+- Optional supporting imagery: small photographs only where they improve the content.
+
+Avoid using the same photograph repeatedly across the hero, About, services, and banner sections.
+
+**Client logos:**
+- Prioritize original logo assets from the existing project.
+- If files exist in `public`, `assets`, or another project directory, reuse them.
+- Preserve the original names and recognizable branding.
+- Do not use unrelated stock imagery as client logos.
+- Do not fabricate logos, testimonials, partner relationships, or client endorsements.
+
+**Icons:**
+Use Lucide React line icons with consistent stroke width, preferably 1.75–2px. Use orange for primary feature icons and dark gray for secondary icons.
+
+## 7. Implementation Notes
+
+### Technology
+
+- React.js.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide React.
+- Use the project's existing routing, package manager, and build setup.
+- Use TypeScript if the project already uses it.
+- Use semantic HTML5 structure.
+
+### Mobile-first responsiveness
+
+The website must be fully responsive and polished at all sizes.
+
+**Desktop, 1280px and above:**
+- Full navigation.
+- Split hero.
+- Four-column feature and service grids where appropriate.
+- Image collages.
+- Full consultation form layout.
+- Horizontal logo strip.
+
+**Tablet, 768–1023px:**
+- Reduce typography and section spacing.
+- Use two-column layouts where appropriate.
+- Maintain comfortable touch targets.
+- Reflow service cards to two or three columns depending on available width.
+
+**Mobile, below 768px:**
+- Single-column hero with text first.
+- Full-width or appropriately cropped images.
+- Stacked consultation form fields.
+- Two-column service and client grids where the content remains legible, reducing to one column where necessary.
+- Compact headings that do not overflow.
+- Functional mobile navigation.
+- No horizontal page overflow.
+- Buttons and form controls at least 44px tall.
+- Preserve all sections and meaningful content.
+
+### Content preservation rules
+
+These rules are mandatory.
+
+1. **The second screenshot is the source of truth for the business.** Preserve Robust HRM Services Pvt Ltd as the company identity.
+2. The first screenshot is only the visual design reference. Do not copy its electrical contracting company name, electrical services, electrician imagery, testimonials, statistics, address, phone number, or unrelated client information.
+3. Preserve the original About Us information, Vision and Mission content, service offerings, specialization areas, client identities, and contact information from the second screenshot.
+4. You may improve grammar, readability, heading hierarchy, and paragraph structure without changing the meaning of the source content.
+5. Retain the original Vision and Mission content. Incorporate it into the About section or a visually attractive dedicated section if necessary to preserve all important information.
+6. Preserve the complete list of genuine client logos. Do not display only the first few clients while omitting the rest.
+7. Do not invent company founding dates, awards, workforce numbers, customer counts, certifications, performance percentages, testimonials, founder details, or business contact information.
+8. If the existing React project, public assets, source website, or local files contain more accurate content than can be read in the screenshot, use those resources to reconstruct the complete original information.
+9. If a detail cannot be verified, omit it rather than inventing it.
+10. Do not remove meaningful content merely to achieve a cleaner layout. Reorganize it into attractive sections instead.
+
+### Visual quality requirements
+
+- Match the first screenshot's overall design language: warm white, bold black typography, orange accents, clean image-led layouts, elegant client logo bands, and a striking dark consultation section.
+- Avoid the second screenshot's pale cyan page background, purple headings, strong green and purple gradients, and crowded card layouts.
+- Use consistent spacing, high-quality imagery, carefully aligned grids, and clear typography.
+- Make the hero visually striking and immediately communicate the company's staffing and workforce services.
+- Keep the consultation form prominent.
+- Maintain a premium appearance throughout the entire page, including the lower sections and footer.
+- Use subtle grid textures sparingly.
+- Do not add unnecessary floating widgets, chatbots, cookie popups, or decorative sections that are not part of the requested design.
+- Do not leave empty placeholders, broken image paths, `Lorem ipsum`, unfinished sections, or generic placeholder text.
+- Ensure all buttons, links, navigation items, dropdowns, and forms have appropriate functional behavior.
+- Keep code modular, readable, reusable, and easy to maintain.
+
+### Final implementation instructions
+
+Build the complete redesigned website, not just a hero mockup. First inspect the available project files and existing assets to identify the original company information and logos. Then implement the complete page, preserving the source business content while recreating the premium visual language of the first screenshot.
+
+Use the two screenshots as follows:
+
+- **Screenshot 1:** Visual target for the redesigned website.
+- **Screenshot 2:** Content, company identity, and client information source.
+
+The final result must feel like a custom-designed, premium corporate website for Robust HRM Services Pvt Ltd, with attractive industrial imagery, strong typography, a clear conversion path, authentic company information, and flawless responsive behavior.
+
+Use relevant Unsplash images instead of image placeholders.
