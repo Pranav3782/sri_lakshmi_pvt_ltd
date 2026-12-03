@@ -59,8 +59,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
             <div className="relative mx-auto max-w-[420px] lg:max-w-none">
               <div className="w-[82%] rounded-xs overflow-hidden border-4 border-white shadow-xl">
                 <SafeImage
-                  src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
-                  alt="Industrial supervisor"
+                  src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=800&q=80"
+                  alt="Corporate operations leadership"
                   category="manufacturing"
                   className="w-full h-[280px] sm:h-[380px] object-cover"
                 />
@@ -68,8 +68,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
 
               <div className="absolute top-8 right-0 w-[50%] rounded-xs overflow-hidden border-4 border-white shadow-xl z-10">
                 <SafeImage
-                  src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80"
-                  alt="Warehouse inventory team"
+                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80"
+                  alt="Enterprise workforce planning team"
                   category="warehouse"
                   className="w-full h-[170px] sm:h-[220px] object-cover"
                 />

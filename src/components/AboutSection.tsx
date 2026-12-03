@@ -20,8 +20,8 @@ export const AboutSection: React.FC<AboutProps> = ({ onLearnMore }) => {
               {/* Image 1: Main vertical industrial worker */}
               <div className="w-[78%] rounded-xs overflow-hidden border-4 border-white shadow-[0_12px_32px_rgba(0,0,0,0.12)]">
                 <SafeImage
-                  src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
-                  alt="Industrial worker in high-vis safety jacket"
+                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
+                  alt="Industrial engineers and safety supervisors collaborating"
                   category="manufacturing"
                   className="w-full h-[360px] sm:h-[420px] object-cover hover:scale-102 transition-transform duration-500"
                 />
@@ -30,8 +30,8 @@ export const AboutSection: React.FC<AboutProps> = ({ onLearnMore }) => {
               {/* Image 2: Secondary top-right warehouse/logistics employee */}
               <div className="absolute top-6 right-0 w-[48%] rounded-xs overflow-hidden border-4 border-white shadow-[0_12px_28px_rgba(0,0,0,0.15)] z-10">
                 <SafeImage
-                  src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80"
-                  alt="Warehouse inventory management worker"
+                  src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=600&q=80"
+                  alt="Global supply chain and freight logistics operations"
                   category="warehouse"
                   className="w-full h-[200px] sm:h-[230px] object-cover hover:scale-102 transition-transform duration-500"
                 />

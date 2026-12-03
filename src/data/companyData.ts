@@ -496,7 +496,7 @@ export const MANPOWER_CATEGORIES: ManpowerCategory[] = [
     badge: "Specialized & Technical Leadership",
     shortDesc: "Engineers, technical specialists, senior technicians, experienced supervisors and other specialized professionals.",
     fullDesc: "Our Highly Skilled personnel represent top-tier technical and supervisory talent. Possessing accredited engineering qualifications, specialized industry certifications, and proven leadership experience, they oversee complex industrial machinery, ensure rigorous quality standards, and coordinate daily facility workflows.",
-    imageUrl: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=85",
     colorScheme: "border-l-[#F36B21]",
     examples: [
       "Project & Production Engineers",
@@ -528,7 +528,7 @@ export const MANPOWER_CATEGORIES: ManpowerCategory[] = [
     badge: "Certified Crafts & Machinery Operations",
     shortDesc: "Electricians, plumbers, machine operators, equipment operators, technicians and maintenance personnel.",
     fullDesc: "Skilled personnel possess formal trade credentials (such as ITI certifications) and hands-on mechanical, electrical, or technical expertise. They operate heavy plant machinery, execute precision maintenance, troubleshoot plant breakdowns, and ensure seamless infrastructure continuity.",
-    imageUrl: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85",
+    imageUrl: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=85",
     colorScheme: "border-l-[#2F8B62]",
     examples: [
       "Licensed Industrial Electricians",
@@ -560,7 +560,7 @@ export const MANPOWER_CATEGORIES: ManpowerCategory[] = [
     badge: "Trained Operations & Process Support",
     shortDesc: "Packing operators, warehouse assistants, machine assistants, housekeeping assistants and other trained support workers.",
     fullDesc: "Semi-skilled workers bridge the gap between heavy technical trades and general labor. Having undergone rigorous operational orientation and on-the-job training, they execute repetitive, high-speed tasks with accuracy—from barcode scanning and high-volume packing to machine assisting and floor leadership.",
-    imageUrl: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85",
+    imageUrl: "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1000&q=85",
     colorScheme: "border-l-[#005CAB]",
     examples: [
       "High-Speed Packing & Sealing Operators",
@@ -592,7 +592,7 @@ export const MANPOWER_CATEGORIES: ManpowerCategory[] = [
     badge: "Physical Labor, Loading & Facility Hygiene",
     shortDesc: "General helpers, loaders, unloaders, cleaners, housekeeping workers and basic labour personnel.",
     fullDesc: "Our Unskilled workforce provides the vital physical muscle and hygiene foundation for industrial complexes, construction sites, and distribution facilities. Selected for physical stamina, discipline, and reliability, every worker is fully background-checked, insured, and supervised by our mobile field officers.",
-    imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85",
+    imageUrl: "https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=1000&q=85",
     colorScheme: "border-l-[#171717]",
     examples: [
       "Container Loading & Unloading Crews",
@@ -640,7 +640,7 @@ export const INDUSTRIES_SERVED: IndustryItem[] = [
       "Shift Supervisors",
       "Security Guards"
     ],
-    imageUrl: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85",
+    imageUrl: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=85",
     statsHighlight: "Zero line stoppages with dedicated standby worker pools"
   },
   {
@@ -663,7 +663,7 @@ export const INDUSTRIES_SERVED: IndustryItem[] = [
       "Inventory Assistants",
       "Weighbridge Guards"
     ],
-    imageUrl: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=85",
+    imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=85",
     statsHighlight: "Rapid turnaround times with 24/7 night shift deployment"
   },
   {
@@ -839,7 +839,7 @@ export const SPECIALIZATION_AREAS: SpecializationArea[] = [
       "Cross-docking, loading/unloading & staging",
       "Forklift, pallet truck & MHE certified handlers"
     ],
-    imageUrl: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=85"
+    imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: "production-staffing",
@@ -852,7 +852,7 @@ export const SPECIALIZATION_AREAS: SpecializationArea[] = [
       "Raw material feeding & packaging integration",
       "Adherence to 5S, safety protocols & ISO standards"
     ],
-    imageUrl: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85"
+    imageUrl: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: "facility-security",
@@ -865,7 +865,7 @@ export const SPECIALIZATION_AREAS: SpecializationArea[] = [
       "Visitor management & material gate tracking",
       "Emergency response & fire safety compliance"
     ],
-    imageUrl: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=80"
+    imageUrl: "https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&w=900&q=80"
   }
 ];
 

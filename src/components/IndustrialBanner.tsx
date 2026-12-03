@@ -12,8 +12,8 @@ export const IndustrialBanner: React.FC<BannerProps> = ({ onDiscussClick }) => {
       {/* Background Image with dark overlay */}
       <div className="absolute inset-0 z-0">
         <SafeImage
-          src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=80"
-          alt="Modern warehouse logistics facility with automated racks"
+          src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1800&q=80"
+          alt="Modern industrial manufacturing and logistics operations"
           category="warehouse"
           className="w-full h-full object-cover object-center"
         />

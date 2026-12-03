@@ -80,10 +80,10 @@ export const HeroSection: React.FC<HeroProps> = ({ onExploreClick, onAboutClick 
               {/* Main Editorial Image Frame */}
               <div className="relative z-10 overflow-hidden rounded-xs border-3 sm:border-4 border-white shadow-[0_16px_40px_rgba(23,23,23,0.12)]">
                 <SafeImage
-                  src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80"
-                  alt="Industrial workforce professional in warehouse facility"
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=85"
+                  alt="Corporate workforce and staffing leadership team collaborating"
                   category="general"
-                  className="w-full h-[280px] sm:h-[380px] md:h-[440px] lg:h-[500px] object-cover object-top hover:scale-[1.02] transition-transform duration-500"
+                  className="w-full h-[280px] sm:h-[380px] md:h-[440px] lg:h-[500px] object-cover object-center hover:scale-[1.02] transition-transform duration-500"
                   loading="eager"
                 />
                 

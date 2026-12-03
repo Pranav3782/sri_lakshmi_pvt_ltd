@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Phone, Menu, X, ArrowRight, ChevronDown, ChevronRight, Sparkles, Truck, Shield, Users, Warehouse, Factory, Briefcase } from 'lucide-react';
+import { Phone, Mail, ShieldCheck, Menu, X, ArrowRight, ChevronDown, ChevronRight, Sparkles, Truck, Shield, Users, Warehouse, Factory, Briefcase } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_LIST } from '../data/companyData';
 
 interface NavbarProps {
@@ -8,7 +8,7 @@ interface NavbarProps {
   onOpenEnquiry: () => void;
 }
 
-const NAV_ITEMS = [
+const MOBILE_NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About Us' },
   { id: 'manpower-categories', label: 'Manpower Categories' },
@@ -100,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
         key={id}
         onClick={() => handleLink(id)}
         aria-current={isActive ? 'page' : undefined}
-        className={`text-[12.5px] xl:text-[13px] font-semibold transition-colors duration-150 relative py-1 cursor-pointer whitespace-nowrap shrink-0 ${
+        className={`text-[13.5px] font-semibold transition-colors duration-150 relative py-1.5 px-1 cursor-pointer whitespace-nowrap shrink-0 ${
           isActive ? 'text-[#F36B21]' : 'text-[#343434] hover:text-[#F36B21]'
         }`}
       >
@@ -114,16 +114,42 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
 
   return (
     <>
+      {/* Top Utility Bar (Desktop) - Keeps Helpline & Compliance separate so main navbar stays spacious */}
+      <div className="hidden lg:block bg-[#171717] text-gray-300 text-[11px] border-b border-white/10">
+        <div className="max-w-[1320px] mx-auto px-6 lg:px-8 h-9 flex items-center justify-between">
+          <div className="flex items-center gap-2 font-medium">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#2F8B62]" />
+            <span>100% Statutory Compliance (PF, ESIC, PT & LWF) • Pan-India Workforce Deployment</span>
+          </div>
+          <div className="flex items-center gap-6">
+            <a
+              href={`mailto:${COMPANY_INFO.emails.primary}`}
+              className="flex items-center gap-1.5 hover:text-[#F36B21] transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#F36B21]" />
+              <span>{COMPANY_INFO.emails.primary}</span>
+            </a>
+            <a
+              href={`tel:${COMPANY_INFO.phone}`}
+              className="flex items-center gap-1.5 font-bold text-white hover:text-[#F36B21] transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#F36B21]" />
+              <span>24/7 Helpline: {COMPANY_INFO.phoneFormatted}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-200 bg-white ${
-          isScrolled ? 'shadow-md py-2.5 border-b border-[#E8E4DC]' : 'py-3.5 border-b border-[#E8E4DC]/80'
+          isScrolled ? 'shadow-md border-b border-[#E8E4DC]' : 'border-b border-[#E8E4DC]/80'
         }`}
       >
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] sm:h-[74px] flex items-center justify-between gap-6">
           {/* Brand Logo - Sri Lakshmi Enterprises */}
           <button
             onClick={() => handleLink('home')}
-            className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus:ring-2 focus:ring-[#F36B21] rounded-xs cursor-pointer text-left shrink-0"
+            className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-[#F36B21] rounded-xs cursor-pointer text-left shrink-0"
           >
             <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#171717] rounded-xs flex items-center justify-center text-white relative shadow-xs group-hover:bg-[#F36B21] transition-colors duration-200 shrink-0">
               <span className="font-extrabold text-xs sm:text-sm tracking-tighter text-[#F36B21] group-hover:text-white transition-colors">SLE</span>
@@ -139,8 +165,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
             </div>
           </button>
 
-          {/* Desktop Navigation Menu */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 xl:gap-6">
+          {/* Desktop Navigation Menu - Spacious & Uncluttered */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6 xl:gap-9">
             {renderDesktopNavButton('home', 'Home')}
             {renderDesktopNavButton('about', 'About Us')}
 
@@ -156,7 +182,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
                 aria-expanded={servicesDropdownOpen}
                 aria-haspopup="true"
                 aria-current={isServicesActive ? 'page' : undefined}
-                className={`text-[12.5px] xl:text-[13px] font-semibold transition-colors duration-150 relative py-1 flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`text-[13.5px] font-semibold transition-colors duration-150 relative py-1.5 px-1 flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
                   isServicesActive ? 'text-[#F36B21]' : 'text-[#343434] hover:text-[#F36B21]'
                 }`}
               >
@@ -228,29 +254,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
               )}
             </div>
 
-            {renderDesktopNavButton('manpower-categories', 'Manpower Categories')}
-            {renderDesktopNavButton('industries', 'Industries We Serve')}
-            {renderDesktopNavButton('contact', 'Contact Us')}
+            {renderDesktopNavButton('manpower-categories', 'Manpower')}
+            {renderDesktopNavButton('industries', 'Industries')}
+            {renderDesktopNavButton('contact', 'Contact')}
           </nav>
 
-          {/* Right Action & Phone (Tablet & Desktop) */}
-          <div className="hidden md:flex items-center gap-3 xl:gap-4 shrink-0">
+          {/* Right Action Button */}
+          <div className="hidden md:flex items-center gap-3 shrink-0">
             <a
               href={`tel:${COMPANY_INFO.phone}`}
-              className="flex items-center gap-2 text-[#171717] hover:text-[#F36B21] transition-colors duration-150 text-[13px] font-semibold whitespace-nowrap"
+              aria-label="Call 24/7 Helpline"
+              className="lg:hidden w-9 h-9 rounded-xs bg-[#FFF0E5] flex items-center justify-center text-[#F36B21] hover:bg-[#F36B21] hover:text-white transition-colors"
             >
-              <div className="w-8 h-8 rounded-xs bg-[#FFF0E5] flex items-center justify-center text-[#F36B21] shrink-0">
-                <Phone className="w-4 h-4" />
-              </div>
-              <div className="hidden xl:flex flex-col text-left">
-                <span className="text-[9px] uppercase font-bold text-[#777777] leading-none">24/7 Helpline</span>
-                <span className="text-xs font-bold leading-tight mt-0.5">{COMPANY_INFO.phoneFormatted}</span>
-              </div>
+              <Phone className="w-4 h-4" />
             </a>
 
             <button
               onClick={onOpenEnquiry}
-              className="bg-[#F36B21] hover:bg-[#D95610] text-white text-[12px] xl:text-[13px] font-bold px-3.5 xl:px-5 py-2.5 rounded-xs transition-all duration-150 flex items-center gap-1.5 xl:gap-2 shadow-xs cursor-pointer hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
+              className="bg-[#F36B21] hover:bg-[#D95610] text-white text-[12px] xl:text-[13px] font-bold px-4 xl:px-5 py-2.5 rounded-xs transition-all duration-150 flex items-center gap-2 shadow-xs cursor-pointer hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
             >
               <span>GET A QUOTE</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -310,7 +331,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
 
               {/* Navigation Items */}
               <nav aria-label="Mobile navigation" className="py-3 space-y-1">
-                {NAV_ITEMS.slice(0, 2).map((item) => {
+                {MOBILE_NAV_ITEMS.slice(0, 2).map((item) => {
                   const isActive = currentRoute === item.id;
                   return (
                     <button
@@ -371,7 +392,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
                   )}
                 </div>
 
-                {NAV_ITEMS.slice(2).map((item) => {
+                {MOBILE_NAV_ITEMS.slice(2).map((item) => {
                   const isActive = currentRoute === item.id;
                   return (
                     <button
