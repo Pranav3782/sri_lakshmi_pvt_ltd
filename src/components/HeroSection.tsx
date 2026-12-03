@@ -1,6 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Play, Users, Award, ShieldCheck } from 'lucide-react';
-import { COMPANY_INFO } from '../data/companyData';
+import { ArrowRight, Award, ShieldCheck } from 'lucide-react';
 import { SafeImage } from './SafeImage';
 
 interface HeroProps {
@@ -10,7 +9,7 @@ interface HeroProps {
 
 export const HeroSection: React.FC<HeroProps> = ({ onExploreClick, onAboutClick }) => {
   return (
-    <section id="home" className="relative bg-[#F7F5EF] bg-grid-pattern pt-6 sm:pt-10 md:pt-12 lg:pt-14 pb-24 sm:pb-28 md:pb-32 lg:pb-36 overflow-hidden border-b border-[#E8E4DC]">
+    <section id="home" className="relative bg-[#F7F5EF] bg-grid-pattern pt-6 sm:pt-10 md:pt-12 lg:pt-14 pb-16 sm:pb-24 md:pb-32 lg:pb-36 overflow-hidden border-b border-[#E8E4DC]">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Hero Row: Side-by-Side from md (768px) and above */}
@@ -51,11 +50,8 @@ export const HeroSection: React.FC<HeroProps> = ({ onExploreClick, onAboutClick 
 
               <button
                 onClick={onAboutClick}
-                className="w-full sm:w-auto flex items-center justify-center gap-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#171717] hover:text-[#F36B21] transition-colors py-2.5 sm:py-3 px-3 cursor-pointer group"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#171717] hover:text-[#F36B21] bg-white hover:bg-[#FFF0E5]/60 border border-[#E8E4DC] hover:border-[#F36B21] transition-all duration-150 px-6 sm:px-7 py-3 sm:py-3.5 rounded-xs shadow-xs cursor-pointer"
               >
-                <div className="w-8 h-8 rounded-full bg-white border border-[#E8E4DC] group-hover:border-[#F36B21] flex items-center justify-center text-[#171717] group-hover:text-[#F36B21] transition-colors shadow-xs">
-                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                </div>
                 <span>ABOUT OUR COMPANY</span>
               </button>
             </div>

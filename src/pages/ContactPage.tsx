@@ -152,26 +152,26 @@ export const ContactPage: React.FC = () => {
                   <div className="w-10 h-10 rounded-xs bg-[#FFF0E5] text-[#F36B21] border border-[#F36B21]/20 flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#777777] block mb-1">
                       OFFICIAL EMAIL DIRECTORY
                     </span>
                     <div className="space-y-1.5 text-xs">
                       <div>
                         <span className="text-gray-400 block text-[10px]">Corporate Leadership:</span>
-                        <a href={`mailto:${COMPANY_INFO.emails.primary}`} className="font-bold text-[#171717] hover:text-[#F36B21]">
+                        <a href={`mailto:${COMPANY_INFO.emails.primary}`} className="font-bold text-[#171717] hover:text-[#F36B21] break-all">
                           {COMPANY_INFO.emails.primary}
                         </a>
                       </div>
                       <div>
                         <span className="text-gray-400 block text-[10px]">Operations & Deployment:</span>
-                        <a href={`mailto:${COMPANY_INFO.emails.operations}`} className="font-bold text-[#171717] hover:text-[#F36B21]">
+                        <a href={`mailto:${COMPANY_INFO.emails.operations}`} className="font-bold text-[#171717] hover:text-[#F36B21] break-all">
                           {COMPANY_INFO.emails.operations}
                         </a>
                       </div>
                       <div>
                         <span className="text-gray-400 block text-[10px]">Client Support & Helpdesk:</span>
-                        <a href={`mailto:${COMPANY_INFO.emails.support}`} className="font-bold text-[#171717] hover:text-[#F36B21]">
+                        <a href={`mailto:${COMPANY_INFO.emails.support}`} className="font-bold text-[#171717] hover:text-[#F36B21] break-all">
                           {COMPANY_INFO.emails.support}
                         </a>
                       </div>

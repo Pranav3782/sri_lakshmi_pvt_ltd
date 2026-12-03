@@ -51,7 +51,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
       </section>
 
       {/* 2. Main Narrative & Core Facts */}
-      <section className="py-16 sm:py-20 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 sm:py-20 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
           
           {/* Collage */}
@@ -62,7 +62,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
                   src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
                   alt="Industrial supervisor"
                   category="manufacturing"
-                  className="w-full h-[380px] object-cover"
+                  className="w-full h-[280px] sm:h-[380px] object-cover"
                 />
               </div>
 
@@ -71,7 +71,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
                   src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80"
                   alt="Warehouse inventory team"
                   category="warehouse"
-                  className="w-full h-[220px] object-cover"
+                  className="w-full h-[170px] sm:h-[220px] object-cover"
                 />
               </div>
 

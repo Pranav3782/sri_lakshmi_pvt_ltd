@@ -121,11 +121,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
               <div className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-[#F36B21] shrink-0 mt-0.5" />
-                <div className="flex flex-col space-y-0.5">
-                  <a href={`mailto:${COMPANY_INFO.emails.primary}`} className="hover:text-[#F36B21] transition-colors">
+                <div className="flex flex-col space-y-0.5 min-w-0">
+                  <a href={`mailto:${COMPANY_INFO.emails.primary}`} className="hover:text-[#F36B21] transition-colors break-all">
                     {COMPANY_INFO.emails.primary}
                   </a>
-                  <a href={`mailto:${COMPANY_INFO.emails.support}`} className="hover:text-[#F36B21] transition-colors text-gray-400">
+                  <a href={`mailto:${COMPANY_INFO.emails.support}`} className="hover:text-[#F36B21] transition-colors text-gray-400 break-all">
                     {COMPANY_INFO.emails.support}
                   </a>
                 </div>

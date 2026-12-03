@@ -123,26 +123,26 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                   <div className="w-10 h-10 rounded-xs bg-white text-[#F36B21] border border-[#E8E4DC] flex items-center justify-center shrink-0 shadow-xs">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#777777] block mb-1">
                       EMAIL DIRECTORY
                     </span>
                     <div className="space-y-1">
                       <a
                         href={`mailto:${COMPANY_INFO.emails.primary}`}
-                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block"
+                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block break-all"
                       >
                         {COMPANY_INFO.emails.primary}
                       </a>
                       <a
                         href={`mailto:${COMPANY_INFO.emails.operations}`}
-                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block"
+                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block break-all"
                       >
                         {COMPANY_INFO.emails.operations}
                       </a>
                       <a
                         href={`mailto:${COMPANY_INFO.emails.support}`}
-                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block"
+                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block break-all"
                       >
                         {COMPANY_INFO.emails.support}
                       </a>
