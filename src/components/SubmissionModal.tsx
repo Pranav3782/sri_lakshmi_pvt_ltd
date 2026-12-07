@@ -135,7 +135,7 @@ export const SubmissionModal: React.FC<SubmissionModalProps> = ({
               id="submission-modal-desc"
               className="text-sm text-[#444444] leading-relaxed mb-6"
             >
-              We&apos;re sorry, but your request could not be submitted at the moment. Please try again or contact us directly.
+              Unable to submit your request right now. Please try again or contact us directly at +91 77769 09413.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

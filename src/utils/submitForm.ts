@@ -1,4 +1,4 @@
-import { FORM_DESTINATION_EMAIL } from '../data/companyData';
+import { COMPANY_INQUIRY_RECIPIENTS } from '../data/companyData';
 
 export interface InquirySubmission {
   name: string;
@@ -60,7 +60,7 @@ export async function submitFormToEmail(payload: InquirySubmission): Promise<For
       },
       body: JSON.stringify({
         ...payload,
-        recipientEmail: FORM_DESTINATION_EMAIL,
+        recipientEmails: [...COMPANY_INQUIRY_RECIPIENTS],
       }),
       signal: controller.signal,
     });
@@ -93,7 +93,7 @@ export async function submitFormToEmail(payload: InquirySubmission): Promise<For
         companyEmailSent: false,
         customerEmailSent: false,
         error:
-          "We're sorry, but your request could not be submitted at the moment. Please try again or contact us directly.",
+          'Unable to submit your request right now. Please try again or contact us directly at +91 77769 09413.',
       };
     }
 
@@ -112,7 +112,7 @@ export async function submitFormToEmail(payload: InquirySubmission): Promise<For
       companyEmailSent: false,
       customerEmailSent: false,
       error:
-        "We're sorry, but your request could not be submitted at the moment. Please try again or contact us directly.",
+        'Unable to submit your request right now. Please try again or contact us directly at +91 77769 09413.',
     };
   } finally {
     window.clearTimeout(timeoutId);

@@ -372,6 +372,21 @@ export default function App() {
           initialServiceId={enquiryModalService}
           initialCategoryId={enquiryModalCategory}
           initialIndustryName={enquiryModalIndustry}
+          sourcePage={
+            currentRoute === 'about'
+              ? 'About Us Page'
+              : currentRoute === 'services'
+                ? 'Services Page'
+                : currentRoute.startsWith('service-')
+                  ? 'Service Detail Page'
+                  : currentRoute === 'manpower-categories'
+                    ? 'Manpower Categories Page'
+                    : currentRoute === 'industries'
+                      ? 'Industries Page'
+                      : currentRoute === 'contact'
+                        ? 'Contact Us Page'
+                        : 'Home Page'
+          }
         />
 
         {/* 5. Floating Back to Top Button */}

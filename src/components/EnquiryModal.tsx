@@ -10,6 +10,7 @@ interface EnquiryModalProps {
   initialServiceId?: string;
   initialCategoryId?: string;
   initialIndustryName?: string;
+  sourcePage?: string;
 }
 
 export const EnquiryModal: React.FC<EnquiryModalProps> = ({
@@ -17,7 +18,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   onClose,
   initialServiceId,
   initialCategoryId,
-  initialIndustryName
+  initialIndustryName,
+  sourcePage
 }) => {
   const [formData, setFormData] = useState({
     name: '',
@@ -80,7 +82,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
     const submittedEmail = formData.email;
     setIsSubmitting(true);
     const result = await submitFormToEmail({
-      source: 'Get a Quote / Enquiry Modal',
+      source: sourcePage ? `${sourcePage} – Get a Quote Modal` : 'Get a Quote / Enquiry Modal',
       name: formData.name,
       companyName: formData.companyName,
       phone: formData.phone,

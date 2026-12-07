@@ -1,10 +1,14 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import nodemailer from 'nodemailer';
 
-const DEFAULT_COMPANY_EMAIL = 'suryapranav167@gmail.com';
+const DEFAULT_COMPANY_EMAILS = [
+  'rishimuni413@gmail.com',
+  'pathakavinash685@gmail.com',
+];
 const COMPANY_PHONE = '+91 77769 09413';
 const COMPANY_PUBLIC_EMAIL = 'rishimuni413@gmail.com';
 const COMPANY_PROPRIETOR = 'Rishimuni Pathak';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface InquiryPayload {
   name: string;
@@ -17,7 +21,7 @@ interface InquiryPayload {
   subject?: string;
   message?: string;
   source: string;
-  recipientEmail?: string;
+  recipientEmails?: string[];
   _gotcha?: string;
 }
 
@@ -52,6 +56,18 @@ function sendJson(res: ServerResponse, statusCode: number, body: Record<string, 
   res.end(JSON.stringify(body));
 }
 
+function parseRecipientList(rawList: unknown): string[] {
+  const items = Array.isArray(rawList)
+    ? rawList.map((v) => String(v))
+    : typeof rawList === 'string'
+      ? rawList.split(/[,\s;]+/)
+      : [];
+  const valid = items
+    .map((s) => s.trim())
+    .filter((s) => EMAIL_REGEX.test(s));
+  return Array.from(new Set(valid));
+}
+
 async function readJsonBody(req: IncomingMessage): Promise<unknown> {
   if ('body' in req && (req as { body?: unknown }).body !== undefined) {
     const preParsed = (req as { body?: unknown }).body;
@@ -75,7 +91,7 @@ async function readJsonBody(req: IncomingMessage): Promise<unknown> {
 async function sendViaResend(params: {
   apiKey: string;
   from: string;
-  to: string;
+  to: string[];
   replyTo?: string;
   subject: string;
   html: string;
@@ -92,7 +108,7 @@ async function sendViaResend(params: {
       },
       body: JSON.stringify({
         from: params.from,
-        to: [params.to],
+        to: params.to,
         reply_to: params.replyTo,
         subject: params.subject,
         html: params.html,
@@ -165,7 +181,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       sendJson(res, 400, { ok: false, error: 'Please enter a valid full name.' });
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160) {
+    if (!EMAIL_REGEX.test(email) || email.length > 160) {
       sendJson(res, 400, { ok: false, error: 'Please enter a valid email address.' });
       return;
     }
@@ -182,11 +198,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       return;
     }
 
-    const configRecipient =
-      typeof body.recipientEmail === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.recipientEmail.trim())
-        ? body.recipientEmail.trim()
-        : DEFAULT_COMPANY_EMAIL;
-    const companyRecipient = process.env.COMPANY_INQUIRY_EMAIL?.trim() || configRecipient;
+    const envRecipients = parseRecipientList(process.env.COMPANY_INQUIRY_EMAIL);
+    const bodyRecipients = parseRecipientList(body.recipientEmails);
+    const companyRecipients =
+      envRecipients.length > 0
+        ? envRecipients
+        : bodyRecipients.length > 0
+          ? bodyRecipients
+          : DEFAULT_COMPANY_EMAILS;
 
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
     const resendFrom = process.env.RESEND_FROM_EMAIL?.trim() || 'onboarding@resend.dev';
@@ -227,7 +246,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         </div>
         <div style="padding: 24px;">
           <table style="width: 100%; border-collapse: collapse; font-size: 14px; color: #343434;">
-            <tr><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4; font-weight: bold; width: 170px;">Customer Name</td><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4;">${escapeHtml(name)}</td></tr>
+            <tr><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4; font-weight: bold; width: 170px;">Customer Full Name</td><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4;">${escapeHtml(name)}</td></tr>
             ${companyName ? `<tr><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4; font-weight: bold;">Company Name</td><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4;">${escapeHtml(companyName)}</td></tr>` : ''}
             <tr><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4; font-weight: bold;">Customer Email</td><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4;"><a href="mailto:${escapeHtml(email)}" style="color: #f36b21;">${escapeHtml(email)}</a></td></tr>
             <tr><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4; font-weight: bold;">Phone Number</td><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4;">${escapeHtml(phone)}</td></tr>
@@ -235,7 +254,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
             ${manpowerCategory ? `<tr><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4; font-weight: bold;">Manpower Category</td><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4;">${escapeHtml(manpowerCategory)}</td></tr>` : ''}
             ${headcount ? `<tr><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4; font-weight: bold;">Estimated Headcount</td><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4;">${escapeHtml(headcount)}</td></tr>` : ''}
             ${subject ? `<tr><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4; font-weight: bold;">Subject</td><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4;">${escapeHtml(subject)}</td></tr>` : ''}
-            <tr><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4; font-weight: bold;">Form Source</td><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4;">${escapeHtml(source)}</td></tr>
+            <tr><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4; font-weight: bold;">Source Page</td><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4;">${escapeHtml(source)}</td></tr>
             <tr><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4; font-weight: bold;">Submitted At (IST)</td><td style="padding: 8px 10px; border-bottom: 1px solid #f0ece4;">${escapeHtml(submittedAt)}</td></tr>
           </table>
           <div style="margin-top: 18px; padding: 14px; background: #f7f5ef; border-left: 4px solid #f36b21;">
@@ -249,7 +268,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     const companyText = [
       'New Customer Inquiry – Sri Laxmi Enterprises Service',
       '--------------------------------------------------',
-      `Customer Name: ${name}`,
+      `Customer Full Name: ${name}`,
       companyName ? `Company Name: ${companyName}` : null,
       `Customer Email: ${email}`,
       `Phone Number: ${phone}`,
@@ -257,7 +276,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       manpowerCategory ? `Manpower Category: ${manpowerCategory}` : null,
       headcount ? `Estimated Headcount: ${headcount}` : null,
       subject ? `Subject: ${subject}` : null,
-      `Form Source: ${source}`,
+      `Source Page: ${source}`,
       `Submission Date & Time (IST): ${submittedAt}`,
       '',
       'Message / Requirements:',
@@ -278,7 +297,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         <div style="padding: 24px; font-size: 14px; line-height: 1.6; color: #343434;">
           <p style="margin-top: 0;">Dear <strong>${escapeHtml(name)}</strong>,</p>
           <p>Thank you for contacting <strong>Sri Laxmi Enterprises Service (Riddhi &amp; Siddhi)</strong>.</p>
-          <p>We have successfully received your inquiry. Our team will review your requirements and contact you as soon as possible.</p>
+          <p>We have successfully received your inquiry. Our team will review your requirements and get back to you as soon as possible.</p>
           <div style="margin: 18px 0; padding: 16px; background: #f7f5ef; border: 1px solid #e8e4dc; border-left: 4px solid #f36b21;">
             <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: #f36b21; font-weight: bold; margin-bottom: 8px;">Your inquiry details</div>
             <p style="margin: 4px 0;"><strong>Name:</strong> ${escapeHtml(name)}</p>
@@ -286,14 +305,12 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
             <p style="margin: 4px 0;"><strong>Phone:</strong> ${escapeHtml(phone)}</p>
             <p style="margin: 4px 0;"><strong>Message:</strong> ${escapeHtml(displayMessage)}</p>
           </div>
-          <p>For immediate assistance, please contact us at <strong>${escapeHtml(COMPANY_PHONE)}</strong>.</p>
           <p>Thank you for choosing Sri Laxmi Enterprises Service.</p>
           <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid #e8e4dc; font-size: 13px; color: #555555;">
             <strong style="color: #171717;">Best Regards,</strong><br />
             Sri Laxmi Enterprises Service<br />
             ${escapeHtml(COMPANY_PROPRIETOR)}<br />
-            Phone: ${escapeHtml(COMPANY_PHONE)}<br />
-            Email: <a href="mailto:${escapeHtml(COMPANY_PUBLIC_EMAIL)}" style="color: #f36b21;">${escapeHtml(COMPANY_PUBLIC_EMAIL)}</a>
+            Contact: ${escapeHtml(COMPANY_PHONE)}
           </div>
         </div>
       </div>
@@ -303,7 +320,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       `Dear ${name},`,
       '',
       'Thank you for contacting Sri Laxmi Enterprises Service (Riddhi & Siddhi).',
-      'We have successfully received your inquiry. Our team will review your requirements and contact you as soon as possible.',
+      'We have successfully received your inquiry. Our team will review your requirements and get back to you as soon as possible.',
       '',
       'Your inquiry details:',
       `Name: ${name}`,
@@ -311,15 +328,12 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       `Phone: ${phone}`,
       `Message: ${displayMessage}`,
       '',
-      `For immediate assistance, please contact us at ${COMPANY_PHONE}.`,
-      '',
       'Thank you for choosing Sri Laxmi Enterprises Service.',
       '',
       'Best Regards,',
       'Sri Laxmi Enterprises Service',
       COMPANY_PROPRIETOR,
-      `Phone: ${COMPANY_PHONE}`,
-      `Email: ${COMPANY_PUBLIC_EMAIL}`,
+      `Contact: ${COMPANY_PHONE}`,
     ].join('\n');
 
     let companyEmailSent = false;
@@ -329,7 +343,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       companyEmailSent = await sendViaResend({
         apiKey: resendApiKey,
         from: `Sri Laxmi Enterprises <${resendFrom}>`,
-        to: companyRecipient,
+        to: companyRecipients,
         replyTo: email,
         subject: companySubject,
         html: companyHtml,
@@ -340,7 +354,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         customerEmailSent = await sendViaResend({
           apiKey: resendApiKey,
           from: `Sri Laxmi Enterprises Service <${resendFrom}>`,
-          to: email,
+          to: [email],
           replyTo: COMPANY_PUBLIC_EMAIL,
           subject: customerSubject,
           html: customerHtml,
@@ -364,13 +378,16 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       try {
         const companyInfo = await transporter.sendMail({
           from: `"Sri Laxmi Enterprises Website" <${smtpUser}>`,
-          to: companyRecipient,
+          to: companyRecipients,
           replyTo: email,
           subject: companySubject,
           text: companyText,
           html: companyHtml,
         });
-        companyEmailSent = Array.isArray(companyInfo.accepted) && companyInfo.accepted.length > 0;
+        const acceptedSet = new Set(
+          (companyInfo.accepted || []).map((addr) => String(addr).toLowerCase())
+        );
+        companyEmailSent = companyRecipients.every((addr) => acceptedSet.has(addr.toLowerCase()));
       } catch (err) {
         console.error('[send-inquiry] Company notification email failed:', err instanceof Error ? err.message : err);
         companyEmailSent = false;
@@ -399,7 +416,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         ok: false,
         companyEmailSent: false,
         customerEmailSent: false,
-        error: 'Unable to deliver your inquiry at the moment. Please try again or call us directly.',
+        error: 'Unable to submit your request right now. Please try again or contact us directly at +91 77769 09413.',
       });
       return;
     }
@@ -408,6 +425,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       ok: true,
       companyEmailSent: true,
       customerEmailSent,
+      recipientsAccepted: companyRecipients.length,
     });
   } catch (err) {
     console.error('[send-inquiry] Unexpected handler error:', err instanceof Error ? err.message : err);
@@ -415,7 +433,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       ok: false,
       companyEmailSent: false,
       customerEmailSent: false,
-      error: 'Internal server error while processing your request.',
+      error: 'Unable to submit your request right now. Please try again or contact us directly at +91 77769 09413.',
     });
   }
 }

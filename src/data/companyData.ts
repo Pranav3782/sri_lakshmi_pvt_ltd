@@ -75,9 +75,13 @@ export interface ClientBrand {
   brandColor?: string;
 }
 
-// Destination email for all website enquiry & consultation forms.
-// Replace this temporary email with the official email once verified.
-export const FORM_DESTINATION_EMAIL = "suryapranav167@gmail.com";
+// Centralized company notification recipients for all website inquiry & consultation forms.
+export const COMPANY_INQUIRY_RECIPIENTS = [
+  "rishimuni413@gmail.com",
+  "pathakavinash685@gmail.com",
+] as const;
+
+export const FORM_DESTINATION_EMAIL = COMPANY_INQUIRY_RECIPIENTS.join(", ");
 
 export const COMPANY_INFO = {
   name: "Sri Lakshmi Enterprises",
