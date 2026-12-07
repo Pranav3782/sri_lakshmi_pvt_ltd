@@ -141,25 +141,25 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
       </div>
 
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-200 bg-white ${
+        className={`sticky top-0 z-40 w-full transition-all duration-200 bg-white/95 backdrop-blur-md ${
           isScrolled ? 'shadow-md border-b border-[#E8E4DC]' : 'border-b border-[#E8E4DC]/80'
         }`}
       >
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] sm:h-[74px] flex items-center justify-between gap-6">
+        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-8 h-[64px] sm:h-[74px] flex items-center justify-between gap-2 sm:gap-6">
           {/* Brand Logo - Sri Lakshmi Enterprises */}
           <button
             onClick={() => handleLink('home')}
-            className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-[#F36B21] rounded-xs cursor-pointer text-left shrink-0"
+            className="flex items-center gap-2 sm:gap-3 group focus:outline-none focus:ring-2 focus:ring-[#F36B21] rounded-xs cursor-pointer text-left min-w-0 shrink"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#171717] rounded-xs flex items-center justify-center text-white relative shadow-xs group-hover:bg-[#F36B21] transition-colors duration-200 shrink-0">
-              <span className="font-extrabold text-xs sm:text-sm tracking-tighter text-[#F36B21] group-hover:text-white transition-colors">SLE</span>
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-[#171717] rounded-xs flex items-center justify-center text-white relative shadow-xs group-hover:bg-[#F36B21] transition-colors duration-200 shrink-0">
+              <span className="font-extrabold text-[11px] sm:text-sm tracking-tighter text-[#F36B21] group-hover:text-white transition-colors">SLE</span>
               <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 sm:w-3 sm:h-3 bg-[#F36B21] group-hover:bg-[#171717] rounded-xs"></div>
             </div>
-            <div className="flex flex-col text-left">
-              <span className="font-extrabold text-sm sm:text-base xl:text-[18px] leading-tight text-[#171717] tracking-tight font-sans whitespace-nowrap">
+            <div className="flex flex-col text-left min-w-0">
+              <span className="font-extrabold text-[12.5px] sm:text-base xl:text-[18px] leading-tight text-[#171717] tracking-tight font-sans truncate">
                 SRI LAKSHMI <span className="text-[#F36B21]">ENTERPRISES</span>
               </span>
-              <span className="text-[9px] sm:text-[10px] font-bold text-[#777777] uppercase tracking-wider whitespace-nowrap">
+              <span className="text-[8.5px] sm:text-[10px] font-bold text-[#777777] uppercase tracking-wider truncate">
                 Workforce & Staffing Solutions
               </span>
             </div>
@@ -279,20 +279,20 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
           </div>
 
           {/* Mobile Menu Toggle Button */}
-          <div className="flex items-center gap-2 lg:hidden shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
             <button
               onClick={onOpenEnquiry}
-              className="md:hidden bg-[#F36B21] hover:bg-[#D95610] text-white text-[11px] font-bold px-3 py-1.5 rounded-xs cursor-pointer whitespace-nowrap"
+              className="md:hidden bg-[#F36B21] hover:bg-[#D95610] text-white text-[10.5px] sm:text-[11px] font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xs cursor-pointer whitespace-nowrap"
             >
               ENQUIRE
             </button>
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="p-2 text-[#171717] hover:text-[#F36B21] focus:outline-none focus:ring-2 focus:ring-[#F36B21] rounded-xs cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center bg-[#F7F5EF] border border-[#E8E4DC] text-[#171717] hover:text-[#F36B21] hover:border-[#F36B21] focus:outline-none focus:ring-2 focus:ring-[#F36B21] rounded-xs cursor-pointer transition-colors shrink-0"
               aria-label="Toggle mobile menu"
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>

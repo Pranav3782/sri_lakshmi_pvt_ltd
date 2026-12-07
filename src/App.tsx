@@ -14,6 +14,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
 import { EnquiryModal } from './components/EnquiryModal';
+import { RevealSection } from './components/RevealSection';
 
 // Dedicated New Pages
 import { ManpowerCategoriesPage } from './pages/ManpowerCategoriesPage';
@@ -163,25 +164,34 @@ export default function App() {
         />
 
         {/* Workforce Consultation Banner (Overlapping) */}
-        <ConsultationForm />
+        <RevealSection>
+          <ConsultationForm />
+        </RevealSection>
 
         {/* Why Choose Us: Unwavering Commitment to Excellence */}
-        <FeatureSection />
+        <RevealSection>
+          <FeatureSection />
+        </RevealSection>
 
         {/* Client Logo Strip: Horizontal Brand Marquee */}
-        <ClientLogoStrip />
+        <RevealSection>
+          <ClientLogoStrip />
+        </RevealSection>
 
-        {/* Services Section: 8 Core Services with Detail & Enquiry Links */}
-        <ServicesSection
-          onRequestQuoteForService={(serviceId) => {
-            const s = SERVICES_LIST.find(x => x.id === serviceId);
-            handleOpenEnquiry({ service: s?.title });
-          }}
-          onNavigateToService={(serviceId) => navigateTo(`service-${serviceId}`)}
-        />
+        {/* Services Section: 7 Core Services with Detail & Enquiry Links */}
+        <RevealSection>
+          <ServicesSection
+            onRequestQuoteForService={(serviceId) => {
+              const s = SERVICES_LIST.find(x => x.id === serviceId);
+              handleOpenEnquiry({ service: s?.title });
+            }}
+            onNavigateToService={(serviceId) => navigateTo(`service-${serviceId}`)}
+          />
+        </RevealSection>
 
         {/* HOME FEATURE 1: Dedicated Manpower Categories Preview Card */}
-        <section className="bg-white py-16 sm:py-20 border-b border-[#E8E4DC]">
+        <RevealSection>
+          <section className="bg-white py-16 sm:py-20 border-b border-[#E8E4DC]">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
               <div>
@@ -244,13 +254,17 @@ export default function App() {
               ))}
             </div>
           </div>
-        </section>
+          </section>
+        </RevealSection>
 
         {/* Full-Width Industrial Image Banner */}
-        <IndustrialBanner onDiscussClick={() => handleOpenEnquiry()} />
+        <RevealSection>
+          <IndustrialBanner onDiscussClick={() => handleOpenEnquiry()} />
+        </RevealSection>
 
         {/* HOME FEATURE 2: Industries We Serve Preview Section */}
-        <section className="bg-[#F7F5EF] py-16 sm:py-20 border-b border-[#E8E4DC]">
+        <RevealSection>
+          <section className="bg-[#F7F5EF] py-16 sm:py-20 border-b border-[#E8E4DC]">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
               <div>
@@ -298,28 +312,39 @@ export default function App() {
               ))}
             </div>
           </div>
-        </section>
+          </section>
+        </RevealSection>
 
         {/* About Section: Reliable Workforce Solutions & Vision/Mission */}
-        <AboutSection onLearnMore={() => navigateTo('about')} />
+        <RevealSection>
+          <AboutSection onLearnMore={() => navigateTo('about')} />
+        </RevealSection>
 
         {/* Scale Up Strategy: 4 Roadmap Pillars */}
-        <StrategySection />
+        <RevealSection>
+          <StrategySection />
+        </RevealSection>
 
         {/* Key Areas of Specialization */}
-        <SpecializationSection onSelectArea={(areaTitle) => handleOpenEnquiry({ service: areaTitle })} />
+        <RevealSection>
+          <SpecializationSection onSelectArea={(areaTitle) => handleOpenEnquiry({ service: areaTitle })} />
+        </RevealSection>
 
         {/* Esteemed Clients: 22 Client Brands Grid */}
-        <ClientsSection />
+        <RevealSection>
+          <ClientsSection />
+        </RevealSection>
 
         {/* Contact Section: Verified Coordinates & Form */}
-        <ContactSection />
+        <RevealSection>
+          <ContactSection />
+        </RevealSection>
       </>
     );
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F5EF] text-[#343434] selection:bg-[#F36B21] selection:text-white font-sans overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#F7F5EF] text-[#343434] selection:bg-[#F36B21] selection:text-white font-sans overflow-x-clip">
       
       {/* 1. Sticky Navigation Bar */}
       <Navbar
