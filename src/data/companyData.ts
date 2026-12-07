@@ -79,10 +79,6 @@ export interface ClientBrand {
 // Replace this temporary email with the official email once verified.
 export const FORM_DESTINATION_EMAIL = "suryapranav167@gmail.com";
 
-// Optional (Recommended): Get a free Access Key for your email at https://web3forms.com
-// and paste it here for 100% reliable delivery without CORS or third-party downtime.
-export const WEB3FORMS_ACCESS_KEY = "";
-
 export const COMPANY_INFO = {
   name: "Sri Lakshmi Enterprises",
   shortName: "Sri Lakshmi Enterprises",

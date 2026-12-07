@@ -15,7 +15,8 @@ export const ContactPage: React.FC = () => {
     requiredService: SERVICES_LIST[0].title,
     manpowerCategory: 'All / Multiple Categories',
     headcount: '10-25 Employees',
-    message: ''
+    message: '',
+    _gotcha: ''
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -43,24 +44,22 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (isSubmitting || !validate()) return;
 
     setSubmitError(null);
     setIsSubmitting(true);
-    const result = await submitFormToEmail(
-      `New Contact Page Proposal Request from ${formData.companyName}`,
-      {
-        Source: 'Contact Us Page',
-        Name: formData.name,
-        Company: formData.companyName,
-        Phone: formData.phone,
-        Email: formData.email,
-        Service: formData.requiredService,
-        ManpowerCategory: formData.manpowerCategory,
-        Headcount: formData.headcount,
-        Message: formData.message || 'Not specified',
-      }
-    );
+    const result = await submitFormToEmail({
+      source: 'Contact Us Page',
+      name: formData.name,
+      companyName: formData.companyName,
+      phone: formData.phone,
+      email: formData.email,
+      service: formData.requiredService,
+      manpowerCategory: formData.manpowerCategory,
+      headcount: formData.headcount,
+      message: formData.message,
+      _gotcha: formData._gotcha,
+    });
     setIsSubmitting(false);
 
     if (!result.ok) {
@@ -80,9 +79,11 @@ export const ContactPage: React.FC = () => {
       requiredService: SERVICES_LIST[0].title,
       manpowerCategory: 'All / Multiple Categories',
       headcount: '10-25 Employees',
-      message: ''
+      message: '',
+      _gotcha: ''
     });
     setErrors({});
+    setSubmitError(null);
     setIsSubmitted(false);
   };
 
@@ -295,6 +296,16 @@ export const ContactPage: React.FC = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <input
+                    type="text"
+                    name="_gotcha"
+                    value={formData._gotcha}
+                    onChange={(e) => setFormData({ ...formData, _gotcha: e.target.value })}
+                    className="hidden"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Name */}
                     <div>

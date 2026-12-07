@@ -18,7 +18,8 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
     service: initialServiceId || SERVICES_LIST[0].title,
     manpowerCategory: 'All / Multiple Categories',
     headcount: '10-25 Employees',
-    message: ''
+    message: '',
+    _gotcha: ''
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -46,24 +47,22 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (isSubmitting || !validate()) return;
 
     setSubmitError(null);
     setIsSubmitting(true);
-    const result = await submitFormToEmail(
-      `New Contact Inquiry from ${formData.companyName}`,
-      {
-        Source: 'Home Contact Section',
-        Name: formData.name,
-        Company: formData.companyName,
-        Email: formData.email,
-        Phone: formData.phone,
-        Service: formData.service,
-        ManpowerCategory: formData.manpowerCategory,
-        Headcount: formData.headcount,
-        Message: formData.message || 'Not specified',
-      }
-    );
+    const result = await submitFormToEmail({
+      source: 'Home Contact Section',
+      name: formData.name,
+      companyName: formData.companyName,
+      email: formData.email,
+      phone: formData.phone,
+      service: formData.service,
+      manpowerCategory: formData.manpowerCategory,
+      headcount: formData.headcount,
+      message: formData.message,
+      _gotcha: formData._gotcha,
+    });
     setIsSubmitting(false);
 
     if (!result.ok) {
@@ -232,7 +231,7 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                   </div>
                   <h4 className="text-xl font-bold text-[#171717] mb-2">Inquiry Successfully Transmitted</h4>
                   <p className="text-xs sm:text-sm text-[#555555] max-w-md mx-auto mb-6">
-                    Thank you, <strong className="text-[#171717]">{formData.name}</strong> from <strong className="text-[#171717]">{formData.companyName}</strong>. Your inquiry has been assigned to our Medchal regional office. We will reply to <span className="text-[#F36B21] font-semibold">{formData.email}</span> within 2 hours.
+                    Thank you, <strong className="text-[#171717]">{formData.name}</strong> from <strong className="text-[#171717]">{formData.companyName}</strong>. Your inquiry has been sent to our Hyderabad regional office, and a confirmation email has been sent to <span className="text-[#F36B21] font-semibold">{formData.email}</span>.
                   </p>
                   <button
                     onClick={() => {
@@ -244,8 +243,10 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                         service: SERVICES_LIST[0].title,
                         manpowerCategory: 'All / Multiple Categories',
                         headcount: '10-25 Employees',
-                        message: ''
+                        message: '',
+                        _gotcha: ''
                       });
+                      setSubmitError(null);
                       setSubmitted(false);
                     }}
                     className="bg-[#F36B21] hover:bg-[#D95610] text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 rounded-xs transition-colors cursor-pointer"
@@ -255,6 +256,16 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <input
+                    type="text"
+                    name="_gotcha"
+                    value={formData._gotcha}
+                    onChange={(e) => setFormData({ ...formData, _gotcha: e.target.value })}
+                    className="hidden"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Full Name */}
                     <div>

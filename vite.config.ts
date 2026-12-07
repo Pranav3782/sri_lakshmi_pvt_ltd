@@ -1,11 +1,32 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import dotenv from 'dotenv';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+import { handleSendInquiry } from './server/sendInquiryHandler';
+
+// Load .env.local and .env for local API middleware
+dotenv.config({ path: path.resolve(__dirname, '.env.local') });
+dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+function localApiPlugin(): Plugin {
+  return {
+    name: 'local-inquiry-api',
+    configureServer(server) {
+      server.middlewares.use('/api/send-inquiry', async (req, res, next) => {
+        if (req.url && req.url !== '/' && req.url !== '') {
+          next();
+          return;
+        }
+        await handleSendInquiry(req, res);
+      });
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), localApiPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
@@ -17,13 +38,6 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
-      proxy: {
-        '/api/formsubmit': {
-          target: 'https://formsubmit.co',
-          changeOrigin: true,
-          rewrite: (p) => p.replace(/^\/api\/formsubmit/, ''),
-        },
-      },
     },
   };
 });

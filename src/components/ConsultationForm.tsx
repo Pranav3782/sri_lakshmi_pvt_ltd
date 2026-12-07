@@ -9,7 +9,8 @@ export const ConsultationForm: React.FC = () => {
     phone: '',
     email: '',
     serviceId: SERVICES_LIST[0].id,
-    message: ''
+    message: '',
+    _gotcha: ''
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -38,22 +39,20 @@ export const ConsultationForm: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (isSubmitting || !validate()) return;
 
     setSubmitError(null);
     setIsSubmitting(true);
     const serviceTitle = SERVICES_LIST.find((s) => s.id === formData.serviceId)?.title || formData.serviceId;
-    const result = await submitFormToEmail(
-      `New Consultation Request from ${formData.fullName}`,
-      {
-        Source: 'Home Consultation Banner',
-        Name: formData.fullName,
-        Phone: formData.phone,
-        Email: formData.email,
-        Service: serviceTitle,
-        Requirements: formData.message || 'Not specified',
-      }
-    );
+    const result = await submitFormToEmail({
+      source: 'Home Consultation Banner',
+      name: formData.fullName,
+      phone: formData.phone,
+      email: formData.email,
+      service: serviceTitle,
+      message: formData.message,
+      _gotcha: formData._gotcha,
+    });
     setIsSubmitting(false);
 
     if (!result.ok) {
@@ -70,9 +69,11 @@ export const ConsultationForm: React.FC = () => {
       phone: '',
       email: '',
       serviceId: SERVICES_LIST[0].id,
-      message: ''
+      message: '',
+      _gotcha: ''
     });
     setErrors({});
+    setSubmitError(null);
     setIsSubmitted(false);
   };
 
@@ -114,6 +115,16 @@ export const ConsultationForm: React.FC = () => {
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate>
+            <input
+              type="text"
+              name="_gotcha"
+              value={formData._gotcha}
+              onChange={(e) => setFormData({ ...formData, _gotcha: e.target.value })}
+              className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               {/* Full Name */}
               <div className="flex flex-col">
