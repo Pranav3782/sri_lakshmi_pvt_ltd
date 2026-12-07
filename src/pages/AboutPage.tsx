@@ -2,6 +2,7 @@ import React from 'react';
 import { COMPANY_INFO } from '../data/companyData';
 import { Check, ArrowRight, ShieldCheck, Award, Eye, Compass, Phone, ChevronRight, Users, Bike, Cpu, Scale } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
+import { RevealSection } from '../components/RevealSection';
 
 interface AboutPageProps {
   onOpenEnquiry: () => void;
@@ -21,7 +22,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
             <span className="text-[#F36B21] font-semibold">About Us</span>
           </div>
 
-          <div className="max-w-3xl">
+          <RevealSection direction="up" delay={40}>
+            <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-[#F36B21]/20 border border-[#F36B21]/40 px-3 py-1 rounded-full mb-4">
               <span className="w-2 h-2 rounded-full bg-[#F36B21]"></span>
               <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-[#F36B21]">
@@ -46,7 +48,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
-          </div>
+            </div>
+          </RevealSection>
         </div>
       </section>
 
@@ -56,7 +59,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
           
           {/* Collage */}
           <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-[420px] lg:max-w-none">
+            <RevealSection direction="right">
+              <div className="relative mx-auto max-w-[420px] lg:max-w-none">
               <div className="w-[82%] rounded-xs overflow-hidden border-4 border-white shadow-xl">
                 <SafeImage
                   src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=800&q=80"
@@ -85,10 +89,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
                 </div>
               </div>
             </div>
+            </RevealSection>
           </div>
 
           {/* Text Content */}
           <div className="lg:col-span-7 space-y-4">
+            <RevealSection direction="left" delay={100}>
+              <div className="space-y-4">
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#F36B21] block">
               OUR JOURNEY & CAPABILITIES
             </span>
@@ -110,87 +117,102 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
                 “We believe in the philosophy of &lsquo;Do What You Commit.&rsquo; We owe the total responsibility of workers engaged in your premises, adhering to all timely statutory legal compliance with zero botheration for your management.”
               </p>
             </div>
+              </div>
+            </RevealSection>
           </div>
         </div>
 
         {/* 3. 4 Strategic Pillars */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          <div className="bg-white p-6 rounded-xs border border-[#E8E4DC] shadow-xs">
-            <div className="w-10 h-10 rounded-xs bg-[#FFF0E5] text-[#F36B21] flex items-center justify-center mb-4">
-              <Scale className="w-5 h-5" />
+          <RevealSection delay={0} className="h-full">
+            <div className="h-full bg-white p-6 rounded-xs border border-[#E8E4DC] shadow-xs">
+              <div className="w-10 h-10 rounded-xs bg-[#FFF0E5] text-[#F36B21] flex items-center justify-center mb-4">
+                <Scale className="w-5 h-5" />
+              </div>
+              <h4 className="text-sm font-bold text-[#171717] mb-2 uppercase">100% Statutory Compliance</h4>
+              <p className="text-xs text-[#666666] leading-relaxed">
+                Timely EPF, ESIC, Professional Tax, Minimum Wages deposition, and monthly compliance audit dossiers.
+              </p>
             </div>
-            <h4 className="text-sm font-bold text-[#171717] mb-2 uppercase">100% Statutory Compliance</h4>
-            <p className="text-xs text-[#666666] leading-relaxed">
-              Timely EPF, ESIC, Professional Tax, Minimum Wages deposition, and monthly compliance audit dossiers.
-            </p>
-          </div>
+          </RevealSection>
 
-          <div className="bg-white p-6 rounded-xs border border-[#E8E4DC] shadow-xs">
-            <div className="w-10 h-10 rounded-xs bg-[#FFF0E5] text-[#F36B21] flex items-center justify-center mb-4">
-              <Bike className="w-5 h-5" />
+          <RevealSection delay={85} className="h-full">
+            <div className="h-full bg-white p-6 rounded-xs border border-[#E8E4DC] shadow-xs">
+              <div className="w-10 h-10 rounded-xs bg-[#FFF0E5] text-[#F36B21] flex items-center justify-center mb-4">
+                <Bike className="w-5 h-5" />
+              </div>
+              <h4 className="text-sm font-bold text-[#171717] mb-2 uppercase">Mobile Field Supervisors</h4>
+              <p className="text-xs text-[#666666] leading-relaxed">
+                Supervisors facilitated with mobile phones and bikes for rapid on-site transit and instantaneous resolution.
+              </p>
             </div>
-            <h4 className="text-sm font-bold text-[#171717] mb-2 uppercase">Mobile Field Supervisors</h4>
-            <p className="text-xs text-[#666666] leading-relaxed">
-              Supervisors facilitated with mobile phones and bikes for rapid on-site transit and instantaneous resolution.
-            </p>
-          </div>
+          </RevealSection>
 
-          <div className="bg-white p-6 rounded-xs border border-[#E8E4DC] shadow-xs">
-            <div className="w-10 h-10 rounded-xs bg-[#FFF0E5] text-[#F36B21] flex items-center justify-center mb-4">
-              <Cpu className="w-5 h-5" />
+          <RevealSection delay={170} className="h-full">
+            <div className="h-full bg-white p-6 rounded-xs border border-[#E8E4DC] shadow-xs">
+              <div className="w-10 h-10 rounded-xs bg-[#FFF0E5] text-[#F36B21] flex items-center justify-center mb-4">
+                <Cpu className="w-5 h-5" />
+              </div>
+              <h4 className="text-sm font-bold text-[#171717] mb-2 uppercase">Computerized Infrastructure</h4>
+              <p className="text-xs text-[#666666] leading-relaxed">
+                Automated muster roll tracking, biometric logs, and real-time muster reconciliation with corporate clients.
+              </p>
             </div>
-            <h4 className="text-sm font-bold text-[#171717] mb-2 uppercase">Computerized Infrastructure</h4>
-            <p className="text-xs text-[#666666] leading-relaxed">
-              Automated muster roll tracking, biometric logs, and real-time muster reconciliation with corporate clients.
-            </p>
-          </div>
+          </RevealSection>
 
-          <div className="bg-white p-6 rounded-xs border border-[#E8E4DC] shadow-xs">
-            <div className="w-10 h-10 rounded-xs bg-[#FFF0E5] text-[#F36B21] flex items-center justify-center mb-4">
-              <ShieldCheck className="w-5 h-5" />
+          <RevealSection delay={255} className="h-full">
+            <div className="h-full bg-white p-6 rounded-xs border border-[#E8E4DC] shadow-xs">
+              <div className="w-10 h-10 rounded-xs bg-[#FFF0E5] text-[#F36B21] flex items-center justify-center mb-4">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <h4 className="text-sm font-bold text-[#171717] mb-2 uppercase">Zero Client Botheration</h4>
+              <p className="text-xs text-[#666666] leading-relaxed">
+                We assume the total on-premise operational liability, ensuring zero labor friction or management hassle.
+              </p>
             </div>
-            <h4 className="text-sm font-bold text-[#171717] mb-2 uppercase">Zero Client Botheration</h4>
-            <p className="text-xs text-[#666666] leading-relaxed">
-              We assume the total on-premise operational liability, ensuring zero labor friction or management hassle.
-            </p>
-          </div>
+          </RevealSection>
         </div>
 
         {/* 4. Vision & Mission Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          <div className="bg-white p-8 rounded-xs border border-[#E8E4DC] shadow-xs hover:border-[#F36B21] transition-all">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xs bg-[#171717] text-[#F36B21] flex items-center justify-center">
-                <Eye className="w-5 h-5" />
+          <RevealSection delay={0} className="h-full">
+            <div className="h-full bg-white p-8 rounded-xs border border-[#E8E4DC] shadow-xs hover:border-[#F36B21] transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xs bg-[#171717] text-[#F36B21] flex items-center justify-center">
+                  <Eye className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#777777] block">WHERE WE ARE HEADED</span>
+                  <h3 className="text-xl font-extrabold text-[#171717]">Our Vision</h3>
+                </div>
               </div>
-              <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#777777] block">WHERE WE ARE HEADED</span>
-                <h3 className="text-xl font-extrabold text-[#171717]">Our Vision</h3>
-              </div>
+              <p className="text-sm text-[#444444] leading-relaxed">
+                {COMPANY_INFO.vision}
+              </p>
             </div>
-            <p className="text-sm text-[#444444] leading-relaxed">
-              {COMPANY_INFO.vision}
-            </p>
-          </div>
+          </RevealSection>
 
-          <div className="bg-white p-8 rounded-xs border border-[#E8E4DC] shadow-xs hover:border-[#F36B21] transition-all">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xs bg-[#F36B21] text-white flex items-center justify-center">
-                <Compass className="w-5 h-5" />
+          <RevealSection delay={100} className="h-full">
+            <div className="h-full bg-white p-8 rounded-xs border border-[#E8E4DC] shadow-xs hover:border-[#F36B21] transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xs bg-[#F36B21] text-white flex items-center justify-center">
+                  <Compass className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#777777] block">HOW WE DELIVER VALUE</span>
+                  <h3 className="text-xl font-extrabold text-[#171717]">Our Mission</h3>
+                </div>
               </div>
-              <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#777777] block">HOW WE DELIVER VALUE</span>
-                <h3 className="text-xl font-extrabold text-[#171717]">Our Mission</h3>
-              </div>
+              <p className="text-sm text-[#444444] leading-relaxed">
+                {COMPANY_INFO.mission}
+              </p>
             </div>
-            <p className="text-sm text-[#444444] leading-relaxed">
-              {COMPANY_INFO.mission}
-            </p>
-          </div>
+          </RevealSection>
         </div>
 
         {/* 5. Bottom Call to Action */}
-        <div className="bg-[#171717] text-white p-8 sm:p-10 rounded-xs border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <RevealSection>
+          <div className="bg-[#171717] text-white p-8 sm:p-10 rounded-xs border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#F36B21] block mb-1">
               ESTABLISH YOUR OUTSOURCING PARTNERSHIP
@@ -211,7 +233,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
               REQUEST CONSULTATION
             </button>
           </div>
-        </div>
+          </div>
+        </RevealSection>
 
       </section>
     </div>

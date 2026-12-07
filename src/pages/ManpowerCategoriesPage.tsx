@@ -2,6 +2,7 @@ import React from 'react';
 import { MANPOWER_CATEGORIES, ManpowerCategory } from '../data/companyData';
 import { ArrowRight, CheckCircle2, ShieldCheck, Award, Users, ChevronRight, Sparkles } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
+import { RevealSection } from '../components/RevealSection';
 
 interface ManpowerCategoriesPageProps {
   onOpenEnquiry: (categoryTitle?: string) => void;
@@ -25,7 +26,8 @@ export const ManpowerCategoriesPage: React.FC<ManpowerCategoriesPageProps> = ({
             <span className="text-[#F36B21] font-semibold">Manpower Categories</span>
           </div>
 
-          <div className="max-w-3xl">
+          <RevealSection direction="up" delay={40}>
+            <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-[#F36B21]/20 border border-[#F36B21]/40 px-3 py-1 rounded-full mb-4">
               <span className="w-2 h-2 rounded-full bg-[#F36B21]"></span>
               <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-[#F36B21]">
@@ -55,7 +57,8 @@ export const ManpowerCategoriesPage: React.FC<ManpowerCategoriesPageProps> = ({
                 <span>100% EPF, ESIC & Statutory Compliance</span>
               </div>
             </div>
-          </div>
+            </div>
+          </RevealSection>
         </div>
 
         {/* Decorative corner accent */}
@@ -79,10 +82,10 @@ export const ManpowerCategoriesPage: React.FC<ManpowerCategoriesPageProps> = ({
         {/* Categories Stacked Cards */}
         <div className="space-y-10 sm:space-y-12">
           {MANPOWER_CATEGORIES.map((cat, index) => (
-            <div
-              key={cat.id}
-              className="bg-white rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] shadow-[0_6px_25px_rgba(25,25,25,0.04)] hover:shadow-[0_12px_36px_rgba(243,107,33,0.12)] transition-all duration-300 overflow-hidden"
-            >
+            <RevealSection key={cat.id} delay={index * 80}>
+              <div
+                className="bg-white rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] shadow-[0_6px_25px_rgba(25,25,25,0.04)] hover:shadow-[0_12px_36px_rgba(243,107,33,0.12)] transition-all duration-300 overflow-hidden"
+              >
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 
                 {/* Category Image Column (5 cols) */}
@@ -186,12 +189,14 @@ export const ManpowerCategoriesPage: React.FC<ManpowerCategoriesPageProps> = ({
                 </div>
 
               </div>
-            </div>
+              </div>
+            </RevealSection>
           ))}
         </div>
 
         {/* 3. Bottom Assurance Banner */}
-        <div className="mt-16 bg-[#171717] text-white p-8 sm:p-10 rounded-xs border border-white/10 shadow-lg flex flex-col lg:flex-row items-center justify-between gap-6">
+        <RevealSection>
+          <div className="mt-16 bg-[#171717] text-white p-8 sm:p-10 rounded-xs border border-white/10 shadow-lg flex flex-col lg:flex-row items-center justify-between gap-6">
           <div>
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#F36B21] block mb-1">
               CUSTOM WORKFORCE ROSTERS
@@ -218,7 +223,8 @@ export const ManpowerCategoriesPage: React.FC<ManpowerCategoriesPageProps> = ({
               CONTACT OUR TEAM
             </button>
           </div>
-        </div>
+          </div>
+        </RevealSection>
 
       </section>
     </div>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { INDUSTRIES_SERVED, IndustryItem } from '../data/companyData';
 import { ArrowRight, CheckCircle2, ShieldCheck, ChevronRight, Building2, Factory, Warehouse, HeartPulse, Building, Hotel, ShoppingBag, HardHat, GraduationCap } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
+import { RevealSection } from '../components/RevealSection';
 
 interface IndustriesPageProps {
   onOpenEnquiry: (industryName?: string) => void;
@@ -50,7 +51,8 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
             <span className="text-[#F36B21] font-semibold">Industries We Serve</span>
           </div>
 
-          <div className="max-w-3xl">
+          <RevealSection direction="up" delay={40}>
+            <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-[#F36B21]/20 border border-[#F36B21]/40 px-3 py-1 rounded-full mb-4">
               <span className="w-2 h-2 rounded-full bg-[#F36B21]"></span>
               <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-[#F36B21]">
@@ -80,7 +82,8 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
                 <span>Pan-India Regulatory & Safety Alignment</span>
               </div>
             </div>
-          </div>
+            </div>
+          </RevealSection>
         </div>
 
         {/* Decorative background glow */}
@@ -102,10 +105,10 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {INDUSTRIES_SERVED.map((ind, index) => (
-            <div
-              key={ind.id}
-              className="bg-white rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] shadow-[0_4px_20px_rgba(25,25,25,0.04)] hover:shadow-[0_12px_32px_rgba(243,107,33,0.12)] transition-all duration-200 overflow-hidden flex flex-col justify-between group"
-            >
+            <RevealSection key={ind.id} delay={(index % 4) * 75} className="h-full">
+              <div
+                className="h-full bg-white rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] shadow-[0_4px_20px_rgba(25,25,25,0.04)] hover:shadow-[0_12px_32px_rgba(243,107,33,0.12)] transition-all duration-200 overflow-hidden flex flex-col justify-between group"
+              >
               <div>
                 {/* Image Header with Index */}
                 <div className="relative h-48 w-full overflow-hidden bg-gray-100">
@@ -175,7 +178,8 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-            </div>
+              </div>
+            </RevealSection>
           ))}
         </div>
 

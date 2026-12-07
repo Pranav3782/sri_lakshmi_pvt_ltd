@@ -2,6 +2,7 @@ import React from 'react';
 import { SERVICES_LIST, ServiceItem } from '../data/companyData';
 import { ArrowRight, CheckCircle2, ShieldCheck, ChevronRight, Sparkles, Building2, Phone, Mail, Award, Clock } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
+import { RevealSection } from '../components/RevealSection';
 
 interface ServiceDetailPageProps {
   serviceId: string;
@@ -50,7 +51,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             <span className="text-[#F36B21] font-semibold">{service.category}</span>
           </div>
 
-          <div className="max-w-3xl">
+          <RevealSection direction="up" delay={40}>
+            <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-[#F36B21]/20 border border-[#F36B21]/40 px-3 py-1 rounded-full mb-4">
               <span className="w-2 h-2 rounded-full bg-[#F36B21]"></span>
               <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-[#F36B21]">
@@ -82,7 +84,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                 CONTACT OPERATIONS
               </button>
             </div>
-          </div>
+            </div>
+          </RevealSection>
         </div>
       </section>
 
@@ -302,7 +305,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         </div>
 
         {/* 3. Bottom Call To Action Banner */}
-        <div className="mt-16 bg-[#F36B21] text-white p-8 sm:p-10 rounded-xs shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+        <RevealSection>
+          <div className="mt-16 bg-[#F36B21] text-white p-8 sm:p-10 rounded-xs shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-white/80 block mb-1">
               READY TO STRENGTHEN YOUR WORKFORCE?
@@ -321,7 +325,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           >
             REQUEST A PROPOSAL
           </button>
-        </div>
+          </div>
+        </RevealSection>
 
       </section>
     </div>

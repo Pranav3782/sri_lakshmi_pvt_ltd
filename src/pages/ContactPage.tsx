@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { COMPANY_INFO, SERVICES_LIST, MANPOWER_CATEGORIES } from '../data/companyData';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle, ShieldCheck, ChevronRight, Building2, User } from 'lucide-react';
 import { useCopyContact } from '../components/CopyContext';
+import { RevealSection } from '../components/RevealSection';
 
 export const ContactPage: React.FC = () => {
   const { copyText } = useCopyContact();
@@ -76,7 +77,8 @@ export const ContactPage: React.FC = () => {
             <span className="text-[#F36B21] font-semibold">Contact Us</span>
           </div>
 
-          <div className="max-w-3xl">
+          <RevealSection direction="up" delay={40}>
+            <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-[#F36B21]/20 border border-[#F36B21]/40 px-3 py-1 rounded-full mb-4">
               <span className="w-2 h-2 rounded-full bg-[#F36B21]"></span>
               <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-[#F36B21]">
@@ -91,16 +93,19 @@ export const ContactPage: React.FC = () => {
             <p className="text-sm sm:text-base text-gray-300 leading-relaxed font-normal mb-8 max-w-2xl">
               Connect directly with our regional operations coordinators at Sri Lakshmi Enterprises to discuss customized contractual staffing, facility housekeeping, loading/unloading, or security services.
             </p>
-          </div>
+            </div>
+          </RevealSection>
         </div>
       </section>
 
       {/* 2. Main Two-Column Contact & Enquiry Section */}
-      <section className="py-16 sm:py-20 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 sm:py-20 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           
           {/* Left Column (5 cols): Verified Company Coordinates */}
           <div className="lg:col-span-5 space-y-6">
+            <RevealSection direction="right">
+              <div className="space-y-6">
             
             <div className="bg-white p-6 sm:p-8 rounded-xs border border-[#E8E4DC] shadow-xs">
               <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#F36B21] block mb-1">
@@ -239,11 +244,14 @@ export const ContactPage: React.FC = () => {
               </div>
             </div>
 
+              </div>
+            </RevealSection>
           </div>
 
           {/* Right Column (7 cols): Full Comprehensive Enquiry Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white p-7 sm:p-9 lg:p-10 rounded-xs border border-[#E8E4DC] shadow-[0_8px_30px_rgba(25,25,25,0.04)]">
+            <RevealSection direction="left" delay={100}>
+              <div className="bg-white p-7 sm:p-9 lg:p-10 rounded-xs border border-[#E8E4DC] shadow-[0_8px_30px_rgba(25,25,25,0.04)]">
               
               <div className="mb-6 pb-4 border-b border-[#F7F5EF]">
                 <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#F36B21] block mb-1">
@@ -472,7 +480,8 @@ export const ContactPage: React.FC = () => {
                 </form>
               )}
 
-            </div>
+              </div>
+            </RevealSection>
           </div>
 
         </div>

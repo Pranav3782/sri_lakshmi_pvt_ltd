@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { SERVICES_LIST, ServiceItem } from '../data/companyData';
 import { ArrowRight, CheckCircle2, ShieldCheck, ChevronRight, Sparkles, Building2, Layers } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
+import { RevealSection } from '../components/RevealSection';
 
 interface ServicesPageProps {
   onSelectService: (serviceId: string) => void;
@@ -40,7 +41,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             <span className="text-[#F36B21] font-semibold">Our Services</span>
           </div>
 
-          <div className="max-w-3xl">
+          <RevealSection direction="up" delay={40}>
+            <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-[#F36B21]/20 border border-[#F36B21]/40 px-3 py-1 rounded-full mb-4">
               <span className="w-2 h-2 rounded-full bg-[#F36B21]"></span>
               <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-[#F36B21]">
@@ -65,7 +67,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
-          </div>
+            </div>
+          </RevealSection>
         </div>
       </section>
 
@@ -92,10 +95,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         {/* 8 Services Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredServices.map((service, index) => (
-            <div
-              key={service.id}
-              className="bg-white rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] shadow-[0_4px_20px_rgba(25,25,25,0.04)] hover:shadow-[0_12px_36px_rgba(243,107,33,0.12)] transition-all duration-200 overflow-hidden flex flex-col justify-between group"
-            >
+            <RevealSection key={service.id} delay={(index % 3) * 85} className="h-full">
+              <div
+                className="h-full bg-white rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] shadow-[0_4px_20px_rgba(25,25,25,0.04)] hover:shadow-[0_12px_36px_rgba(243,107,33,0.12)] transition-all duration-200 overflow-hidden flex flex-col justify-between group"
+              >
               <div>
                 {/* Image Header with Badge */}
                 <div className="relative h-52 w-full overflow-hidden bg-gray-100">
@@ -164,7 +167,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </button>
               </div>
 
-            </div>
+              </div>
+            </RevealSection>
           ))}
         </div>
 
