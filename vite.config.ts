@@ -18,6 +18,8 @@ function localApiPlugin(): Plugin {
           next();
           return;
         }
+        dotenv.config({ path: path.resolve(__dirname, '.env.local'), override: true });
+        dotenv.config({ path: path.resolve(__dirname, '.env'), override: true });
         await inquiryHandler(req, res);
       });
     },
