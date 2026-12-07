@@ -36,7 +36,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
             </h1>
 
             <p className="text-sm sm:text-base text-gray-300 leading-relaxed font-normal mb-8 max-w-2xl">
-              Sri Lakshmi Enterprises delivers contractual staffing, facility housekeeping, loading/unloading operations, and industrial support services backed by 100% legal compliance and active on-site supervisory mobility.
+              SRI LAXMI ENTERPRISES Pvt Ltd delivers contractual staffing, facility housekeeping, loading/unloading operations, and industrial support services backed by 100% legal compliance and active on-site supervisory mobility.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -218,7 +218,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry, onNavigateC
               ESTABLISH YOUR OUTSOURCING PARTNERSHIP
             </span>
             <h3 className="text-xl sm:text-2xl font-black text-white mb-2">
-              Speak with Sri Lakshmi Enterprises Leadership
+              Speak with SRI LAXMI ENTERPRISES Pvt Ltd Leadership
             </h3>
             <p className="text-xs sm:text-sm text-gray-300 max-w-xl">
               Experience the difference of zero botheration workforce management at nominal, transparent commercial terms.

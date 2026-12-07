@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </div>
               <div>
                 <span className="font-extrabold text-base sm:text-lg text-white block leading-tight font-sans">
-                  SRI LAKSHMI <span className="text-[#F36B21]">ENTERPRISES</span>
+                  SRI LAXMI <span className="text-[#F36B21]">ENTERPRISES Pvt Ltd</span>
                 </span>
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
                   Workforce & Staffing Solutions
@@ -178,7 +178,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
           <div>
-            © {new Date().getFullYear()} <strong>Sri Lakshmi Enterprises</strong> All rights reserved.
+            © {new Date().getFullYear()} <strong>SRI LAXMI ENTERPRISES Pvt Ltd</strong> All rights reserved.
           </div>
 
           <div className="flex items-center gap-6">

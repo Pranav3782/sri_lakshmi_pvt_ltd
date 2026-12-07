@@ -118,7 +118,7 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
               </h2>
 
               <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-8">
-                Reach out to our leadership and operations team at <strong>Sri Lakshmi Enterprises</strong> to discuss your contractual staffing, housekeeping, loading/unloading, security, or facility management requirements across India.
+                Reach out to our leadership and operations team at <strong>SRI LAXMI ENTERPRISES Pvt Ltd</strong> to discuss your contractual staffing, housekeeping, loading/unloading, security, or facility management requirements across India.
               </p>
 
               {/* Contact Information Blocks */}

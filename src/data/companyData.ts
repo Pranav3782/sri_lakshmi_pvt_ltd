@@ -84,8 +84,8 @@ export const COMPANY_INQUIRY_RECIPIENTS = [
 export const FORM_DESTINATION_EMAIL = COMPANY_INQUIRY_RECIPIENTS.join(", ");
 
 export const COMPANY_INFO = {
-  name: "Sri Lakshmi Enterprises",
-  shortName: "Sri Lakshmi Enterprises",
+  name: "SRI LAXMI ENTERPRISES Pvt Ltd",
+  shortName: "SRI LAXMI ENTERPRISES Pvt Ltd",
   subBrand: "Riddhi & Siddhi",
   proprietor: "Rishimuni Pathak",
   tagline: "Reliable Workforce, Staffing & Facility Management Solutions",
@@ -113,7 +113,7 @@ export const COMPANY_INFO = {
   },
   workingHours: "Monday - Saturday: 9:00 AM - 7:00 PM (24/7 Field Support)",
   aboutParagraphs: [
-    "Sri Lakshmi Enterprises is a leading provider of comprehensive manpower, contractual staffing, and facility management services across India. We specialize in warehousing, logistics, manufacturing production, housekeeping, loading/unloading, corporate security, and office management.",
+    "SRI LAXMI ENTERPRISES Pvt Ltd is a leading provider of comprehensive manpower, contractual staffing, and facility management services across India. We specialize in warehousing, logistics, manufacturing production, housekeeping, loading/unloading, corporate security, and office management.",
     "With a customer-centric approach, we deliver tailored workforce solutions that enhance operational efficiency, maximize floor productivity, and ensure total statutory legal compliance. Backed by a team of experienced HR professionals, legal experts, and mobile field supervisors, we ensure top-tier service quality and reliability.",
     "We have pleasure in providing manpower services on 'CONTRACTUAL' basis—whether temporary, casual, seasonal, or need-based. From large-scale dispatch, goods handling, and cross-docking to assembly line operations, security guarding, and corporate facility housekeeping, our active field supervisors are facilitated with mobile phones and bikes to provide immediate on-site problem resolution.",
     "We assume total legal and operational responsibility for workers engaged in your premises. We strictly adhere to all timely statutory legal compliance (EPF, ESIC, Minimum Wages Act, Contract Labour Regulation Act) in a systematic manner. Guided by our philosophy of 'Do What You Commit,' we guarantee zero botheration services at a very nominal cost."
@@ -156,7 +156,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Housekeeping Services",
     category: "Facility Management",
     shortDesc: "Complete corporate, commercial, and industrial housekeeping solutions including deep cleaning, washroom hygiene, and round-the-clock facility maintenance.",
-    fullDesc: "Sri Lakshmi Enterprises provides professional, mechanized, and manual housekeeping services tailored for modern corporate headquarters, manufacturing plants, logistics hubs, retail complexes, and healthcare facilities. Our trained housekeeping personnel follow rigorous sanitation protocols, utilizing eco-friendly chemicals and advanced cleaning machinery to maintain impeccable cleanliness, hygienic environments, and healthy workplaces.",
+    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd provides professional, mechanized, and manual housekeeping services tailored for modern corporate headquarters, manufacturing plants, logistics hubs, retail complexes, and healthcare facilities. Our trained housekeeping personnel follow rigorous sanitation protocols, utilizing eco-friendly chemicals and advanced cleaning machinery to maintain impeccable cleanliness, hygienic environments, and healthy workplaces.",
     imageUrl: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85",
     iconName: "Sparkles",
     features: [
@@ -213,7 +213,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Loading & Unloading Services",
     category: "Supply Chain & Logistics",
     shortDesc: "Vigorous, safety-certified manpower for container stuffing/destuffing, warehouse material handling, packing, and high-velocity goods shifting.",
-    fullDesc: "Our Loading & Unloading Services deliver physically fit, safety-oriented, and disciplined workforce specialized in handling fast-turnaround freight, container shipments, heavy machinery, delicate merchandise, and palletized cargo. Sri Lakshmi Enterprises ensures zero cargo damage, rapid truck turnaround times, and round-the-clock availability for logistics parks, freight terminals, and distribution centers.",
+    fullDesc: "Our Loading & Unloading Services deliver physically fit, safety-oriented, and disciplined workforce specialized in handling fast-turnaround freight, container shipments, heavy machinery, delicate merchandise, and palletized cargo. SRI LAXMI ENTERPRISES Pvt Ltd ensures zero cargo damage, rapid truck turnaround times, and round-the-clock availability for logistics parks, freight terminals, and distribution centers.",
     imageUrl: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85",
     iconName: "Truck",
     features: [
@@ -270,7 +270,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Security Services",
     category: "Asset & Personnel Protection",
     shortDesc: "Vigilant, disciplined security guards, perimeter monitoring, gate pass control, and visitor management for commercial and industrial facilities.",
-    fullDesc: "Sri Lakshmi Enterprises provides comprehensive physical security and access management solutions engineered to protect enterprise assets, industrial premises, corporate personnel, and intellectual property. Our security guards undergo stringent background verification, fitness assessments, emergency response drills, and customer service orientation before deployment.",
+    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd provides comprehensive physical security and access management solutions engineered to protect enterprise assets, industrial premises, corporate personnel, and intellectual property. Our security guards undergo stringent background verification, fitness assessments, emergency response drills, and customer service orientation before deployment.",
     imageUrl: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=85",
     iconName: "Shield",
     features: [
@@ -327,7 +327,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Comprehensive Manpower Sourcing and Management",
     category: "Talent Acquisition & Deployment",
     shortDesc: "End-to-end talent sourcing, thorough background vetting, and contractual management across technical, skilled, and general workforce pools.",
-    fullDesc: "Sri Lakshmi Enterprises handles the entire workforce lifecycle from candidate sourcing, rigorous document verification, and medical checks to payroll administration and on-site attendance management, ensuring zero friction for enterprise operations.",
+    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd handles the entire workforce lifecycle from candidate sourcing, rigorous document verification, and medical checks to payroll administration and on-site attendance management, ensuring zero friction for enterprise operations.",
     imageUrl: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85",
     iconName: "Users",
     features: [
@@ -508,7 +508,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Room Shifting & Relocation Services",
     category: "Supply Chain & Logistics",
     shortDesc: "Safe, organized packing, lifting, room shifting, and office/residential relocation support with trained handling crews.",
-    fullDesc: "Sri Lakshmi Enterprises provides dependable Room Shifting & Relocation manpower for offices, hostels, residential complexes, and commercial premises. Our disciplined shifting teams handle dismantling, careful packing, furniture movement, loading, transit coordination, and re-arrangement with zero damage.",
+    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd provides dependable Room Shifting & Relocation manpower for offices, hostels, residential complexes, and commercial premises. Our disciplined shifting teams handle dismantling, careful packing, furniture movement, loading, transit coordination, and re-arrangement with zero damage.",
     imageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
     iconName: "Truck",
     features: [
@@ -588,7 +588,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Pest Control Services",
     category: "Facility Management",
     shortDesc: "Safe, certified residential, commercial, and industrial pest control treatments for termites, rodents, cockroaches, and mosquitoes.",
-    fullDesc: "Sri Lakshmi Enterprises delivers comprehensive Pest Control Services for factories, warehouses, offices, hospitals, and residential properties. Using government-approved, low-odor formulations and trained technicians, we eliminate pests while keeping employees, inventory, and food-grade zones completely safe.",
+    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd delivers comprehensive Pest Control Services for factories, warehouses, offices, hospitals, and residential properties. Using government-approved, low-odor formulations and trained technicians, we eliminate pests while keeping employees, inventory, and food-grade zones completely safe.",
     imageUrl: "https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=1200&q=80",
     iconName: "Shield",
     features: [
@@ -668,7 +668,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Welder, Electrician & ITI Workers",
     category: "Talent Acquisition & Deployment",
     shortDesc: "Certified Welders, Licensed Electricians, and trade-qualified ITI Workers for industrial fabrication, electrical maintenance, and plant operations.",
-    fullDesc: "Sri Lakshmi Enterprises supplies trade-certified Welders, Electricians, and ITI Workers for manufacturing plants, construction projects, commercial complexes, and facility maintenance teams. Every technician is vetted for trade credentials, safety compliance, and hands-on troubleshooting experience.",
+    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd supplies trade-certified Welders, Electricians, and ITI Workers for manufacturing plants, construction projects, commercial complexes, and facility maintenance teams. Every technician is vetted for trade credentials, safety compliance, and hands-on troubleshooting experience.",
     imageUrl: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80",
     iconName: "Factory",
     features: [
@@ -841,7 +841,7 @@ export const INDUSTRIES_SERVED: IndustryItem[] = [
     slug: "manufacturing-and-industrial",
     name: "Manufacturing and Industrial Facilities",
     tagline: "High-productivity workforce for factories, automotive, chemicals & plants",
-    description: "Sri Lakshmi Enterprises supplies specialized production operators, assembly line workers, maintenance technicians, and shop-floor helpers to manufacturing facilities across India. We ensure maximum line uptime and complete labor law compliance.",
+    description: "SRI LAXMI ENTERPRISES Pvt Ltd supplies specialized production operators, assembly line workers, maintenance technicians, and shop-floor helpers to manufacturing facilities across India. We ensure maximum line uptime and complete labor law compliance.",
     workforceSolutions: [
       "Multi-shift assembly line operators and sub-unit tenders",
       "Industrial housekeeping and shop-floor degreasing crews",

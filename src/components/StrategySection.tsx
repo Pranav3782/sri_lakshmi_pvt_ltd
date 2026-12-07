@@ -65,7 +65,7 @@ export const StrategySection: React.FC = () => {
               </div>
 
               <div className="mt-6 pt-4 border-t border-[#F7F5EF] flex items-center justify-between text-[11px] font-bold text-[#777777]">
-                <span>Sri Lakshmi Enterprises Strategic Pillar</span>
+                <span>SRI LAXMI ENTERPRISES Pvt Ltd Strategic Pillar</span>
                 <span className="text-[#F36B21] font-extrabold">Active</span>
               </div>
               </div>

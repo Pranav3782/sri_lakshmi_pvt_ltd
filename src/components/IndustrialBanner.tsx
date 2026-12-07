@@ -40,7 +40,7 @@ export const IndustrialBanner: React.FC<BannerProps> = ({ onDiscussClick }) => {
           </h2>
 
           <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-8 max-w-2xl font-normal">
-            Whether scaling high-throughput e-commerce fulfillment or optimizing multi-shift manufacturing, Sri Lakshmi Enterprises provides pre-vetted, disciplined, and legally compliant contractual manpower that drives operational velocity.
+            Whether scaling high-throughput e-commerce fulfillment or optimizing multi-shift manufacturing, SRI LAXMI ENTERPRISES Pvt Ltd provides pre-vetted, disciplined, and legally compliant contractual manpower that drives operational velocity.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">

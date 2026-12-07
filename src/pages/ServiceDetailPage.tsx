@@ -117,7 +117,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
                 <div className="absolute bottom-4 left-4 text-white text-xs font-semibold bg-black/60 px-3 py-1.5 rounded-xs backdrop-blur-xs">
-                  Sri Lakshmi Enterprises • On-Site Deployed Workforce
+                  SRI LAXMI ENTERPRISES Pvt Ltd • On-Site Deployed Workforce
                 </div>
               </div>
 
@@ -168,7 +168,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               </div>
             </div>
 
-            {/* 2.3 Benefits of Choosing Sri Lakshmi Enterprises */}
+            {/* 2.3 Benefits of Choosing SRI LAXMI ENTERPRISES Pvt Ltd */}
             <div className="bg-white p-6 sm:p-8 lg:p-10 rounded-xs border border-[#E8E4DC] shadow-xs">
               <div className="inline-flex items-center gap-2 mb-2">
                 <span className="w-2 h-2 rounded-full bg-[#F36B21]"></span>
@@ -177,7 +177,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                 </span>
               </div>
               <h3 className="text-2xl font-extrabold text-[#171717] mb-6">
-                Benefits of Choosing Sri Lakshmi Enterprises
+                Benefits of Choosing SRI LAXMI ENTERPRISES Pvt Ltd
               </h3>
 
               <div className="space-y-3.5">
@@ -296,7 +296,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               <ShieldCheck className="w-5 h-5 text-[#2F8B62] shrink-0 mt-0.5" />
               <div className="text-xs text-[#555555]">
                 <strong className="text-[#171717] block mb-0.5">100% Legal Indemnification</strong>
-                Sri Lakshmi Enterprises assumes full statutory responsibility for EPF, ESIC, Minimum Wages, and labor documentation.
+                SRI LAXMI ENTERPRISES Pvt Ltd assumes full statutory responsibility for EPF, ESIC, Minimum Wages, and labor documentation.
               </div>
             </div>
 

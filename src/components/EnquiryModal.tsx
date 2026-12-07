@@ -146,7 +146,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
             <div className="flex items-center gap-2 mb-2">
               <span className="w-2 h-2 rounded-full bg-[#F36B21]"></span>
               <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#F36B21]">
-                SRI LAKSHMI ENTERPRISES
+                SRI LAXMI ENTERPRISES Pvt Ltd
               </span>
             </div>
             <h3 className="text-xl sm:text-2xl font-extrabold text-[#171717] mb-1 font-sans">

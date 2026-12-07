@@ -55,7 +55,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             </h1>
 
             <p className="text-sm sm:text-base text-gray-300 leading-relaxed font-normal mb-8 max-w-2xl">
-              Sri Lakshmi Enterprises provides complete end-to-end contractual staffing, corporate housekeeping, loading & unloading, security guarding, and industrial support solutions across India.
+              SRI LAXMI ENTERPRISES Pvt Ltd provides complete end-to-end contractual staffing, corporate housekeeping, loading & unloading, security guarding, and industrial support solutions across India.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">

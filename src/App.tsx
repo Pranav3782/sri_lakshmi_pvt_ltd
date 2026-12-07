@@ -158,7 +158,7 @@ export default function App() {
     // 7. Default Flagship Home Page
     return (
       <>
-        {/* Hero Section: Sri Lakshmi Enterprises Corporate Workforce Solutions */}
+        {/* Hero Section: SRI LAXMI ENTERPRISES Pvt Ltd Corporate Workforce Solutions */}
         <HeroSection
           onExploreClick={() => navigateTo('services')}
           onAboutClick={() => navigateTo('about')}

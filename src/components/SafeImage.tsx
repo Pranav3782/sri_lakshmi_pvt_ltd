@@ -20,7 +20,7 @@ const DEFAULT_FALLBACKS: Record<string, string> = {
 
 export const SafeImage: React.FC<SafeImageProps> = ({
   src,
-  alt = 'Sri Lakshmi Enterprises Workforce',
+  alt = 'SRI LAXMI ENTERPRISES Pvt Ltd Workforce',
   className = '',
   fallbackSrc,
   category = 'general',

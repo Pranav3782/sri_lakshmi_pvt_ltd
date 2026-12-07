@@ -65,7 +65,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
             </h1>
 
             <p className="text-sm sm:text-base text-gray-300 leading-relaxed font-normal mb-8 max-w-2xl">
-              From high-throughput warehouse logistics and 24/7 manufacturing plants to sterile healthcare facilities and premium corporate offices, Sri Lakshmi Enterprises delivers custom-tailored, compliance-backed manpower across India's key industrial sectors.
+              From high-throughput warehouse logistics and 24/7 manufacturing plants to sterile healthcare facilities and premium corporate offices, SRI LAXMI ENTERPRISES Pvt Ltd delivers custom-tailored, compliance-backed manpower across India's key industrial sectors.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -194,7 +194,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
                 Zero Botheration & Total On-Site Employer Responsibility
               </h4>
               <p className="text-xs sm:text-sm text-[#555555] max-w-xl">
-                Sri Lakshmi Enterprises assumes complete statutory legal compliance for all deployed personnel, including monthly EPF/ESIC rosters, minimum wages audits, and mobile field supervisor oversight.
+                SRI LAXMI ENTERPRISES Pvt Ltd assumes complete statutory legal compliance for all deployed personnel, including monthly EPF/ESIC rosters, minimum wages audits, and mobile field supervisor oversight.
               </p>
             </div>
           </div>
