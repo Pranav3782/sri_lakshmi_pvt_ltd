@@ -164,7 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
             className="flex items-center gap-2 sm:gap-3 group focus:outline-none focus:ring-2 focus:ring-[#F36B21] rounded-xs cursor-pointer text-left min-w-0 shrink"
           >
             <img
-              src="/assets/logo.jpg"
+              src="/assets/logo.png"
               alt="SRI LAXMI ENTERPRISES SERVICE Logo"
               className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0"
             />
@@ -331,7 +331,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
               <div className="flex items-center justify-between pb-4 border-b border-[#E8E4DC]">
                 <div className="flex items-center gap-2.5">
                   <img
-                    src="/assets/logo.jpg"
+                    src="/assets/logo.png"
                     alt="SRI LAXMI ENTERPRISES SERVICE Logo"
                     className="w-10 h-10 object-contain shrink-0"
                   />

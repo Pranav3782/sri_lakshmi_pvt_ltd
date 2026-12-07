@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3 mb-5">
               <img
-                src="/assets/logo.jpg"
+                src="/assets/logo.png"
                 alt="SRI LAXMI ENTERPRISES SERVICE Logo"
                 className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0"
               />
