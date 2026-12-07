@@ -1,6 +1,7 @@
 import React from 'react';
 import { Users, Target, ShieldCheck, Handshake } from 'lucide-react';
 import { WHY_CHOOSE_US_ITEMS } from '../data/companyData';
+import { RevealSection } from './RevealSection';
 
 export const FeatureSection: React.FC = () => {
   const getIcon = (iconName: string) => {
@@ -40,10 +41,10 @@ export const FeatureSection: React.FC = () => {
         {/* 4 Feature Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {WHY_CHOOSE_US_ITEMS.map((item, index) => (
-            <div
-              key={item.id}
-              className="group relative bg-[#F7F5EF] hover:bg-white p-7 rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] transition-all duration-200 shadow-[0_4px_18px_rgba(25,25,25,0.03)] hover:shadow-[0_10px_30px_rgba(243,107,33,0.12)] flex flex-col justify-between"
-            >
+            <RevealSection key={item.id} delay={index * 90} className="h-full">
+              <div
+                className="h-full group relative bg-[#F7F5EF] hover:bg-white p-7 rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] transition-all duration-200 shadow-[0_4px_18px_rgba(25,25,25,0.03)] hover:shadow-[0_10px_30px_rgba(243,107,33,0.12)] flex flex-col justify-between"
+              >
               <div>
                 {/* Icon Wrapper */}
                 <div className="w-13 h-13 rounded-xs bg-white group-hover:bg-[#FFF0E5] text-[#F36B21] flex items-center justify-center mb-6 border border-[#E8E4DC] group-hover:border-[#F36B21]/30 transition-colors duration-200">
@@ -66,7 +67,8 @@ export const FeatureSection: React.FC = () => {
                 <span>Pillar 0{index + 1}</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E8E4DC] group-hover:bg-[#F36B21] transition-colors"></span>
               </div>
-            </div>
+              </div>
+            </RevealSection>
           ))}
         </div>
 

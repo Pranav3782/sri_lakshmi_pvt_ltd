@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Award, ShieldCheck } from 'lucide-react';
 import { SafeImage } from './SafeImage';
+import { RevealSection } from './RevealSection';
 
 interface HeroProps {
   onExploreClick: () => void;
@@ -17,6 +18,7 @@ export const HeroSection: React.FC<HeroProps> = ({ onExploreClick, onAboutClick 
           
           {/* Left Column: Headline, Trust Badge, Description, Buttons, Metrics */}
           <div className="md:col-span-7 lg:col-span-6 flex flex-col justify-center text-left z-10 order-1">
+            <RevealSection direction="up" delay={40}>
             
             {/* Small Trust Badge */}
             <div className="inline-flex items-center gap-2 bg-white border border-[#E8E4DC] px-3 sm:px-3.5 py-1.5 rounded-full w-fit mb-4 sm:mb-5 shadow-xs">
@@ -71,11 +73,13 @@ export const HeroSection: React.FC<HeroProps> = ({ onExploreClick, onAboutClick 
                 <span className="text-[10px] sm:text-[11px] uppercase font-bold text-[#777777] leading-tight block">Supervisor Mobility</span>
               </div>
             </div>
+            </RevealSection>
           </div>
 
           {/* Right Column: Hero Imagery - Positioned Beside Headline & Information */}
           <div className="md:col-span-5 lg:col-span-6 relative order-2">
-            <div className="relative mx-auto w-full max-w-[520px] md:max-w-none">
+            <RevealSection direction="left" delay={140}>
+              <div className="relative mx-auto w-full max-w-[520px] md:max-w-none">
               
               {/* Main Editorial Image Frame */}
               <div className="relative z-10 overflow-hidden rounded-xs border-3 sm:border-4 border-white shadow-[0_16px_40px_rgba(23,23,23,0.12)]">
@@ -127,7 +131,8 @@ export const HeroSection: React.FC<HeroProps> = ({ onExploreClick, onAboutClick 
                 </div>
               </div>
 
-            </div>
+              </div>
+            </RevealSection>
           </div>
 
         </div>

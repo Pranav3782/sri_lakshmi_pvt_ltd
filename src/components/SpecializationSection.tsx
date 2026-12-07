@@ -2,6 +2,7 @@ import React from 'react';
 import { Warehouse, Factory, Shield, CheckCircle2, ArrowRight } from 'lucide-react';
 import { SPECIALIZATION_AREAS } from '../data/companyData';
 import { SafeImage } from './SafeImage';
+import { RevealSection } from './RevealSection';
 
 interface SpecializationProps {
   onSelectArea: (title: string) => void;
@@ -41,11 +42,11 @@ export const SpecializationSection: React.FC<SpecializationProps> = ({ onSelectA
 
         {/* 3 Large Specialization Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {SPECIALIZATION_AREAS.map((area) => (
-            <div
-              key={area.id}
-              className="bg-white rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] shadow-[0_4px_20px_rgba(25,25,25,0.04)] hover:shadow-[0_12px_32px_rgba(243,107,33,0.12)] transition-all duration-200 overflow-hidden flex flex-col justify-between group"
-            >
+          {SPECIALIZATION_AREAS.map((area, index) => (
+            <RevealSection key={area.id} delay={index * 100} className="h-full">
+              <div
+                className="h-full bg-white rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] shadow-[0_4px_20px_rgba(25,25,25,0.04)] hover:shadow-[0_12px_32px_rgba(243,107,33,0.12)] transition-all duration-200 overflow-hidden flex flex-col justify-between group"
+              >
               <div>
                 {/* Image Header with tag */}
                 <div className="relative h-56 w-full overflow-hidden bg-gray-100">
@@ -103,7 +104,8 @@ export const SpecializationSection: React.FC<SpecializationProps> = ({ onSelectA
                 </button>
               </div>
 
-            </div>
+              </div>
+            </RevealSection>
           ))}
         </div>
 

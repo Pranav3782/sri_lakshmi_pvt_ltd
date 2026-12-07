@@ -15,6 +15,7 @@ import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
 import { EnquiryModal } from './components/EnquiryModal';
 import { RevealSection } from './components/RevealSection';
+import { CopyProvider } from './components/CopyContext';
 
 // Dedicated New Pages
 import { ManpowerCategoriesPage } from './pages/ManpowerCategoriesPage';
@@ -216,11 +217,11 @@ export default function App() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {MANPOWER_CATEGORIES.map((cat, idx) => (
-                <div
-                  key={cat.id}
-                  className="bg-[#F7F5EF] rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] transition-all duration-200 flex flex-col justify-between group cursor-pointer overflow-hidden shadow-xs hover:shadow-md"
-                  onClick={() => navigateTo('manpower-categories')}
-                >
+                <RevealSection key={cat.id} delay={idx * 85} className="h-full">
+                  <div
+                    className="h-full bg-[#F7F5EF] rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] transition-all duration-200 flex flex-col justify-between group cursor-pointer overflow-hidden shadow-xs hover:shadow-md"
+                    onClick={() => navigateTo('manpower-categories')}
+                  >
                   <div>
                     {/* Category Image Header */}
                     <div className="h-32 w-full overflow-hidden bg-gray-100 relative">
@@ -250,7 +251,8 @@ export default function App() {
                     <span>Explore Roles</span>
                     <ChevronRight className="w-3.5 h-3.5 text-[#F36B21]" />
                   </div>
-                </div>
+                  </div>
+                </RevealSection>
               ))}
             </div>
           </div>
@@ -288,27 +290,28 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {INDUSTRIES_SERVED.map((ind) => (
-                <div
-                  key={ind.id}
-                  onClick={() => navigateTo('industries')}
-                  className="bg-white p-4 rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] hover:shadow-md transition-all duration-200 cursor-pointer group"
-                >
-                  <div className="h-28 w-full rounded-xs overflow-hidden mb-3 bg-gray-100">
-                    <SafeImage
-                      src={ind.imageUrl}
-                      alt={ind.name}
-                      category="warehouse"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
+              {INDUSTRIES_SERVED.map((ind, idx) => (
+                <RevealSection key={ind.id} delay={(idx % 4) * 75} className="h-full">
+                  <div
+                    onClick={() => navigateTo('industries')}
+                    className="h-full bg-white p-4 rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] hover:shadow-md transition-all duration-200 cursor-pointer group"
+                  >
+                    <div className="h-28 w-full rounded-xs overflow-hidden mb-3 bg-gray-100">
+                      <SafeImage
+                        src={ind.imageUrl}
+                        alt={ind.name}
+                        category="warehouse"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <h3 className="text-xs font-extrabold text-[#171717] group-hover:text-[#F36B21] transition-colors line-clamp-1 mb-1">
+                      {ind.name}
+                    </h3>
+                    <span className="text-[10px] text-[#777777] block line-clamp-1">
+                      {ind.tagline}
+                    </span>
                   </div>
-                  <h3 className="text-xs font-extrabold text-[#171717] group-hover:text-[#F36B21] transition-colors line-clamp-1 mb-1">
-                    {ind.name}
-                  </h3>
-                  <span className="text-[10px] text-[#777777] block line-clamp-1">
-                    {ind.tagline}
-                  </span>
-                </div>
+                </RevealSection>
               ))}
             </div>
           </div>
@@ -344,34 +347,36 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F5EF] text-[#343434] selection:bg-[#F36B21] selection:text-white font-sans overflow-x-clip">
-      
-      {/* 1. Sticky Navigation Bar */}
-      <Navbar
-        currentRoute={currentRoute}
-        onNavigate={navigateTo}
-        onOpenEnquiry={() => handleOpenEnquiry()}
-      />
+    <CopyProvider>
+      <div className="min-h-screen flex flex-col bg-[#F7F5EF] text-[#343434] selection:bg-[#F36B21] selection:text-white font-sans overflow-x-clip">
+        
+        {/* 1. Sticky Navigation Bar */}
+        <Navbar
+          currentRoute={currentRoute}
+          onNavigate={navigateTo}
+          onOpenEnquiry={() => handleOpenEnquiry()}
+        />
 
-      {/* 2. Main Page Render */}
-      <main className="flex-grow">
-        {renderCurrentPage()}
-      </main>
+        {/* 2. Main Page Render */}
+        <main className="flex-grow">
+          {renderCurrentPage()}
+        </main>
 
-      {/* 3. Universal Premium Footer */}
-      <Footer onNavigate={navigateTo} />
+        {/* 3. Universal Premium Footer */}
+        <Footer onNavigate={navigateTo} />
 
-      {/* 4. Universal Enquiry Modal */}
-      <EnquiryModal
-        isOpen={enquiryModalOpen}
-        onClose={() => setEnquiryModalOpen(false)}
-        initialServiceId={enquiryModalService}
-        initialCategoryId={enquiryModalCategory}
-        initialIndustryName={enquiryModalIndustry}
-      />
+        {/* 4. Universal Enquiry Modal */}
+        <EnquiryModal
+          isOpen={enquiryModalOpen}
+          onClose={() => setEnquiryModalOpen(false)}
+          initialServiceId={enquiryModalService}
+          initialCategoryId={enquiryModalCategory}
+          initialIndustryName={enquiryModalIndustry}
+        />
 
-      {/* 5. Floating Back to Top Button */}
-      <BackToTop />
-    </div>
+        {/* 5. Floating Back to Top Button */}
+        <BackToTop />
+      </div>
+    </CopyProvider>
   );
 }

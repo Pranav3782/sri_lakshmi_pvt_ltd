@@ -1,17 +1,29 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+export type RevealDirection = 'up' | 'down' | 'left' | 'right' | 'fade';
+
 interface RevealSectionProps {
   children: React.ReactNode;
   delay?: number;
+  direction?: RevealDirection;
   className?: string;
 }
 
+const HIDDEN_TRANSFORM: Record<RevealDirection, string> = {
+  up: 'translate-y-6',
+  down: '-translate-y-6',
+  left: 'translate-x-6',
+  right: '-translate-x-6',
+  fade: 'translate-y-0',
+};
+
 /**
- * Smoothly reveals a section when it enters the viewport using IntersectionObserver.
+ * Smoothly reveals a section, heading, or card when it enters the viewport.
  */
 export const RevealSection: React.FC<RevealSectionProps> = ({
   children,
   delay = 0,
+  direction = 'up',
   className = '',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -36,7 +48,7 @@ export const RevealSection: React.FC<RevealSectionProps> = ({
       },
       {
         threshold: 0.06,
-        rootMargin: '0px 0px -40px 0px',
+        rootMargin: '0px 0px -30px 0px',
       }
     );
 
@@ -51,8 +63,8 @@ export const RevealSection: React.FC<RevealSectionProps> = ({
         transitionDelay: `${delay}ms`,
         transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
       }}
-      className={`transition-all duration-700 will-change-transform ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+      className={`transition-all duration-650 will-change-transform ${
+        isVisible ? 'opacity-100 translate-x-0 translate-y-0' : `opacity-0 ${HIDDEN_TRANSFORM[direction]}`
       } ${className}`}
     >
       {children}

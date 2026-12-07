@@ -1,12 +1,14 @@
 import React from 'react';
 import { ArrowUp, Phone, Mail, MapPin, ShieldCheck, ChevronRight } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_LIST } from '../data/companyData';
+import { useCopyContact } from './CopyContext';
 
 interface FooterProps {
   onNavigate: (route: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const { copyText } = useCopyContact();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -114,7 +116,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#F36B21] shrink-0" />
-                <a href={`tel:${COMPANY_INFO.phone}`} className="hover:text-[#F36B21] transition-colors font-bold text-white">
+                <a
+                  href={`tel:${COMPANY_INFO.phone}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    copyText(COMPANY_INFO.phoneFormatted, 'phone');
+                  }}
+                  title="Click to copy phone number"
+                  className="hover:text-[#F36B21] transition-colors font-bold text-white cursor-pointer"
+                >
                   {COMPANY_INFO.phoneFormatted}
                 </a>
               </div>
@@ -122,10 +132,26 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <div className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-[#F36B21] shrink-0 mt-0.5" />
                 <div className="flex flex-col space-y-0.5 min-w-0">
-                  <a href={`mailto:${COMPANY_INFO.emails.primary}`} className="hover:text-[#F36B21] transition-colors break-all">
+                  <a
+                    href={`mailto:${COMPANY_INFO.emails.primary}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      copyText(COMPANY_INFO.emails.primary, 'email');
+                    }}
+                    title="Click to copy email"
+                    className="hover:text-[#F36B21] transition-colors break-all cursor-pointer"
+                  >
                     {COMPANY_INFO.emails.primary}
                   </a>
-                  <a href={`mailto:${COMPANY_INFO.emails.support}`} className="hover:text-[#F36B21] transition-colors text-gray-400 break-all">
+                  <a
+                    href={`mailto:${COMPANY_INFO.emails.support}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      copyText(COMPANY_INFO.emails.support, 'email');
+                    }}
+                    title="Click to copy email"
+                    className="hover:text-[#F36B21] transition-colors text-gray-400 break-all cursor-pointer"
+                  >
                     {COMPANY_INFO.emails.support}
                   </a>
                 </div>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CLIENT_BRANDS } from '../data/companyData';
 import { ClientLogoBadge } from './ClientLogos';
 import { ShieldCheck, Building } from 'lucide-react';
+import { RevealSection } from './RevealSection';
 
 export const ClientsSection: React.FC = () => {
   const [filter, setFilter] = useState<string>('all');
@@ -59,19 +60,20 @@ export const ClientsSection: React.FC = () => {
 
         {/* 22-Client Balanced Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
-          {filteredBrands.map((client) => (
-            <div
-              key={client.id}
-              className="group bg-[#F7F5EF] hover:bg-white rounded-xs p-5 sm:p-6 border border-[#E8E4DC] hover:border-[#F36B21] transition-all duration-200 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-[0_8px_24px_rgba(243,107,33,0.12)] min-h-[110px]"
-            >
-              <div className="transition-transform duration-200 group-hover:scale-105 flex items-center justify-center mb-2">
-                <ClientLogoBadge id={client.id} className="h-8 max-w-[130px]" />
-              </div>
+          {filteredBrands.map((client, idx) => (
+            <RevealSection key={client.id} delay={(idx % 5) * 60}>
+              <div
+                className="group bg-[#F7F5EF] hover:bg-white rounded-xs p-5 sm:p-6 border border-[#E8E4DC] hover:border-[#F36B21] transition-all duration-200 flex flex-col items-center justify-center text-center shadow-xs hover:shadow-[0_8px_24px_rgba(243,107,33,0.12)] min-h-[110px]"
+              >
+                <div className="transition-transform duration-200 group-hover:scale-105 flex items-center justify-center mb-2">
+                  <ClientLogoBadge id={client.id} className="h-8 max-w-[130px]" />
+                </div>
 
-              <span className="text-[10px] font-semibold text-[#777777] uppercase tracking-wider block opacity-0 group-hover:opacity-100 transition-opacity duration-150 line-clamp-1">
-                {client.category}
-              </span>
-            </div>
+                <span className="text-[10px] font-semibold text-[#777777] uppercase tracking-wider block opacity-0 group-hover:opacity-100 transition-opacity duration-150 line-clamp-1">
+                  {client.category}
+                </span>
+              </div>
+            </RevealSection>
           ))}
         </div>
 

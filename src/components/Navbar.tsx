@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Phone, Mail, ShieldCheck, Menu, X, ArrowRight, ChevronDown, ChevronRight, Sparkles, Truck, Shield, Users, Warehouse, Factory, Briefcase } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_LIST } from '../data/companyData';
+import { useCopyContact } from './CopyContext';
 
 interface NavbarProps {
   currentRoute: string;
@@ -22,6 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [mobileServicesExpanded, setMobileServicesExpanded] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const { copyText } = useCopyContact();
 
   const isServicesActive = currentRoute === 'services' || currentRoute.startsWith('service-');
 
@@ -124,14 +126,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
           <div className="flex items-center gap-6">
             <a
               href={`mailto:${COMPANY_INFO.emails.primary}`}
-              className="flex items-center gap-1.5 hover:text-[#F36B21] transition-colors"
+              onClick={(e) => {
+                e.preventDefault();
+                copyText(COMPANY_INFO.emails.primary, 'email');
+              }}
+              title="Click to copy email"
+              className="flex items-center gap-1.5 hover:text-[#F36B21] transition-colors cursor-pointer"
             >
               <Mail className="w-3.5 h-3.5 text-[#F36B21]" />
               <span>{COMPANY_INFO.emails.primary}</span>
             </a>
             <a
               href={`tel:${COMPANY_INFO.phone}`}
-              className="flex items-center gap-1.5 font-bold text-white hover:text-[#F36B21] transition-colors"
+              onClick={(e) => {
+                e.preventDefault();
+                copyText(COMPANY_INFO.phoneFormatted, 'phone');
+              }}
+              title="Click to copy phone number"
+              className="flex items-center gap-1.5 font-bold text-white hover:text-[#F36B21] transition-colors cursor-pointer"
             >
               <Phone className="w-3.5 h-3.5 text-[#F36B21]" />
               <span>24/7 Helpline: {COMPANY_INFO.phoneFormatted}</span>
@@ -263,8 +275,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
           <div className="hidden md:flex items-center gap-3 shrink-0">
             <a
               href={`tel:${COMPANY_INFO.phone}`}
-              aria-label="Call 24/7 Helpline"
-              className="lg:hidden w-9 h-9 rounded-xs bg-[#FFF0E5] flex items-center justify-center text-[#F36B21] hover:bg-[#F36B21] hover:text-white transition-colors"
+              onClick={(e) => {
+                e.preventDefault();
+                copyText(COMPANY_INFO.phoneFormatted, 'phone');
+              }}
+              aria-label="Copy 24/7 Helpline number"
+              title="Click to copy phone number"
+              className="lg:hidden w-9 h-9 rounded-xs bg-[#FFF0E5] flex items-center justify-center text-[#F36B21] hover:bg-[#F36B21] hover:text-white transition-colors cursor-pointer"
             >
               <Phone className="w-4 h-4" />
             </a>
@@ -415,7 +432,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
             <div className="pt-4 border-t border-[#E8E4DC] space-y-3">
               <a
                 href={`tel:${COMPANY_INFO.phone}`}
-                className="flex items-center gap-3 p-3 bg-[#F7F5EF] rounded-xs"
+                onClick={(e) => {
+                  e.preventDefault();
+                  copyText(COMPANY_INFO.phoneFormatted, 'phone');
+                }}
+                className="flex items-center gap-3 p-3 bg-[#F7F5EF] rounded-xs cursor-pointer hover:bg-[#FFF0E5]/60 transition-colors"
               >
                 <div className="w-8 h-8 rounded-xs bg-[#FFF0E5] flex items-center justify-center text-[#F36B21]">
                   <Phone className="w-4 h-4" />

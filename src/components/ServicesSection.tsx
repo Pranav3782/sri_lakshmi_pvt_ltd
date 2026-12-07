@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { SERVICES_LIST, ServiceItem } from '../data/companyData';
 import { SafeImage } from './SafeImage';
+import { RevealSection } from './RevealSection';
 
 interface ServicesProps {
   onRequestQuoteForService: (serviceId: string) => void;
@@ -61,10 +62,10 @@ export const ServicesSection: React.FC<ServicesProps> = ({
         {/* 8-Card Grid (4 cols on lg, 2 on sm, 1 on mobile) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {SERVICES_LIST.map((service, index) => (
-            <div
-              key={service.id}
-              className="group bg-white rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] transition-all duration-200 overflow-hidden shadow-[0_4px_18px_rgba(25,25,25,0.04)] hover:shadow-[0_12px_32px_rgba(243,107,33,0.12)] flex flex-col justify-between"
-            >
+            <RevealSection key={service.id} delay={index * 70} className="h-full">
+              <div
+                className="h-full group bg-white rounded-xs border border-[#E8E4DC] hover:border-[#F36B21] transition-all duration-200 overflow-hidden shadow-[0_4px_18px_rgba(25,25,25,0.04)] hover:shadow-[0_12px_32px_rgba(243,107,33,0.12)] flex flex-col justify-between"
+              >
               <div>
                 {/* Image Frame (approx 45% height) */}
                 <div className="relative h-48 w-full overflow-hidden bg-gray-100">
@@ -127,7 +128,8 @@ export const ServicesSection: React.FC<ServicesProps> = ({
                   ENQUIRE
                 </button>
               </div>
-            </div>
+              </div>
+            </RevealSection>
           ))}
         </div>
 

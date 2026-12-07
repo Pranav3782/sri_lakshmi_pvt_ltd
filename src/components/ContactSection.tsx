@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_LIST, MANPOWER_CATEGORIES } from '../data/companyData';
+import { useCopyContact } from './CopyContext';
 
 interface ContactProps {
   initialServiceId?: string;
 }
 
 export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => {
+  const { copyText } = useCopyContact();
   const [formData, setFormData] = useState({
     name: '',
     companyName: '',
@@ -108,7 +110,12 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                     </span>
                     <a
                       href={`tel:${COMPANY_INFO.phone}`}
-                      className="text-sm font-bold text-[#171717] hover:text-[#F36B21] transition-colors"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        copyText(COMPANY_INFO.phoneFormatted, 'phone');
+                      }}
+                      title="Click to copy phone number"
+                      className="text-sm font-bold text-[#171717] hover:text-[#F36B21] transition-colors cursor-pointer inline-block"
                     >
                       {COMPANY_INFO.phoneFormatted}
                     </a>
@@ -130,19 +137,34 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                     <div className="space-y-1">
                       <a
                         href={`mailto:${COMPANY_INFO.emails.primary}`}
-                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block break-all"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          copyText(COMPANY_INFO.emails.primary, 'email');
+                        }}
+                        title="Click to copy email"
+                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block break-all cursor-pointer"
                       >
                         {COMPANY_INFO.emails.primary}
                       </a>
                       <a
                         href={`mailto:${COMPANY_INFO.emails.operations}`}
-                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block break-all"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          copyText(COMPANY_INFO.emails.operations, 'email');
+                        }}
+                        title="Click to copy email"
+                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block break-all cursor-pointer"
                       >
                         {COMPANY_INFO.emails.operations}
                       </a>
                       <a
                         href={`mailto:${COMPANY_INFO.emails.support}`}
-                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block break-all"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          copyText(COMPANY_INFO.emails.support, 'email');
+                        }}
+                        title="Click to copy email"
+                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block break-all cursor-pointer"
                       >
                         {COMPANY_INFO.emails.support}
                       </a>

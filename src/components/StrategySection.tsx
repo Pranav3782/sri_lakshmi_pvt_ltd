@@ -1,6 +1,7 @@
 import React from 'react';
 import { Globe, Layers, Cpu, Building2, TrendingUp } from 'lucide-react';
 import { SCALE_UP_STRATEGY_ITEMS } from '../data/companyData';
+import { RevealSection } from './RevealSection';
 
 export const StrategySection: React.FC = () => {
   const getStrategyIcon = (iconName: string) => {
@@ -40,10 +41,10 @@ export const StrategySection: React.FC = () => {
         {/* 2x2 Grid of White Cards with Orange Top Borders */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
           {SCALE_UP_STRATEGY_ITEMS.map((pillar, index) => (
-            <div
-              key={pillar.id}
-              className="bg-white text-[#171717] p-7 sm:p-8 rounded-xs border-t-4 border-t-[#F36B21] border-x border-b border-[#E8E4DC] shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:-translate-y-1 transition-all duration-200 group flex flex-col justify-between"
-            >
+            <RevealSection key={pillar.id} delay={index * 90} className="h-full">
+              <div
+                className="h-full bg-white text-[#171717] p-7 sm:p-8 rounded-xs border-t-4 border-t-[#F36B21] border-x border-b border-[#E8E4DC] shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:-translate-y-1 transition-all duration-200 group flex flex-col justify-between"
+              >
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div className="w-11 h-11 rounded-xs bg-[#FFF0E5] text-[#F36B21] flex items-center justify-center group-hover:bg-[#F36B21] group-hover:text-white transition-colors duration-200">
@@ -67,7 +68,8 @@ export const StrategySection: React.FC = () => {
                 <span>Sri Lakshmi Enterprises Strategic Pillar</span>
                 <span className="text-[#F36B21] font-extrabold">Active</span>
               </div>
-            </div>
+              </div>
+            </RevealSection>
           ))}
         </div>
 

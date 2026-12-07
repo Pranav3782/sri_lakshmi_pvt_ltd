@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { COMPANY_INFO, SERVICES_LIST, MANPOWER_CATEGORIES } from '../data/companyData';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle, ShieldCheck, ChevronRight, Building2, User } from 'lucide-react';
+import { useCopyContact } from '../components/CopyContext';
 
 export const ContactPage: React.FC = () => {
+  const { copyText } = useCopyContact();
   const [formData, setFormData] = useState({
     name: '',
     companyName: '',
@@ -137,7 +139,12 @@ export const ContactPage: React.FC = () => {
                     </span>
                     <a
                       href={`tel:${COMPANY_INFO.phone}`}
-                      className="text-base font-extrabold text-[#171717] hover:text-[#F36B21] transition-colors block"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        copyText(COMPANY_INFO.phoneFormatted, 'phone');
+                      }}
+                      title="Click to copy phone number"
+                      className="text-base font-extrabold text-[#171717] hover:text-[#F36B21] transition-colors inline-block cursor-pointer"
                     >
                       {COMPANY_INFO.phoneFormatted}
                     </a>
@@ -159,19 +166,43 @@ export const ContactPage: React.FC = () => {
                     <div className="space-y-1.5 text-xs">
                       <div>
                         <span className="text-gray-400 block text-[10px]">Corporate Leadership:</span>
-                        <a href={`mailto:${COMPANY_INFO.emails.primary}`} className="font-bold text-[#171717] hover:text-[#F36B21] break-all">
+                        <a
+                          href={`mailto:${COMPANY_INFO.emails.primary}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            copyText(COMPANY_INFO.emails.primary, 'email');
+                          }}
+                          title="Click to copy email"
+                          className="font-bold text-[#171717] hover:text-[#F36B21] break-all cursor-pointer"
+                        >
                           {COMPANY_INFO.emails.primary}
                         </a>
                       </div>
                       <div>
                         <span className="text-gray-400 block text-[10px]">Operations & Deployment:</span>
-                        <a href={`mailto:${COMPANY_INFO.emails.operations}`} className="font-bold text-[#171717] hover:text-[#F36B21] break-all">
+                        <a
+                          href={`mailto:${COMPANY_INFO.emails.operations}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            copyText(COMPANY_INFO.emails.operations, 'email');
+                          }}
+                          title="Click to copy email"
+                          className="font-bold text-[#171717] hover:text-[#F36B21] break-all cursor-pointer"
+                        >
                           {COMPANY_INFO.emails.operations}
                         </a>
                       </div>
                       <div>
                         <span className="text-gray-400 block text-[10px]">Client Support & Helpdesk:</span>
-                        <a href={`mailto:${COMPANY_INFO.emails.support}`} className="font-bold text-[#171717] hover:text-[#F36B21] break-all">
+                        <a
+                          href={`mailto:${COMPANY_INFO.emails.support}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            copyText(COMPANY_INFO.emails.support, 'email');
+                          }}
+                          title="Click to copy email"
+                          className="font-bold text-[#171717] hover:text-[#F36B21] break-all cursor-pointer"
+                        >
                           {COMPANY_INFO.emails.support}
                         </a>
                       </div>
