@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { X, Send, CheckCircle2, AlertCircle, Building2, Users, Briefcase, Phone, Mail, User } from 'lucide-react';
+import { X, Send, AlertCircle, Building2, Users, Briefcase, Phone, Mail, User, Loader2 } from 'lucide-react';
 import { SERVICES_LIST, MANPOWER_CATEGORIES } from '../data/companyData';
 import { submitFormToEmail } from '../utils/submitForm';
+import { SubmissionModal } from './SubmissionModal';
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -31,9 +32,13 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [modalState, setModalState] = useState<{
+    isOpen: boolean;
+    variant: 'success' | 'error';
+    customerEmail?: string;
+    customerEmailSent?: boolean;
+  }>({ isOpen: false, variant: 'success' });
 
   useEffect(() => {
     if (isOpen) {
@@ -46,12 +51,9 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
         manpowerCategory: selectedCategory ? selectedCategory.title : (prev.manpowerCategory || 'All / Multiple Categories'),
         message: initialIndustryName ? `Enquiry regarding workforce solutions for ${initialIndustryName}. ` : prev.message
       }));
-      setIsSubmitted(false);
       setErrors({});
     }
   }, [isOpen, initialServiceId, initialCategoryId, initialIndustryName]);
-
-  if (!isOpen) return null;
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -75,7 +77,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
     e.preventDefault();
     if (isSubmitting || !validate()) return;
 
-    setSubmitError(null);
+    const submittedEmail = formData.email;
     setIsSubmitting(true);
     const result = await submitFormToEmail({
       source: 'Get a Quote / Enquiry Modal',
@@ -92,14 +94,10 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
     setIsSubmitting(false);
 
     if (!result.ok) {
-      setSubmitError(result.error || 'Failed to send enquiry.');
+      setModalState({ isOpen: true, variant: 'error' });
       return;
     }
 
-    setIsSubmitted(true);
-  };
-
-  const handleReset = () => {
     setFormData({
       name: '',
       companyName: '',
@@ -112,57 +110,36 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
       _gotcha: ''
     });
     setErrors({});
-    setSubmitError(null);
-    setIsSubmitted(false);
     onClose();
+    setModalState({
+      isOpen: true,
+      variant: 'success',
+      customerEmail: submittedEmail,
+      customerEmailSent: result.customerEmailSent,
+    });
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto animate-fadeIn"
-      onClick={onClose}
-    >
-      <div
-        className="bg-white rounded-xs max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-[#E8E4DC] relative my-auto max-h-[92vh] overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Close button */}
-        <button
+    <>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto animate-fadeIn"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 text-gray-400 hover:text-[#171717] hover:bg-gray-100 rounded-xs transition-colors cursor-pointer"
-          aria-label="Close modal"
         >
-          <X className="w-5 h-5" />
-        </button>
-
-        {isSubmitted ? (
-          <div className="py-8 text-center animate-fadeIn">
-            <div className="w-16 h-16 bg-[#2F8B62]/10 text-[#2F8B62] rounded-full flex items-center justify-center mx-auto mb-4 border border-[#2F8B62]/30">
-              <CheckCircle2 className="w-9 h-9" />
-            </div>
-            <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#F36B21] block mb-1">
-              REQUEST TRANSMITTED
-            </span>
-            <h3 className="text-2xl font-extrabold text-[#171717] mb-3">
-              Workforce Enquiry Received
-            </h3>
-            <p className="text-sm text-[#555555] max-w-md mx-auto mb-6 leading-relaxed">
-              Thank you, <strong className="text-[#171717]">{formData.name}</strong> from <strong className="text-[#171717]">{formData.companyName}</strong>. Our corporate deployment team at <strong>Sri Lakshmi Enterprises</strong> will contact you at <span className="text-[#F36B21] font-semibold">{formData.phone}</span> / <span className="text-[#F36B21] font-semibold">{formData.email}</span> within 2 business hours with statutory rate cards and customized service proposals.
-            </p>
-            <div className="bg-[#F7F5EF] p-4 rounded-xs border border-[#E8E4DC] max-w-md mx-auto text-left text-xs text-[#555555] mb-6 space-y-1.5">
-              <div><strong className="text-[#171717]">Service Requested:</strong> {formData.requiredService}</div>
-              <div><strong className="text-[#171717]">Manpower Category:</strong> {formData.manpowerCategory}</div>
-              <div><strong className="text-[#171717]">Estimated Headcount:</strong> {formData.headcount}</div>
-            </div>
+          <div
+            className="bg-white rounded-xs max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-[#E8E4DC] relative my-auto max-h-[92vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close button */}
             <button
-              onClick={handleReset}
-              className="bg-[#F36B21] hover:bg-[#D95610] text-white font-bold text-xs uppercase tracking-wider px-8 py-3 rounded-xs transition-colors cursor-pointer"
+              onClick={onClose}
+              className="absolute top-5 right-5 p-2 text-gray-400 hover:text-[#171717] hover:bg-gray-100 rounded-xs transition-colors cursor-pointer"
+              aria-label="Close modal"
             >
-              Done
+              <X className="w-5 h-5" />
             </button>
-          </div>
-        ) : (
-          <div>
+
+            <div>
             {/* Header */}
             <div className="flex items-center gap-2 mb-2">
               <span className="w-2 h-2 rounded-full bg-[#F36B21]"></span>
@@ -362,13 +339,6 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                 ></textarea>
               </div>
 
-              {submitError && (
-                <div className="p-3 rounded-xs bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{submitError}</span>
-                </div>
-              )}
-
               {/* Submit CTA */}
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#F7F5EF]">
                 <div className="text-[11px] text-[#777777] flex items-center gap-1.5">
@@ -387,10 +357,13 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-2/3 sm:w-auto bg-[#F36B21] hover:bg-[#D95610] text-white font-extrabold text-xs uppercase tracking-wider px-6 py-2.5 rounded-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:-translate-y-0.5"
+                    className="w-2/3 sm:w-auto bg-[#F36B21] hover:bg-[#D95610] disabled:opacity-70 disabled:cursor-not-allowed text-white font-extrabold text-xs uppercase tracking-wider px-6 py-2.5 rounded-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:-translate-y-0.5"
                   >
                     {isSubmitting ? (
-                      <span>SENDING...</span>
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>SENDING REQUEST...</span>
+                      </>
                     ) : (
                       <>
                         <span>SUBMIT ENQUIRY</span>
@@ -402,8 +375,18 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
               </div>
             </form>
           </div>
-        )}
-      </div>
-    </div>
+        </div>
+        </div>
+      )}
+
+      <SubmissionModal
+        isOpen={modalState.isOpen}
+        variant={modalState.variant}
+        customerEmail={modalState.customerEmail}
+        customerEmailSent={modalState.customerEmailSent}
+        onClose={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
+        onRetry={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
+      />
+    </>
   );
 };

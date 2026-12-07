@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import dotenv from 'dotenv';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
-import { handleSendInquiry } from './server/sendInquiryHandler';
+import inquiryHandler from './api/send-inquiry';
 
 // Load .env.local and .env for local API middleware
 dotenv.config({ path: path.resolve(__dirname, '.env.local') });
@@ -18,7 +18,7 @@ function localApiPlugin(): Plugin {
           next();
           return;
         }
-        await handleSendInquiry(req, res);
+        await inquiryHandler(req, res);
       });
     },
   };

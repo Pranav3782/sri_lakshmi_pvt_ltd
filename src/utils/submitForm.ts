@@ -1,3 +1,5 @@
+import { FORM_DESTINATION_EMAIL } from '../data/companyData';
+
 export interface InquirySubmission {
   name: string;
   companyName?: string;
@@ -14,16 +16,36 @@ export interface InquirySubmission {
 
 export interface FormSubmitResult {
   ok: boolean;
-  companyEmailSent?: boolean;
-  customerEmailSent?: boolean;
+  companyEmailSent: boolean;
+  customerEmailSent: boolean;
   error?: string;
 }
 
-const REQUEST_TIMEOUT_MS = 15_000;
+const REQUEST_TIMEOUT_MS = 18_000;
 
 /**
- * Submits a customer inquiry to the server-side /api/send-inquiry endpoint,
- * which sends both the company notification email and the customer confirmation email.
+ * Safely converts unknown error values (including objects like { code, message })
+ * into a plain string so React never receives a raw object as a child (Error #31).
+ */
+function safeExtractErrorMessage(rawError: unknown, fallback: string): string {
+  if (typeof rawError === 'string' && rawError.trim()) {
+    return rawError.trim();
+  }
+  if (rawError && typeof rawError === 'object') {
+    const obj = rawError as Record<string, unknown>;
+    if (typeof obj.message === 'string' && obj.message.trim()) {
+      return obj.message.trim();
+    }
+    if (typeof obj.error === 'string' && obj.error.trim()) {
+      return obj.error.trim();
+    }
+  }
+  return fallback;
+}
+
+/**
+ * Submits a customer inquiry to /api/send-inquiry.
+ * Never throws and never returns non-string error objects.
  */
 export async function submitFormToEmail(payload: InquirySubmission): Promise<FormSubmitResult> {
   const controller = new AbortController();
@@ -36,36 +58,61 @@ export async function submitFormToEmail(payload: InquirySubmission): Promise<For
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        ...payload,
+        recipientEmail: FORM_DESTINATION_EMAIL,
+      }),
       signal: controller.signal,
     });
 
-    const data = (await response.json().catch(() => null)) as FormSubmitResult | null;
+    const rawText = await response.text().catch(() => '');
+    let data: Record<string, unknown> | null = null;
+    if (rawText) {
+      try {
+        const parsed = JSON.parse(rawText);
+        if (parsed && typeof parsed === 'object') {
+          data = parsed as Record<string, unknown>;
+        }
+      } catch {
+        data = null;
+      }
+    }
 
-    if (!response.ok || !data?.ok || !data.companyEmailSent || !data.customerEmailSent) {
+    const companyEmailSent = Boolean(data?.companyEmailSent);
+    const customerEmailSent = Boolean(data?.customerEmailSent);
+
+    if (!response.ok || data?.ok !== true || !companyEmailSent) {
+      const technicalMsg = safeExtractErrorMessage(
+        data?.error ?? data?.message ?? data,
+        `HTTP ${response.status}`
+      );
+      console.error('[submitFormToEmail] Submission failed:', response.status, technicalMsg);
+
       return {
         ok: false,
+        companyEmailSent: false,
+        customerEmailSent: false,
         error:
-          data?.error ||
-          'Unable to deliver your enquiry right now. Please try again or call +91 77769 09413.',
+          "We're sorry, but your request could not be submitted at the moment. Please try again or contact us directly.",
       };
     }
 
     return {
       ok: true,
       companyEmailSent: true,
-      customerEmailSent: true,
+      customerEmailSent,
     };
   } catch (err) {
-    if (err instanceof DOMException && err.name === 'AbortError') {
-      return {
-        ok: false,
-        error: 'Request timed out while sending your enquiry. Please try again.',
-      };
-    }
+    console.error(
+      '[submitFormToEmail] Network or timeout error:',
+      err instanceof Error ? err.message : err
+    );
     return {
       ok: false,
-      error: 'Network error while sending your enquiry. Please check your connection and try again.',
+      companyEmailSent: false,
+      customerEmailSent: false,
+      error:
+        "We're sorry, but your request could not be submitted at the moment. Please try again or contact us directly.",
     };
   } finally {
     window.clearTimeout(timeoutId);

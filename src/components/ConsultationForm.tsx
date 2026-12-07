@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2, ChevronDown, AlertCircle } from 'lucide-react';
+import { Send, ChevronDown, AlertCircle, Loader2 } from 'lucide-react';
 import { SERVICES_LIST } from '../data/companyData';
 import { submitFormToEmail } from '../utils/submitForm';
+import { SubmissionModal } from './SubmissionModal';
 
 export const ConsultationForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -14,9 +15,13 @@ export const ConsultationForm: React.FC = () => {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [modalState, setModalState] = useState<{
+    isOpen: boolean;
+    variant: 'success' | 'error';
+    customerEmail?: string;
+    customerEmailSent?: boolean;
+  }>({ isOpen: false, variant: 'success' });
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -41,7 +46,7 @@ export const ConsultationForm: React.FC = () => {
     e.preventDefault();
     if (isSubmitting || !validate()) return;
 
-    setSubmitError(null);
+    const submittedEmail = formData.email;
     setIsSubmitting(true);
     const serviceTitle = SERVICES_LIST.find((s) => s.id === formData.serviceId)?.title || formData.serviceId;
     const result = await submitFormToEmail({
@@ -56,14 +61,10 @@ export const ConsultationForm: React.FC = () => {
     setIsSubmitting(false);
 
     if (!result.ok) {
-      setSubmitError(result.error || 'Failed to send request.');
+      setModalState({ isOpen: true, variant: 'error' });
       return;
     }
 
-    setIsSubmitted(true);
-  };
-
-  const handleReset = () => {
     setFormData({
       fullName: '',
       phone: '',
@@ -73,8 +74,12 @@ export const ConsultationForm: React.FC = () => {
       _gotcha: ''
     });
     setErrors({});
-    setSubmitError(null);
-    setIsSubmitted(false);
+    setModalState({
+      isOpen: true,
+      variant: 'success',
+      customerEmail: submittedEmail,
+      customerEmailSent: result.customerEmailSent,
+    });
   };
 
   return (
@@ -97,24 +102,7 @@ export const ConsultationForm: React.FC = () => {
           </p>
         </div>
 
-        {isSubmitted ? (
-          <div className="bg-[#1E293B]/80 border border-[#2F8B62] p-8 rounded-xs text-center animate-fadeIn">
-            <div className="w-14 h-14 bg-[#2F8B62]/20 text-[#2F8B62] rounded-full flex items-center justify-center mx-auto mb-4">
-              <CheckCircle2 className="w-8 h-8" />
-            </div>
-            <h4 className="text-xl font-bold text-white mb-2">Workforce Consultation Request Received</h4>
-            <p className="text-gray-300 text-sm max-w-lg mx-auto mb-6">
-              Thank you, <span className="text-white font-semibold">{formData.fullName}</span>. Our deployment coordinator will contact you at <span className="text-[#F36B21] font-semibold">{formData.phone}</span> / <span className="text-[#F36B21] font-semibold">{formData.email}</span> within 2 business hours with rate estimates and contract staffing options.
-            </p>
-            <button
-              onClick={handleReset}
-              className="bg-[#F36B21] hover:bg-[#D95610] text-white font-bold px-6 py-2.5 rounded-xs text-xs tracking-wider uppercase transition-colors"
-            >
-              Submit Another Inquiry
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} noValidate>
+        <form onSubmit={handleSubmit} noValidate>
             <input
               type="text"
               name="_gotcha"
@@ -234,13 +222,6 @@ export const ConsultationForm: React.FC = () => {
               </div>
             </div>
 
-            {submitError && (
-              <div className="mt-4 p-3 rounded-xs bg-red-500/10 border border-red-400/40 text-red-300 text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
-                <span>{submitError}</span>
-              </div>
-            )}
-
             {/* Submit Action Row */}
             <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-4 text-xs text-gray-400">
@@ -258,10 +239,13 @@ export const ConsultationForm: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto bg-[#F36B21] hover:bg-[#D95610] text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase px-7 py-3 rounded-xs flex items-center justify-center gap-3 transition-all duration-150 cursor-pointer shadow-md hover:-translate-y-0.5"
+                className="w-full sm:w-auto bg-[#F36B21] hover:bg-[#D95610] disabled:opacity-70 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase px-7 py-3 rounded-xs flex items-center justify-center gap-3 transition-all duration-150 cursor-pointer shadow-md hover:-translate-y-0.5"
               >
                 {isSubmitting ? (
-                  <span>SUBMITTING...</span>
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>SENDING REQUEST...</span>
+                  </>
                 ) : (
                   <>
                     <span>REQUEST A CONSULTATION</span>
@@ -273,8 +257,16 @@ export const ConsultationForm: React.FC = () => {
               </button>
             </div>
           </form>
-        )}
       </div>
+
+      <SubmissionModal
+        isOpen={modalState.isOpen}
+        variant={modalState.variant}
+        customerEmail={modalState.customerEmail}
+        customerEmailSent={modalState.customerEmailSent}
+        onClose={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
+        onRetry={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
+      />
     </div>
   );
 };

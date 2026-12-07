@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { COMPANY_INFO, SERVICES_LIST, MANPOWER_CATEGORIES } from '../data/companyData';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle, ShieldCheck, ChevronRight, Building2, User } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, AlertCircle, ShieldCheck, ChevronRight, Building2, User, Loader2 } from 'lucide-react';
 import { useCopyContact } from '../components/CopyContext';
 import { RevealSection } from '../components/RevealSection';
 import { submitFormToEmail } from '../utils/submitForm';
+import { SubmissionModal } from '../components/SubmissionModal';
 
 export const ContactPage: React.FC = () => {
   const { copyText } = useCopyContact();
@@ -20,9 +21,13 @@ export const ContactPage: React.FC = () => {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [modalState, setModalState] = useState<{
+    isOpen: boolean;
+    variant: 'success' | 'error';
+    customerEmail?: string;
+    customerEmailSent?: boolean;
+  }>({ isOpen: false, variant: 'success' });
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -46,7 +51,7 @@ export const ContactPage: React.FC = () => {
     e.preventDefault();
     if (isSubmitting || !validate()) return;
 
-    setSubmitError(null);
+    const submittedEmail = formData.email;
     setIsSubmitting(true);
     const result = await submitFormToEmail({
       source: 'Contact Us Page',
@@ -63,14 +68,10 @@ export const ContactPage: React.FC = () => {
     setIsSubmitting(false);
 
     if (!result.ok) {
-      setSubmitError(result.error || 'Failed to send enquiry.');
+      setModalState({ isOpen: true, variant: 'error' });
       return;
     }
 
-    setIsSubmitted(true);
-  };
-
-  const handleReset = () => {
     setFormData({
       name: '',
       companyName: '',
@@ -83,8 +84,12 @@ export const ContactPage: React.FC = () => {
       _gotcha: ''
     });
     setErrors({});
-    setSubmitError(null);
-    setIsSubmitted(false);
+    setModalState({
+      isOpen: true,
+      variant: 'success',
+      customerEmail: submittedEmail,
+      customerEmailSent: result.customerEmailSent,
+    });
   };
 
   return (
@@ -278,23 +283,6 @@ export const ContactPage: React.FC = () => {
                 </p>
               </div>
 
-              {isSubmitted ? (
-                <div className="py-12 text-center animate-fadeIn">
-                  <div className="w-16 h-16 bg-[#2F8B62]/10 text-[#2F8B62] rounded-full flex items-center justify-center mx-auto mb-4 border border-[#2F8B62]/30">
-                    <CheckCircle2 className="w-9 h-9" />
-                  </div>
-                  <h4 className="text-xl font-bold text-[#171717] mb-2">Inquiry Successfully Transmitted</h4>
-                  <p className="text-xs sm:text-sm text-[#555555] max-w-md mx-auto mb-6 leading-relaxed">
-                    Thank you, <strong className="text-[#171717]">{formData.name}</strong> from <strong className="text-[#171717]">{formData.companyName}</strong>. Your enquiry has been received at our Medchal corporate office. We will reply to <span className="text-[#F36B21] font-semibold">{formData.email}</span> within 2 hours.
-                  </p>
-                  <button
-                    onClick={handleReset}
-                    className="bg-[#F36B21] hover:bg-[#D95610] text-white font-bold text-xs uppercase tracking-wider px-7 py-3 rounded-xs transition-colors cursor-pointer"
-                  >
-                    Submit Another Inquiry
-                  </button>
-                </div>
-              ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <input
                     type="text"
@@ -478,13 +466,6 @@ export const ContactPage: React.FC = () => {
                     ></textarea>
                   </div>
 
-                  {submitError && (
-                    <div className="p-3 rounded-xs bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 shrink-0" />
-                      <span>{submitError}</span>
-                    </div>
-                  )}
-
                   {/* Submit Button */}
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="text-[11px] text-[#777777] flex items-center gap-1.5">
@@ -495,10 +476,13 @@ export const ContactPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full sm:w-auto bg-[#F36B21] hover:bg-[#D95610] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-xs transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-sm hover:-translate-y-0.5"
+                      className="w-full sm:w-auto bg-[#F36B21] hover:bg-[#D95610] disabled:opacity-70 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-xs transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-sm hover:-translate-y-0.5"
                     >
                       {isSubmitting ? (
-                        <span>TRANSMITTING...</span>
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>SENDING REQUEST...</span>
+                        </>
                       ) : (
                         <>
                           <span>SUBMIT ENQUIRY</span>
@@ -508,7 +492,6 @@ export const ContactPage: React.FC = () => {
                     </button>
                   </div>
                 </form>
-              )}
 
               </div>
             </RevealSection>
@@ -516,6 +499,15 @@ export const ContactPage: React.FC = () => {
 
         </div>
       </section>
+
+      <SubmissionModal
+        isOpen={modalState.isOpen}
+        variant={modalState.variant}
+        customerEmail={modalState.customerEmail}
+        customerEmailSent={modalState.customerEmailSent}
+        onClose={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
+        onRetry={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
+      />
     </div>
   );
 };

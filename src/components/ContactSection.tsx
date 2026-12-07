@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, AlertCircle, ShieldCheck, Loader2 } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_LIST, MANPOWER_CATEGORIES } from '../data/companyData';
 import { useCopyContact } from './CopyContext';
 import { submitFormToEmail } from '../utils/submitForm';
+import { SubmissionModal } from './SubmissionModal';
 
 interface ContactProps {
   initialServiceId?: string;
@@ -23,9 +24,13 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [modalState, setModalState] = useState<{
+    isOpen: boolean;
+    variant: 'success' | 'error';
+    customerEmail?: string;
+    customerEmailSent?: boolean;
+  }>({ isOpen: false, variant: 'success' });
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -49,7 +54,7 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
     e.preventDefault();
     if (isSubmitting || !validate()) return;
 
-    setSubmitError(null);
+    const submittedEmail = formData.email;
     setIsSubmitting(true);
     const result = await submitFormToEmail({
       source: 'Home Contact Section',
@@ -66,11 +71,28 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
     setIsSubmitting(false);
 
     if (!result.ok) {
-      setSubmitError(result.error || 'Failed to send inquiry.');
+      setModalState({ isOpen: true, variant: 'error' });
       return;
     }
 
-    setSubmitted(true);
+    setFormData({
+      name: '',
+      companyName: '',
+      email: '',
+      phone: '',
+      service: SERVICES_LIST[0].title,
+      manpowerCategory: 'All / Multiple Categories',
+      headcount: '10-25 Employees',
+      message: '',
+      _gotcha: ''
+    });
+    setErrors({});
+    setModalState({
+      isOpen: true,
+      variant: 'success',
+      customerEmail: submittedEmail,
+      customerEmailSent: result.customerEmailSent,
+    });
   };
 
   return (
@@ -224,37 +246,6 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                 </p>
               </div>
 
-              {submitted ? (
-                <div className="py-10 text-center animate-fadeIn">
-                  <div className="w-14 h-14 bg-[#2F8B62]/10 text-[#2F8B62] rounded-full flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle2 className="w-8 h-8" />
-                  </div>
-                  <h4 className="text-xl font-bold text-[#171717] mb-2">Inquiry Successfully Transmitted</h4>
-                  <p className="text-xs sm:text-sm text-[#555555] max-w-md mx-auto mb-6">
-                    Thank you, <strong className="text-[#171717]">{formData.name}</strong> from <strong className="text-[#171717]">{formData.companyName}</strong>. Your inquiry has been sent to our Hyderabad regional office, and a confirmation email has been sent to <span className="text-[#F36B21] font-semibold">{formData.email}</span>.
-                  </p>
-                  <button
-                    onClick={() => {
-                      setFormData({
-                        name: '',
-                        companyName: '',
-                        email: '',
-                        phone: '',
-                        service: SERVICES_LIST[0].title,
-                        manpowerCategory: 'All / Multiple Categories',
-                        headcount: '10-25 Employees',
-                        message: '',
-                        _gotcha: ''
-                      });
-                      setSubmitError(null);
-                      setSubmitted(false);
-                    }}
-                    className="bg-[#F36B21] hover:bg-[#D95610] text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 rounded-xs transition-colors cursor-pointer"
-                  >
-                    Send Another Message
-                  </button>
-                </div>
-              ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <input
                     type="text"
@@ -438,22 +429,18 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                     ></textarea>
                   </div>
 
-                  {submitError && (
-                    <div className="p-3 rounded-xs bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 shrink-0" />
-                      <span>{submitError}</span>
-                    </div>
-                  )}
-
                   {/* Submit Button */}
                   <div className="pt-2">
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full sm:w-auto bg-[#F36B21] hover:bg-[#D95610] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-xs transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-sm hover:-translate-y-0.5"
+                      className="w-full sm:w-auto bg-[#F36B21] hover:bg-[#D95610] disabled:opacity-70 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-xs transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-sm hover:-translate-y-0.5"
                     >
                       {isSubmitting ? (
-                        <span>TRANSMITTING...</span>
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>SENDING REQUEST...</span>
+                        </>
                       ) : (
                         <>
                           <span>SEND INQUIRY</span>
@@ -463,7 +450,6 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                     </button>
                   </div>
                 </form>
-              )}
 
             </div>
           </div>
@@ -471,6 +457,15 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
         </div>
 
       </div>
+
+      <SubmissionModal
+        isOpen={modalState.isOpen}
+        variant={modalState.variant}
+        customerEmail={modalState.customerEmail}
+        customerEmailSent={modalState.customerEmailSent}
+        onClose={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
+        onRetry={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
+      />
     </section>
   );
 };
