@@ -158,18 +158,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
         }`}
       >
         <div className="max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-8 h-[64px] sm:h-[74px] flex items-center justify-between gap-2 sm:gap-6">
-          {/* Brand Logo - SRI LAXMI ENTERPRISES Pvt Ltd */}
+          {/* Brand Logo - SRI LAXMI ENTERPRISES SERVICE */}
           <button
             onClick={() => handleLink('home')}
             className="flex items-center gap-2 sm:gap-3 group focus:outline-none focus:ring-2 focus:ring-[#F36B21] rounded-xs cursor-pointer text-left min-w-0 shrink"
           >
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-[#171717] rounded-xs flex items-center justify-center text-white relative shadow-xs group-hover:bg-[#F36B21] transition-colors duration-200 shrink-0">
-              <span className="font-extrabold text-[11px] sm:text-sm tracking-tighter text-[#F36B21] group-hover:text-white transition-colors">SLE</span>
-              <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 sm:w-3 sm:h-3 bg-[#F36B21] group-hover:bg-[#171717] rounded-xs"></div>
-            </div>
+            <img
+              src="/assets/logo.jpg"
+              alt="SRI LAXMI ENTERPRISES SERVICE Logo"
+              className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0"
+            />
             <div className="flex flex-col text-left min-w-0">
-              <span className="font-extrabold text-[12px] sm:text-base xl:text-[17px] leading-tight text-[#171717] tracking-tight font-sans truncate">
-                SRI LAXMI <span className="text-[#F36B21]">ENTERPRISES Pvt Ltd</span>
+              <span className="font-extrabold text-[11.5px] sm:text-base xl:text-[17px] leading-tight text-[#171717] tracking-tight font-sans truncate">
+                SRI LAXMI <span className="text-[#F36B21]">ENTERPRISES SERVICE</span>
               </span>
               <span className="text-[8.5px] sm:text-[10px] font-bold text-[#777777] uppercase tracking-wider truncate">
                 Workforce & Staffing Solutions
@@ -329,12 +330,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
               {/* Drawer Header */}
               <div className="flex items-center justify-between pb-4 border-b border-[#E8E4DC]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 bg-[#171717] rounded-xs flex items-center justify-center text-[#F36B21] font-black text-xs">
-                    SLE
-                  </div>
+                  <img
+                    src="/assets/logo.jpg"
+                    alt="SRI LAXMI ENTERPRISES SERVICE Logo"
+                    className="w-10 h-10 object-contain shrink-0"
+                  />
                   <div>
                     <span className="font-extrabold text-sm text-[#171717] block leading-tight">SRI LAXMI</span>
-                    <span className="text-[9px] uppercase font-bold text-[#F36B21]">ENTERPRISES Pvt Ltd</span>
+                    <span className="text-[9px] uppercase font-bold text-[#F36B21]">ENTERPRISES SERVICE</span>
                   </div>
                 </div>
                 <button

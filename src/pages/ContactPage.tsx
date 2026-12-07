@@ -118,7 +118,7 @@ export const ContactPage: React.FC = () => {
             </h1>
 
             <p className="text-sm sm:text-base text-gray-300 leading-relaxed font-normal mb-8 max-w-2xl">
-              Connect directly with our regional operations coordinators at SRI LAXMI ENTERPRISES Pvt Ltd to discuss customized contractual staffing, facility housekeeping, loading/unloading, or security services.
+              Connect directly with our regional operations coordinators at SRI LAXMI ENTERPRISES SERVICE to discuss customized contractual staffing, facility housekeeping, loading/unloading, or security services.
             </p>
             </div>
           </RevealSection>

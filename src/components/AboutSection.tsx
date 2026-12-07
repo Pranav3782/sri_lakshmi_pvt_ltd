@@ -74,7 +74,7 @@ export const AboutSection: React.FC<AboutProps> = ({ onLearnMore }) => {
 
             {/* Core Paragraphs from Screenshot 2 */}
             <p className="text-sm sm:text-base text-[#343434] leading-relaxed mb-4">
-              <strong className="text-[#171717]">SRI LAXMI ENTERPRISES Pvt Ltd</strong> is a premier corporate manpower and support services partner, specializing in warehousing, logistics, manufacturing production, housekeeping, loading/unloading, security, and administrative office operations. With a steadfast customer-centric model, we engineer tailored workforce solutions that boost operational productivity while ensuring strict legal compliance.
+              <strong className="text-[#171717]">SRI LAXMI ENTERPRISES SERVICE</strong> is a premier corporate manpower and support services partner, specializing in warehousing, logistics, manufacturing production, housekeeping, loading/unloading, security, and administrative office operations. With a steadfast customer-centric model, we engineer tailored workforce solutions that boost operational productivity while ensuring strict legal compliance.
             </p>
 
             <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-6">

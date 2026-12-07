@@ -23,12 +23,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Column 1: Company Profile (4 cols) */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 bg-[#F36B21] rounded-xs flex items-center justify-center text-white font-extrabold text-sm shadow-xs">
-                SLE
-              </div>
+              <img
+                src="/assets/logo.jpg"
+                alt="SRI LAXMI ENTERPRISES SERVICE Logo"
+                className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0"
+              />
               <div>
                 <span className="font-extrabold text-base sm:text-lg text-white block leading-tight font-sans">
-                  SRI LAXMI <span className="text-[#F36B21]">ENTERPRISES Pvt Ltd</span>
+                  SRI LAXMI <span className="text-[#F36B21]">ENTERPRISES SERVICE</span>
                 </span>
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
                   Workforce & Staffing Solutions
@@ -178,7 +180,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
           <div>
-            © {new Date().getFullYear()} <strong>SRI LAXMI ENTERPRISES Pvt Ltd</strong> All rights reserved.
+            © {new Date().getFullYear()} <strong>SRI LAXMI ENTERPRISES SERVICE</strong> All rights reserved.
           </div>
 
           <div className="flex items-center gap-6">

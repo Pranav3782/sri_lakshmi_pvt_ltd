@@ -55,7 +55,7 @@ export const ServicesSection: React.FC<ServicesProps> = ({
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] max-w-md font-normal leading-relaxed">
-            SRI LAXMI ENTERPRISES Pvt Ltd delivers customized manpower, housekeeping, loading/unloading, security, and industrial support solutions on a contractual basis with guaranteed legal compliance.
+            SRI LAXMI ENTERPRISES SERVICE delivers customized manpower, housekeeping, loading/unloading, security, and industrial support solutions on a contractual basis with guaranteed legal compliance.
           </p>
         </div>
 

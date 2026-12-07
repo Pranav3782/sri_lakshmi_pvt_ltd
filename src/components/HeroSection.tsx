@@ -30,14 +30,14 @@ export const HeroSection: React.FC<HeroProps> = ({ onExploreClick, onAboutClick 
 
             {/* Main Headline - Sitting Directly Beside the Image */}
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[46px] xl:text-[50px] font-extrabold text-[#171717] tracking-tight leading-[1.1] mb-4 sm:mb-5 font-sans">
-              SRI LAXMI ENTERPRISES Pvt Ltd{' '}
+              SRI LAXMI ENTERPRISES SERVICE{' '}
               <span className="text-[#F36B21] block">RELIABLE WORKFORCE</span>
               AND STAFFING SOLUTIONS.
             </h1>
 
             {/* Supporting Paragraph */}
             <p className="text-xs sm:text-sm md:text-base text-[#343434] leading-relaxed mb-6 sm:mb-7 max-w-xl font-normal">
-              SRI LAXMI ENTERPRISES Pvt Ltd delivers end-to-end contractual workforce management, housekeeping, loading & unloading, security services, warehousing personnel, and industrial support with zero botheration for enterprise leaders.
+              SRI LAXMI ENTERPRISES SERVICE delivers end-to-end contractual workforce management, housekeeping, loading & unloading, security services, warehousing personnel, and industrial support with zero botheration for enterprise leaders.
             </p>
 
             {/* Action Buttons */}

@@ -84,8 +84,8 @@ export const COMPANY_INQUIRY_RECIPIENTS = [
 export const FORM_DESTINATION_EMAIL = COMPANY_INQUIRY_RECIPIENTS.join(", ");
 
 export const COMPANY_INFO = {
-  name: "SRI LAXMI ENTERPRISES Pvt Ltd",
-  shortName: "SRI LAXMI ENTERPRISES Pvt Ltd",
+  name: "SRI LAXMI ENTERPRISES SERVICE",
+  shortName: "SRI LAXMI ENTERPRISES SERVICE",
   subBrand: "Riddhi & Siddhi",
   proprietor: "Rishimuni Pathak",
   tagline: "Reliable Workforce, Staffing & Facility Management Solutions",
@@ -113,7 +113,7 @@ export const COMPANY_INFO = {
   },
   workingHours: "Monday - Saturday: 9:00 AM - 7:00 PM (24/7 Field Support)",
   aboutParagraphs: [
-    "SRI LAXMI ENTERPRISES Pvt Ltd is a leading provider of comprehensive manpower, contractual staffing, and facility management services across India. We specialize in warehousing, logistics, manufacturing production, housekeeping, loading/unloading, corporate security, and office management.",
+    "SRI LAXMI ENTERPRISES SERVICE is a leading provider of comprehensive manpower, contractual staffing, and facility management services across India. We specialize in warehousing, logistics, manufacturing production, housekeeping, loading/unloading, corporate security, and office management.",
     "With a customer-centric approach, we deliver tailored workforce solutions that enhance operational efficiency, maximize floor productivity, and ensure total statutory legal compliance. Backed by a team of experienced HR professionals, legal experts, and mobile field supervisors, we ensure top-tier service quality and reliability.",
     "We have pleasure in providing manpower services on 'CONTRACTUAL' basis—whether temporary, casual, seasonal, or need-based. From large-scale dispatch, goods handling, and cross-docking to assembly line operations, security guarding, and corporate facility housekeeping, our active field supervisors are facilitated with mobile phones and bikes to provide immediate on-site problem resolution.",
     "We assume total legal and operational responsibility for workers engaged in your premises. We strictly adhere to all timely statutory legal compliance (EPF, ESIC, Minimum Wages Act, Contract Labour Regulation Act) in a systematic manner. Guided by our philosophy of 'Do What You Commit,' we guarantee zero botheration services at a very nominal cost."
@@ -156,7 +156,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Housekeeping Services",
     category: "Facility Management",
     shortDesc: "Complete corporate, commercial, and industrial housekeeping solutions including deep cleaning, washroom hygiene, and round-the-clock facility maintenance.",
-    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd provides professional, mechanized, and manual housekeeping services tailored for modern corporate headquarters, manufacturing plants, logistics hubs, retail complexes, and healthcare facilities. Our trained housekeeping personnel follow rigorous sanitation protocols, utilizing eco-friendly chemicals and advanced cleaning machinery to maintain impeccable cleanliness, hygienic environments, and healthy workplaces.",
+    fullDesc: "SRI LAXMI ENTERPRISES SERVICE provides professional, mechanized, and manual housekeeping services tailored for modern corporate headquarters, manufacturing plants, logistics hubs, retail complexes, and healthcare facilities. Our trained housekeeping personnel follow rigorous sanitation protocols, utilizing eco-friendly chemicals and advanced cleaning machinery to maintain impeccable cleanliness, hygienic environments, and healthy workplaces.",
     imageUrl: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85",
     iconName: "Sparkles",
     features: [
@@ -213,7 +213,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Loading & Unloading Services",
     category: "Supply Chain & Logistics",
     shortDesc: "Vigorous, safety-certified manpower for container stuffing/destuffing, warehouse material handling, packing, and high-velocity goods shifting.",
-    fullDesc: "Our Loading & Unloading Services deliver physically fit, safety-oriented, and disciplined workforce specialized in handling fast-turnaround freight, container shipments, heavy machinery, delicate merchandise, and palletized cargo. SRI LAXMI ENTERPRISES Pvt Ltd ensures zero cargo damage, rapid truck turnaround times, and round-the-clock availability for logistics parks, freight terminals, and distribution centers.",
+    fullDesc: "Our Loading & Unloading Services deliver physically fit, safety-oriented, and disciplined workforce specialized in handling fast-turnaround freight, container shipments, heavy machinery, delicate merchandise, and palletized cargo. SRI LAXMI ENTERPRISES SERVICE ensures zero cargo damage, rapid truck turnaround times, and round-the-clock availability for logistics parks, freight terminals, and distribution centers.",
     imageUrl: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85",
     iconName: "Truck",
     features: [
@@ -270,7 +270,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Security Services",
     category: "Asset & Personnel Protection",
     shortDesc: "Vigilant, disciplined security guards, perimeter monitoring, gate pass control, and visitor management for commercial and industrial facilities.",
-    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd provides comprehensive physical security and access management solutions engineered to protect enterprise assets, industrial premises, corporate personnel, and intellectual property. Our security guards undergo stringent background verification, fitness assessments, emergency response drills, and customer service orientation before deployment.",
+    fullDesc: "SRI LAXMI ENTERPRISES SERVICE provides comprehensive physical security and access management solutions engineered to protect enterprise assets, industrial premises, corporate personnel, and intellectual property. Our security guards undergo stringent background verification, fitness assessments, emergency response drills, and customer service orientation before deployment.",
     imageUrl: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=85",
     iconName: "Shield",
     features: [
@@ -327,7 +327,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Comprehensive Manpower Sourcing and Management",
     category: "Talent Acquisition & Deployment",
     shortDesc: "End-to-end talent sourcing, thorough background vetting, and contractual management across technical, skilled, and general workforce pools.",
-    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd handles the entire workforce lifecycle from candidate sourcing, rigorous document verification, and medical checks to payroll administration and on-site attendance management, ensuring zero friction for enterprise operations.",
+    fullDesc: "SRI LAXMI ENTERPRISES SERVICE handles the entire workforce lifecycle from candidate sourcing, rigorous document verification, and medical checks to payroll administration and on-site attendance management, ensuring zero friction for enterprise operations.",
     imageUrl: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85",
     iconName: "Users",
     features: [
@@ -508,7 +508,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Room Shifting & Relocation Services",
     category: "Supply Chain & Logistics",
     shortDesc: "Safe, organized packing, lifting, room shifting, and office/residential relocation support with trained handling crews.",
-    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd provides dependable Room Shifting & Relocation manpower for offices, hostels, residential complexes, and commercial premises. Our disciplined shifting teams handle dismantling, careful packing, furniture movement, loading, transit coordination, and re-arrangement with zero damage.",
+    fullDesc: "SRI LAXMI ENTERPRISES SERVICE provides dependable Room Shifting & Relocation manpower for offices, hostels, residential complexes, and commercial premises. Our disciplined shifting teams handle dismantling, careful packing, furniture movement, loading, transit coordination, and re-arrangement with zero damage.",
     imageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
     iconName: "Truck",
     features: [
@@ -588,7 +588,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Pest Control Services",
     category: "Facility Management",
     shortDesc: "Safe, certified residential, commercial, and industrial pest control treatments for termites, rodents, cockroaches, and mosquitoes.",
-    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd delivers comprehensive Pest Control Services for factories, warehouses, offices, hospitals, and residential properties. Using government-approved, low-odor formulations and trained technicians, we eliminate pests while keeping employees, inventory, and food-grade zones completely safe.",
+    fullDesc: "SRI LAXMI ENTERPRISES SERVICE delivers comprehensive Pest Control Services for factories, warehouses, offices, hospitals, and residential properties. Using government-approved, low-odor formulations and trained technicians, we eliminate pests while keeping employees, inventory, and food-grade zones completely safe.",
     imageUrl: "https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=1200&q=80",
     iconName: "Shield",
     features: [
@@ -668,7 +668,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: "Welder, Electrician & ITI Workers",
     category: "Talent Acquisition & Deployment",
     shortDesc: "Certified Welders, Licensed Electricians, and trade-qualified ITI Workers for industrial fabrication, electrical maintenance, and plant operations.",
-    fullDesc: "SRI LAXMI ENTERPRISES Pvt Ltd supplies trade-certified Welders, Electricians, and ITI Workers for manufacturing plants, construction projects, commercial complexes, and facility maintenance teams. Every technician is vetted for trade credentials, safety compliance, and hands-on troubleshooting experience.",
+    fullDesc: "SRI LAXMI ENTERPRISES SERVICE supplies trade-certified Welders, Electricians, and ITI Workers for manufacturing plants, construction projects, commercial complexes, and facility maintenance teams. Every technician is vetted for trade credentials, safety compliance, and hands-on troubleshooting experience.",
     imageUrl: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80",
     iconName: "Factory",
     features: [
@@ -841,7 +841,7 @@ export const INDUSTRIES_SERVED: IndustryItem[] = [
     slug: "manufacturing-and-industrial",
     name: "Manufacturing and Industrial Facilities",
     tagline: "High-productivity workforce for factories, automotive, chemicals & plants",
-    description: "SRI LAXMI ENTERPRISES Pvt Ltd supplies specialized production operators, assembly line workers, maintenance technicians, and shop-floor helpers to manufacturing facilities across India. We ensure maximum line uptime and complete labor law compliance.",
+    description: "SRI LAXMI ENTERPRISES SERVICE supplies specialized production operators, assembly line workers, maintenance technicians, and shop-floor helpers to manufacturing facilities across India. We ensure maximum line uptime and complete labor law compliance.",
     workforceSolutions: [
       "Multi-shift assembly line operators and sub-unit tenders",
       "Industrial housekeeping and shop-floor degreasing crews",
@@ -1086,26 +1086,16 @@ export const SPECIALIZATION_AREAS: SpecializationArea[] = [
 ];
 
 export const CLIENT_BRANDS: ClientBrand[] = [
-  { id: "bajaj", name: "Bajaj", category: "Automotive & Consumer Goods", brandColor: "#005CAB" },
-  { id: "vip", name: "VIP", category: "Luggage & Travel Gear", brandColor: "#D6001C" },
-  { id: "dhl", name: "DHL", category: "Global Logistics & Express", brandColor: "#FFCC00" },
-  { id: "neemans", name: "Neeman's", category: "Eco-Friendly Footwear & Retail", brandColor: "#111111" },
-  { id: "prozo", name: "Prozo", category: "Supply Chain & E-commerce", brandColor: "#7928CA" },
-  { id: "reliance", name: "Reliance", category: "Conglomerate & Retail", brandColor: "#0A2540" },
-  { id: "vodafone", name: "Vodafone", category: "Telecommunications", brandColor: "#E60000" },
-  { id: "itc", name: "ITC Limited", category: "FMCG, Paper & Packaging", brandColor: "#1B365D" },
-  { id: "pepsico", name: "PepsiCo", category: "Food & Beverage", brandColor: "#004B93" },
-  { id: "mahindra-logistics", name: "Mahindra Logistics", category: "Supply Chain & 3PL", brandColor: "#CC0000" },
-  { id: "coca-cola", name: "Coca-Cola", category: "Beverages & Bottling", brandColor: "#F40009" },
-  { id: "flipkart", name: "Flipkart", category: "E-Commerce & Supply Chain", brandColor: "#2874F0" },
-  { id: "indianoil", name: "IndianOil", category: "Energy, Oil & Gas", brandColor: "#F26522" },
-  { id: "unicon", name: "Unicon Logistics", category: "Freight & Logistics", brandColor: "#006699" },
-  { id: "godrej", name: "Godrej", category: "Industrial, FMCG & Storage", brandColor: "#7B2382" },
-  { id: "kdl", name: "KDL Logistics", category: "Warehousing & Freight", brandColor: "#003366" },
-  { id: "united-breweries", name: "United Breweries", category: "Beverages & Manufacturing", brandColor: "#333333" },
-  { id: "godrej-jersey", name: "Godrej Jersey", category: "Dairy & Cold Chain Logistics", brandColor: "#D8232A" },
-  { id: "glovis", name: "Glovis", category: "Automotive Logistics", brandColor: "#002B49" },
-  { id: "mars", name: "MARS", category: "Global Confectionery & Food", brandColor: "#002366" },
-  { id: "surya-foam", name: "Surya Foam", category: "Polyurethane & Industrial Goods", brandColor: "#D32F2F" },
-  { id: "fm-logistics", name: "FM Logistics", category: "International 3PL & Warehousing", brandColor: "#C9141D" }
+  { id: "kranex-micro-systems", name: "Kranex Micro Systems India Ltd", category: "Electronics & Micro Systems" },
+  { id: "zen-technology-india", name: "Zen Technology India", category: "Defense & Simulation Tech" },
+  { id: "delivery-com", name: "Delivery.com", category: "Logistics & Delivery" },
+  { id: "reliance-industries", name: "Reliance Industries Ltd", category: "Industrial & Conglomerate" },
+  { id: "avishkaram-industries", name: "Avishkaram Industries Pvt Ltd", category: "Manufacturing & Industrial" },
+  { id: "skyroot-india", name: "Skyroot India Ltd", category: "Aerospace & Engineering" },
+  { id: "schneider-electric-airport", name: "Schneider Electric Airport", category: "Energy & Airport Infrastructure" },
+  { id: "yusen-logistics", name: "Yusen Logistics", category: "Global Supply Chain & 3PL" },
+  { id: "amazon", name: "Amazon", category: "E-Commerce & Fulfillment" },
+  { id: "amity-university", name: "Amity University", category: "Education & Campus Operations" },
+  { id: "hyderabad-airport", name: "Hyderabad Airport", category: "Aviation & Facility Management" },
+  { id: "garuda-distributor", name: "Garuda Distributor Pvt Ltd", category: "Distribution & Logistics" }
 ];

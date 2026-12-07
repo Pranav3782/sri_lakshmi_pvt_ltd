@@ -342,7 +342,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     if (resendApiKey) {
       companyEmailSent = await sendViaResend({
         apiKey: resendApiKey,
-        from: `Sri Laxmi Enterprises <${resendFrom}>`,
+        from: `Sri Laxmi Enterprises Service <${resendFrom}>`,
         to: companyRecipients,
         replyTo: email,
         subject: companySubject,
@@ -377,7 +377,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
       try {
         const companyInfo = await transporter.sendMail({
-          from: `"Sri Laxmi Enterprises Website" <${smtpUser}>`,
+          from: `"Sri Laxmi Enterprises Service Website" <${smtpUser}>`,
           to: companyRecipients,
           replyTo: email,
           subject: companySubject,

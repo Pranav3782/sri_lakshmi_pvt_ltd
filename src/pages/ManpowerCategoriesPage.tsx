@@ -40,7 +40,7 @@ export const ManpowerCategoriesPage: React.FC<ManpowerCategoriesPageProps> = ({
             </h1>
 
             <p className="text-sm sm:text-base text-gray-300 leading-relaxed font-normal mb-8 max-w-2xl">
-              SRI LAXMI ENTERPRISES Pvt Ltd structures its contractual workforce into four specialized tiers—from licensed engineers and certified machine operators to disciplined warehouse assistants and dedicated loading crews. Each category undergoes specialized vetting and safety orientation.
+              SRI LAXMI ENTERPRISES SERVICE structures its contractual workforce into four specialized tiers—from licensed engineers and certified machine operators to disciplined warehouse assistants and dedicated loading crews. Each category undergoes specialized vetting and safety orientation.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -205,7 +205,7 @@ export const ManpowerCategoriesPage: React.FC<ManpowerCategoriesPageProps> = ({
               Need a Hybrid Mix of Skilled, Semi-Skilled & General Labor?
             </h3>
             <p className="text-xs sm:text-sm text-gray-300 max-w-xl">
-              SRI LAXMI ENTERPRISES Pvt Ltd creates integrated workforce packages combining supervisors, technical specialists, machine hands, and loading gangs under a single transparent SLA.
+              SRI LAXMI ENTERPRISES SERVICE creates integrated workforce packages combining supervisors, technical specialists, machine hands, and loading gangs under a single transparent SLA.
             </p>
           </div>
 
