@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Send, CheckCircle2, AlertCircle, Building2, Users, Briefcase, Phone, Mail, User } from 'lucide-react';
 import { SERVICES_LIST, MANPOWER_CATEGORIES } from '../data/companyData';
+import { submitFormToEmail } from '../utils/submitForm';
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -29,6 +30,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -68,15 +70,34 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
+    setSubmitError(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 500);
+    const result = await submitFormToEmail(
+      `New Workforce Quote Request from ${formData.companyName}`,
+      {
+        Source: 'Quote / Enquiry Modal',
+        Name: formData.name,
+        Company: formData.companyName,
+        Phone: formData.phone,
+        Email: formData.email,
+        Service: formData.requiredService,
+        ManpowerCategory: formData.manpowerCategory,
+        Headcount: formData.headcount,
+        Message: formData.message || 'Not specified',
+      }
+    );
+    setIsSubmitting(false);
+
+    if (!result.ok) {
+      setSubmitError(result.error || 'Failed to send enquiry.');
+      return;
+    }
+
+    setIsSubmitted(true);
   };
 
   const handleReset = () => {
@@ -329,6 +350,13 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   className="w-full bg-[#F7F5EF] text-[#171717] text-sm p-3.5 rounded-xs border border-[#E8E4DC] focus:bg-white focus:border-[#F36B21] focus:outline-none resize-none"
                 ></textarea>
               </div>
+
+              {submitError && (
+                <div className="p-3 rounded-xs bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{submitError}</span>
+                </div>
+              )}
 
               {/* Submit CTA */}
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#F7F5EF]">

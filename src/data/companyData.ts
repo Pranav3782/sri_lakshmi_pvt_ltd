@@ -75,24 +75,36 @@ export interface ClientBrand {
   brandColor?: string;
 }
 
+// Destination email for all website enquiry & consultation forms.
+// Replace this temporary email with the official email once verified.
+export const FORM_DESTINATION_EMAIL = "suryapranav167@gmail.com";
+
 export const COMPANY_INFO = {
   name: "Sri Lakshmi Enterprises",
   shortName: "Sri Lakshmi Enterprises",
+  subBrand: "Riddhi & Siddhi",
+  proprietor: "Rishimuni Pathak",
   tagline: "Reliable Workforce, Staffing & Facility Management Solutions",
   philosophy: "Do What You Commit",
   establishedNote: "Industry Pioneer in Contractual Staffing & Facility Management",
   experienceYears: "10+",
-  phone: "9955238528",
-  phoneFormatted: "+91 99552 38528",
+  phone: "7776909413",
+  phoneFormatted: "+91 77769 09413",
+  phones: [
+    "+91 77769 09413",
+    "+91 94934 29413",
+    "+91 85200 97151",
+    "+91 94945 28413",
+  ],
   emails: {
-    primary: "mohit.srivastava@srilakshmienterprises.com",
-    operations: "bhaskarreddy@srilakshmienterprises.com",
-    support: "customercare@srilakshmienterprises.com",
+    primary: "rishimuni413@gmail.com",
+    operations: "pathakavinash685@gmail.com",
+    support: "rishimuni413@gmail.com",
   },
   registeredOffice: {
-    addressLine1: "NO 13-261/308, Flat Number 308",
-    building: "Venugopal Nirmal Arcade",
-    cityStateZip: "Medchal, Telangana 501401",
+    addressLine1: "Shop No. 23, Mamidipally Village",
+    building: "Post: Jalpally, PS: Pahadi Shareef, Balapur Mandal",
+    cityStateZip: "R.R. District, Hyderabad, Telangana – 500005",
     country: "India",
   },
   workingHours: "Monday - Saturday: 9:00 AM - 7:00 PM (24/7 Field Support)",
@@ -484,6 +496,206 @@ export const SERVICES_LIST: ServiceItem[] = [
     ],
     industriesServed: [
       "All industrial, logistics, healthcare, and corporate sectors"
+    ]
+  },
+  {
+    id: "room-shifting-services",
+    slug: "room-shifting-services",
+    title: "Room Shifting & Relocation Services",
+    category: "Supply Chain & Logistics",
+    shortDesc: "Safe, organized packing, lifting, room shifting, and office/residential relocation support with trained handling crews.",
+    fullDesc: "Sri Lakshmi Enterprises provides dependable Room Shifting & Relocation manpower for offices, hostels, residential complexes, and commercial premises. Our disciplined shifting teams handle dismantling, careful packing, furniture movement, loading, transit coordination, and re-arrangement with zero damage.",
+    imageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+    iconName: "Truck",
+    features: [
+      "Damage-free furniture & appliance shifting",
+      "Systematic packing, labelling & unpacking",
+      "Trained multi-floor lifting & handling crews",
+      "Same-day office & room relocation turnaround"
+    ],
+    subServices: [
+      {
+        title: "Home & Room Shifting",
+        description: "End-to-end room and household shifting including packing, careful loading, and placement at destination."
+      },
+      {
+        title: "Office & Workstation Relocation",
+        description: "Organized shifting of desks, IT equipment, files, and cabin furniture with minimal business downtime."
+      },
+      {
+        title: "Packing & Furniture Handling",
+        description: "Protective wrapping, dismantling, and reassembly of beds, wardrobes, and commercial fixtures."
+      }
+    ],
+    benefits: [
+      "Verified, courteous shifting crew under supervisor oversight",
+      "Zero breakage handling for fragile and heavy items",
+      "Flexible weekend and off-hour shifting slots"
+    ],
+    industriesServed: [
+      "Corporate offices & IT parks",
+      "Residential societies & hostels",
+      "Commercial establishments & retail stores"
+    ]
+  },
+  {
+    id: "helpers-support-services",
+    slug: "helpers-support-services",
+    title: "Helpers & General Support Staff",
+    category: "Talent Acquisition & Deployment",
+    shortDesc: "Dedicated helpers, floor assistants, and skilled & unskilled labour for factories, warehouses, offices, and commercial sites.",
+    fullDesc: "We supply reliable, background-verified Helpers and Skilled & Unskilled Labour tailored to day-to-day operational needs. Whether you need factory floor helpers, dispatch assistants, pantry helpers, or general maintenance hands, our teams integrate seamlessly into your workflow.",
+    imageUrl: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80",
+    iconName: "Users",
+    features: [
+      "Both skilled & unskilled labour availability",
+      "Background-verified and medically fit helpers",
+      "Immediate standby replacement guarantee",
+      "Full EPF, ESIC & statutory compliance coverage"
+    ],
+    subServices: [
+      {
+        title: "Factory & Production Helpers",
+        description: "Shop-floor assistants for material movement, line feeding, sorting, and general plant support."
+      },
+      {
+        title: "Warehouse & Dispatch Helpers",
+        description: "Support hands for stacking, labelling, bin replenishment, and order staging."
+      },
+      {
+        title: "Office & Facility Helpers",
+        description: "Trained office boys, pantry assistants, and utility support staff for daily premises upkeep."
+      }
+    ],
+    benefits: [
+      "Rapid deployment within 24–48 hours",
+      "Zero absenteeism disruption with standby backup pools",
+      "Transparent contractual billing with zero HR overhead"
+    ],
+    industriesServed: [
+      "Manufacturing & industrial plants",
+      "Warehousing & logistics hubs",
+      "Corporate offices & commercial complexes"
+    ]
+  },
+  {
+    id: "pest-control-services",
+    slug: "pest-control-services",
+    title: "Pest Control Services",
+    category: "Facility Management",
+    shortDesc: "Safe, certified residential, commercial, and industrial pest control treatments for termites, rodents, cockroaches, and mosquitoes.",
+    fullDesc: "Sri Lakshmi Enterprises delivers comprehensive Pest Control Services for factories, warehouses, offices, hospitals, and residential properties. Using government-approved, low-odor formulations and trained technicians, we eliminate pests while keeping employees, inventory, and food-grade zones completely safe.",
+    imageUrl: "https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=1200&q=80",
+    iconName: "Shield",
+    features: [
+      "Eco-safe & odorless commercial treatments",
+      "Rodent, termite, cockroach & mosquito control",
+      "Scheduled AMC & audit-ready hygiene logs",
+      "Warehouse & food-grade compliance protocols"
+    ],
+    subServices: [
+      {
+        title: "General Disinfestation & Cockroach Control",
+        description: "Targeted gel baiting and residual spray treatments for pantries, washrooms, and office zones."
+      },
+      {
+        title: "Rodent & Warehouse Pest Management",
+        description: "Bait stations, trapping, and perimeter proofing to protect stored inventory and packaging."
+      },
+      {
+        title: "Anti-Termite & Fogging Services",
+        description: "Pre/post-construction termite barriers and thermal fogging for campuses and open grounds."
+      }
+    ],
+    benefits: [
+      "Protects raw materials, finished goods, and workplace hygiene",
+      "Trained technicians with full PPE and safety gear",
+      "Scheduled quarterly/monthly AMC packages"
+    ],
+    industriesServed: [
+      "Warehouses & cold storages",
+      "Hospitals, hotels & restaurants",
+      "Corporate offices & residential complexes"
+    ]
+  },
+  {
+    id: "gardening-services",
+    slug: "gardening-services",
+    title: "Gardening & Landscaping Services",
+    category: "Facility Management",
+    shortDesc: "Professional garden maintenance, lawn mowing, pruning, indoor plant care, and campus landscaping by trained malis.",
+    fullDesc: "Our Gardening Services keep corporate campuses, industrial parks, hotels, hospitals, and residential societies lush, clean, and welcoming year-round. Our experienced gardeners (malis) handle lawn mowing, hedge trimming, seasonal planting, irrigation upkeep, and organic fertilization.",
+    imageUrl: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
+    iconName: "Sparkles",
+    features: [
+      "Experienced gardeners & landscaping teams",
+      "Lawn mowing, hedge pruning & weed control",
+      "Indoor potted plant & lobby greenery upkeep",
+      "Seasonal flowering & organic soil care"
+    ],
+    subServices: [
+      {
+        title: "Campus & Lawn Maintenance",
+        description: "Regular mowing, edging, watering, and turf care for corporate and industrial lawns."
+      },
+      {
+        title: "Pruning, Trimming & Tree Care",
+        description: "Shaping hedges, clearing dry foliage, and maintaining clean pathways and green belts."
+      },
+      {
+        title: "Indoor Plant & Terrace Gardening",
+        description: "Care of indoor decorative planters, reception greenery, and landscaped terraces."
+      }
+    ],
+    benefits: [
+      "Enhances corporate campus aesthetics and air quality",
+      "Reliable daily or scheduled visiting gardener rosters",
+      "Complete tool & supervisory coordination"
+    ],
+    industriesServed: [
+      "Corporate offices & IT parks",
+      "Hotels, resorts & hospitals",
+      "Educational campuses & residential townships"
+    ]
+  },
+  {
+    id: "welder-electrician-iti-services",
+    slug: "welder-electrician-iti-services",
+    title: "Welder, Electrician & ITI Workers",
+    category: "Talent Acquisition & Deployment",
+    shortDesc: "Certified Welders, Licensed Electricians, and trade-qualified ITI Workers for industrial fabrication, electrical maintenance, and plant operations.",
+    fullDesc: "Sri Lakshmi Enterprises supplies trade-certified Welders, Electricians, and ITI Workers for manufacturing plants, construction projects, commercial complexes, and facility maintenance teams. Every technician is vetted for trade credentials, safety compliance, and hands-on troubleshooting experience.",
+    imageUrl: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80",
+    iconName: "Factory",
+    features: [
+      "MIG, TIG & Arc certified industrial Welders",
+      "Licensed commercial & industrial Electricians",
+      "ITI-certified fitters, mechanics & technicians",
+      "Strict PPE, LOTO & electrical safety adherence"
+    ],
+    subServices: [
+      {
+        title: "Certified Welders & Fabricators",
+        description: "Skilled arc, MIG, and TIG welders for structural fabrication, repair, and industrial assembly."
+      },
+      {
+        title: "Licensed Industrial & Commercial Electricians",
+        description: "Panel wiring, DG/UPS support, lighting maintenance, and fault troubleshooting."
+      },
+      {
+        title: "ITI Trade Technicians & Fitters",
+        description: "ITI-qualified mechanical, electrical, and utility maintenance workers for continuous plant uptime."
+      }
+    ],
+    benefits: [
+      "Verified trade certificates and practical skill screening",
+      "Minimizes machinery and electrical downtime",
+      "100% statutory compliance and safety coverage"
+    ],
+    industriesServed: [
+      "Manufacturing & engineering plants",
+      "Construction & infrastructure projects",
+      "Commercial buildings & warehousing hubs"
     ]
   }
 ];

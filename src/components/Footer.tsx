@@ -114,19 +114,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </span>
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#F36B21] shrink-0" />
-                <a
-                  href={`tel:${COMPANY_INFO.phone}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    copyText(COMPANY_INFO.phoneFormatted, 'phone');
-                  }}
-                  title="Click to copy phone number"
-                  className="hover:text-[#F36B21] transition-colors font-bold text-white cursor-pointer"
-                >
-                  {COMPANY_INFO.phoneFormatted}
-                </a>
+              <div className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-[#F36B21] shrink-0 mt-0.5" />
+                <div className="flex flex-wrap gap-x-3 gap-y-1">
+                  {COMPANY_INFO.phones.map((ph) => (
+                    <a
+                      key={ph}
+                      href={`tel:${ph.replace(/\s+/g, '')}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        copyText(ph, 'phone');
+                      }}
+                      title="Click to copy phone number"
+                      className="hover:text-[#F36B21] transition-colors font-bold text-white cursor-pointer"
+                    >
+                      {ph}
+                    </a>
+                  ))}
+                </div>
               </div>
 
               <div className="flex items-start gap-2.5">
@@ -144,17 +149,21 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     {COMPANY_INFO.emails.primary}
                   </a>
                   <a
-                    href={`mailto:${COMPANY_INFO.emails.support}`}
+                    href={`mailto:${COMPANY_INFO.emails.operations}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      copyText(COMPANY_INFO.emails.support, 'email');
+                      copyText(COMPANY_INFO.emails.operations, 'email');
                     }}
                     title="Click to copy email"
                     className="hover:text-[#F36B21] transition-colors text-gray-400 break-all cursor-pointer"
                   >
-                    {COMPANY_INFO.emails.support}
+                    {COMPANY_INFO.emails.operations}
                   </a>
                 </div>
+              </div>
+
+              <div className="text-[11px] text-gray-400 pt-1">
+                Proprietor: <span className="text-white font-semibold">{COMPANY_INFO.proprietor}</span> ({COMPANY_INFO.subBrand})
               </div>
             </div>
 

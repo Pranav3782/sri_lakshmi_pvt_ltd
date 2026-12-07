@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_LIST, MANPOWER_CATEGORIES } from '../data/companyData';
 import { useCopyContact } from './CopyContext';
+import { submitFormToEmail } from '../utils/submitForm';
 
 interface ContactProps {
   initialServiceId?: string;
@@ -21,6 +22,7 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -42,15 +44,34 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
+    setSubmitError(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-    }, 600);
+    const result = await submitFormToEmail(
+      `New Contact Inquiry from ${formData.companyName}`,
+      {
+        Source: 'Home Contact Section',
+        Name: formData.name,
+        Company: formData.companyName,
+        Email: formData.email,
+        Phone: formData.phone,
+        Service: formData.service,
+        ManpowerCategory: formData.manpowerCategory,
+        Headcount: formData.headcount,
+        Message: formData.message || 'Not specified',
+      }
+    );
+    setIsSubmitting(false);
+
+    if (!result.ok) {
+      setSubmitError(result.error || 'Failed to send inquiry.');
+      return;
+    }
+
+    setSubmitted(true);
   };
 
   return (
@@ -108,19 +129,24 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#777777] block mb-1">
                       CORPORATE OFFICES PHONE
                     </span>
-                    <a
-                      href={`tel:${COMPANY_INFO.phone}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        copyText(COMPANY_INFO.phoneFormatted, 'phone');
-                      }}
-                      title="Click to copy phone number"
-                      className="text-sm font-bold text-[#171717] hover:text-[#F36B21] transition-colors cursor-pointer inline-block"
-                    >
-                      {COMPANY_INFO.phoneFormatted}
-                    </a>
-                    <span className="text-[11px] text-[#777777] block mt-0.5">
-                      Direct line / WhatsApp business support
+                    <div className="flex flex-wrap gap-x-4 gap-y-1">
+                      {COMPANY_INFO.phones.map((ph) => (
+                        <a
+                          key={ph}
+                          href={`tel:${ph.replace(/\s+/g, '')}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            copyText(ph, 'phone');
+                          }}
+                          title="Click to copy phone number"
+                          className="text-sm font-bold text-[#171717] hover:text-[#F36B21] transition-colors inline-block cursor-pointer"
+                        >
+                          {ph}
+                        </a>
+                      ))}
+                    </div>
+                    <span className="text-[11px] text-[#777777] block mt-1">
+                      Proprietor: {COMPANY_INFO.proprietor} ({COMPANY_INFO.subBrand}) • Click any number to copy
                     </span>
                   </div>
                 </div>
@@ -156,17 +182,6 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                         className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block break-all cursor-pointer"
                       >
                         {COMPANY_INFO.emails.operations}
-                      </a>
-                      <a
-                        href={`mailto:${COMPANY_INFO.emails.support}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          copyText(COMPANY_INFO.emails.support, 'email');
-                        }}
-                        title="Click to copy email"
-                        className="text-xs font-semibold text-[#171717] hover:text-[#F36B21] transition-colors block break-all cursor-pointer"
-                      >
-                        {COMPANY_INFO.emails.support}
                       </a>
                     </div>
                   </div>
@@ -411,6 +426,13 @@ export const ContactSection: React.FC<ContactProps> = ({ initialServiceId }) => 
                       className="w-full bg-[#F7F5EF] text-[#171717] text-sm p-4 rounded-xs border border-[#E8E4DC] focus:bg-white focus:border-[#F36B21] focus:outline-none resize-none"
                     ></textarea>
                   </div>
+
+                  {submitError && (
+                    <div className="p-3 rounded-xs bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 shrink-0" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
 
                   {/* Submit Button */}
                   <div className="pt-2">

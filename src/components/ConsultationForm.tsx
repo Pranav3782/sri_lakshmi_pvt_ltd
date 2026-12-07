@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, ChevronDown, AlertCircle } from 'lucide-react';
 import { SERVICES_LIST } from '../data/companyData';
+import { submitFormToEmail } from '../utils/submitForm';
 
 export const ConsultationForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -12,6 +13,7 @@ export const ConsultationForm: React.FC = () => {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -34,15 +36,32 @@ export const ConsultationForm: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
+    setSubmitError(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 600);
+    const serviceTitle = SERVICES_LIST.find((s) => s.id === formData.serviceId)?.title || formData.serviceId;
+    const result = await submitFormToEmail(
+      `New Consultation Request from ${formData.fullName}`,
+      {
+        Source: 'Home Consultation Banner',
+        Name: formData.fullName,
+        Phone: formData.phone,
+        Email: formData.email,
+        Service: serviceTitle,
+        Requirements: formData.message || 'Not specified',
+      }
+    );
+    setIsSubmitting(false);
+
+    if (!result.ok) {
+      setSubmitError(result.error || 'Failed to send request.');
+      return;
+    }
+
+    setIsSubmitted(true);
   };
 
   const handleReset = () => {
@@ -203,6 +222,13 @@ export const ConsultationForm: React.FC = () => {
                 />
               </div>
             </div>
+
+            {submitError && (
+              <div className="mt-4 p-3 rounded-xs bg-red-500/10 border border-red-400/40 text-red-300 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{submitError}</span>
+              </div>
+            )}
 
             {/* Submit Action Row */}
             <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
