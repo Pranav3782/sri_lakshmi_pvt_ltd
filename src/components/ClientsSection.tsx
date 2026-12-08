@@ -25,16 +25,16 @@ export const ClientsSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 12-Client Grid: 4x3 Desktop, 3-col Tablet, 2-col Mobile */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+        {/* 12-Client Grid: 3x4 Desktop, 2-col Tablet, 1-col Mobile */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {CLIENT_BRANDS.map((client, idx) => (
-            <RevealSection key={client.id} delay={(idx % 4) * 60} className="h-full">
-              <div className="h-full min-h-[112px] sm:min-h-[124px] bg-white rounded-xs p-4 sm:p-6 border border-[#E8E4DC] hover:border-[#F36B21] shadow-xs hover:shadow-[0_10px_28px_rgba(243,107,33,0.12)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center group">
+            <RevealSection key={client.id} delay={(idx % 3) * 65} className="h-full">
+              <div className="h-full min-h-[120px] sm:min-h-[132px] bg-white rounded-xs p-5 sm:p-6 border border-[#E8E4DC] hover:border-[#F36B21] shadow-xs hover:shadow-[0_10px_28px_rgba(243,107,33,0.12)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center group">
                 <span className="w-8 h-0.5 bg-[#E8E4DC] group-hover:bg-[#F36B21] group-hover:w-12 transition-all duration-200 rounded-full mb-3"></span>
-                <h3 className="text-xs sm:text-sm md:text-[15px] font-extrabold text-[#171717] group-hover:text-[#F36B21] transition-colors leading-snug tracking-tight">
+                <h3 className="text-sm sm:text-base md:text-lg font-extrabold text-[#171717] group-hover:text-[#F36B21] transition-colors leading-snug tracking-tight">
                   {client.name}
                 </h3>
-                <span className="text-[10px] font-semibold text-[#777777] uppercase tracking-wider mt-1.5 line-clamp-1">
+                <span className="text-[10px] sm:text-[11px] font-semibold text-[#777777] uppercase tracking-wider mt-1.5">
                   {client.category}
                 </span>
               </div>
