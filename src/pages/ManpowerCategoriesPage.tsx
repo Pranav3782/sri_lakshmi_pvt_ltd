@@ -135,15 +135,27 @@ export const ManpowerCategoriesPage: React.FC<ManpowerCategoriesPageProps> = ({
                       {cat.shortDesc}
                     </p>
 
-                    <p className="text-xs sm:text-sm text-[#666666] leading-relaxed mb-6">
+                    <p className="text-xs sm:text-sm text-[#666666] leading-relaxed mb-5">
                       {cat.fullDesc}
                     </p>
+
+                    {/* Plain-English Overview */}
+                    {cat.simpleOverview && (
+                      <div className="bg-[#FFF0E5]/70 border-l-4 border-[#F36B21] p-4 rounded-xs mb-6">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#F36B21] block mb-1">
+                          IN SIMPLE TERMS — HOW THEY HELP YOU
+                        </span>
+                        <p className="text-xs sm:text-sm text-[#171717] leading-relaxed font-medium">
+                          {cat.simpleOverview}
+                        </p>
+                      </div>
+                    )}
 
                     {/* Examples of Roles */}
                     <div className="mb-6">
                       <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#171717] mb-3 flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-[#F36B21]" />
-                        Key Examples & Roles Supplied
+                        Key Examples &amp; Roles Supplied
                       </h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {cat.examples.map((ex, exIdx) => (
@@ -155,6 +167,62 @@ export const ManpowerCategoriesPage: React.FC<ManpowerCategoriesPageProps> = ({
                       </div>
                     </div>
 
+                    {/* Where They Help & Why Choose This Tier */}
+                    {(cat.whereTheyHelp || cat.whyChooseThisTier) && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6 pt-4 border-t border-[#F7F5EF]">
+                        {cat.whereTheyHelp && (
+                          <div>
+                            <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#171717] mb-2.5">
+                              Day-to-Day Work They Handle
+                            </h4>
+                            <div className="space-y-2">
+                              {cat.whereTheyHelp.map((item, wIdx) => (
+                                <div key={wIdx} className="flex items-start gap-2 text-xs text-[#444444] leading-relaxed">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#F36B21] shrink-0 mt-1.5"></span>
+                                  <span>{item}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {cat.whyChooseThisTier && (
+                          <div>
+                            <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#171717] mb-2.5">
+                              Benefits for Your Business
+                            </h4>
+                            <div className="space-y-2">
+                              {cat.whyChooseThisTier.map((benefit, bIdx) => (
+                                <div key={bIdx} className="flex items-start gap-2 text-xs text-[#444444] leading-relaxed">
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2F8B62] shrink-0 mt-0.5" />
+                                  <span>{benefit}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Typical Roles Pills */}
+                    {cat.typicalRoles.length > 0 && (
+                      <div className="mb-6 pt-4 border-t border-[#F7F5EF]">
+                        <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#777777] mb-2.5">
+                          Common Job Titles Available
+                        </h4>
+                        <div className="flex flex-wrap gap-2">
+                          {cat.typicalRoles.map((role, rIdx) => (
+                            <span
+                              key={rIdx}
+                              className="text-[11px] font-semibold text-[#171717] bg-[#F7F5EF] border border-[#E8E4DC] px-2.5 py-1 rounded-xs"
+                            >
+                              {role}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     {/* Key Attributes */}
                     <div className="mb-6 pt-4 border-t border-[#F7F5EF]">
                       <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#777777] mb-2.5">
@@ -162,8 +230,8 @@ export const ManpowerCategoriesPage: React.FC<ManpowerCategoriesPageProps> = ({
                       </h4>
                       <div className="space-y-1.5">
                         {cat.keyAttributes.map((attr, aIdx) => (
-                          <div key={aIdx} className="flex items-center gap-2 text-xs text-[#555555]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#F36B21]"></span>
+                          <div key={aIdx} className="flex items-start gap-2 text-xs text-[#555555]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#F36B21] shrink-0 mt-1.5"></span>
                             <span>{attr}</span>
                           </div>
                         ))}
