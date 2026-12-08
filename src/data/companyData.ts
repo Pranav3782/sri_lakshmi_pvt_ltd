@@ -1093,9 +1093,7 @@ export const CLIENT_BRANDS: ClientBrand[] = [
   { id: "avishkaram-industries", name: "Avishkaram Industries Pvt Ltd", category: "Manufacturing & Industrial" },
   { id: "skyroot-india", name: "Skyroot India Ltd", category: "Aerospace & Engineering" },
   { id: "schneider-electric-airport", name: "Schneider Electric Airport", category: "Energy & Airport Infrastructure" },
-  { id: "yusen-logistics", name: "Yusen Logistics", category: "Global Supply Chain & 3PL" },
-  { id: "amazon", name: "Amazon", category: "E-Commerce & Fulfillment" },
+  { id: "yusen-logistics", name: "Yusen Logistics Amazon", category: "Global Supply Chain & 3PL" },
   { id: "amity-university", name: "Amity University", category: "Education & Campus Operations" },
-  { id: "hyd-airport", name: "HYD Airport", category: "Aviation & Facility Management" },
   { id: "garuda-distributor", name: "Garuda Distributor Pvt Ltd", category: "Distribution & Logistics" }
 ];
