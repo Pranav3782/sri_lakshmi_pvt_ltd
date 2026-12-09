@@ -715,17 +715,19 @@ export const MANPOWER_CATEGORIES: ManpowerCategory[] = [
     badge: "Specialized & Technical Leadership",
     shortDesc: "Engineers, technical specialists, senior technicians, experienced supervisors and other specialized professionals.",
     fullDesc: "Our Highly Skilled personnel represent top-tier technical and supervisory talent. Possessing accredited engineering qualifications, specialized industry certifications, and proven leadership experience, they oversee complex industrial machinery, ensure rigorous quality standards, and coordinate daily facility workflows.",
-    simpleOverview: "Think of Highly Skilled staff as the captains of your workplace. They have strong technical degrees or years of hands-on experience, so they can run complex machines, check product quality, guide big teams of workers, and solve tough problems on the spot without needing constant direction.",
+    simpleOverview: "Think of Highly Skilled staff as the captains of your workplace. They have strong technical degrees or years of hands-on experience, so they can run complex machines, check product quality, guide big teams of workers, and solve tough problems on the spot without needing constant direction. Whether you run a busy factory, a large warehouse, or a commercial plant, they take full charge of daily floor operations.",
     whereTheyHelp: [
-      "Managing complete factory shifts and keeping daily production targets on track",
-      "Checking finished products to make sure there are zero defects before dispatch",
-      "Handling safety rules, fire drills, and workplace compliance audits",
-      "Leading large warehouse teams and planning daily loading/unloading schedules"
+      "Managing complete factory shifts, planning worker attendance, and keeping daily production targets on track",
+      "Checking finished products at every stage to make sure there are zero defects before dispatch",
+      "Handling workplace safety rules, fire drills, and government or client compliance audits",
+      "Leading large warehouse teams, coordinating truck arrivals, and solving unexpected machinery breakdowns",
+      "Training junior workers on safe work habits and standard operating steps (SOPs)"
     ],
     whyChooseThisTier: [
       "Saves management time because they can independently lead teams and solve technical issues",
-      "Reduces machine downtime and prevents costly production mistakes",
-      "Ensures strict safety and quality standards are followed on every shift"
+      "Reduces machine downtime and prevents costly production mistakes or delays",
+      "Ensures strict safety and quality standards are followed on every single shift",
+      "Acts as a reliable bridge between your company management and the daily floor workforce"
     ],
     imageUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=85",
     colorScheme: "border-l-[#F36B21]",
@@ -759,17 +761,19 @@ export const MANPOWER_CATEGORIES: ManpowerCategory[] = [
     badge: "Certified Crafts & Machinery Operations",
     shortDesc: "Electricians, plumbers, machine operators, equipment operators, technicians and maintenance personnel.",
     fullDesc: "Skilled personnel possess formal trade credentials (such as ITI certifications) and hands-on mechanical, electrical, or technical expertise. They operate heavy plant machinery, execute precision maintenance, troubleshoot plant breakdowns, and ensure seamless infrastructure continuity.",
-    simpleOverview: "Skilled workers are trained, certified specialists who know a specific trade inside and out—like electricians, welders, plumbers, ITI workers, and forklift or CNC machine operators. They have proper trade certificates and practical experience to do technical jobs safely and accurately from day one.",
+    simpleOverview: "Skilled workers are trained, certified specialists who know a specific trade inside and out—like electricians, welders, plumbers, ITI workers, and forklift or CNC machine operators. They have proper trade certificates and real practical experience to do technical jobs safely, neatly, and accurately from day one without long training.",
     whereTheyHelp: [
-      "Running CNC machines, welding units, and heavy warehouse equipment like forklifts",
+      "Running CNC machines, welding units, and heavy warehouse equipment like forklifts and reach trucks",
       "Fixing electrical panels, wiring, lighting, AC systems, and plumbing issues quickly",
-      "Doing regular machine check-ups so factory lines never stop unexpectedly",
-      "Supporting construction, fabrication, and facility maintenance projects"
+      "Doing regular machine check-ups and preventive maintenance so factory lines never stop unexpectedly",
+      "Supporting construction, metal fabrication, pipefitting, and building maintenance projects",
+      "Reading technical drawings and operating specialized tools with complete accuracy"
     ],
     whyChooseThisTier: [
-      "Trade-tested and ITI-certified staff who can start working with minimal training",
-      "Follows proper electrical and machine safety rules (PPE & lock-out procedures)",
-      "Keeps your building, utilities, and machinery running smoothly every day"
+      "Trade-tested and ITI-certified staff who can start working productively from day one",
+      "Follows proper electrical and machine safety rules (PPE & lock-out procedures) to avoid accidents",
+      "Keeps your building, utilities, and machinery running smoothly every day",
+      "Eliminates the headache of searching for reliable, verified technical workers yourself"
     ],
     imageUrl: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=85",
     colorScheme: "border-l-[#2F8B62]",
@@ -803,17 +807,19 @@ export const MANPOWER_CATEGORIES: ManpowerCategory[] = [
     badge: "Trained Operations & Process Support",
     shortDesc: "Packing operators, warehouse assistants, machine assistants, housekeeping assistants and other trained support workers.",
     fullDesc: "Semi-skilled workers bridge the gap between heavy technical trades and general labor. Having undergone rigorous operational orientation and on-the-job training, they execute repetitive, high-speed tasks with accuracy—from barcode scanning and high-volume packing to machine assisting and floor leadership.",
-    simpleOverview: "Semi-Skilled workers are trained hands who already know how to handle everyday factory, warehouse, and facility tasks—such as packing orders, scanning barcodes, assisting machine operators, and leading cleaning teams. They do not need a technical degree, but they have practical experience that keeps work moving fast and accurately.",
+    simpleOverview: "Semi-Skilled workers are trained hands who already know how to handle everyday factory, warehouse, and facility tasks—such as packing orders, scanning barcodes, assisting machine operators, and leading cleaning teams. They do not need a technical degree, but they have practical experience that keeps work moving fast, smoothly, and with very few mistakes.",
     whereTheyHelp: [
-      "Fast and neat packing, sealing, and labelling of goods in warehouses and e-commerce hubs",
-      "Helping main machine operators with raw material feeding and basic checks",
-      "Using barcode scanners to track stock and organize warehouse shelves",
-      "Coordinating daily housekeeping checklists and supporting dispatch bays"
+      "Fast and neat packing, sealing, shrink-wrapping, and labelling of goods in warehouses and e-commerce hubs",
+      "Helping main machine operators with raw material feeding, sorting, and basic quality checks",
+      "Using barcode and RF scanners to track stock, pick orders, and organize warehouse shelves",
+      "Coordinating daily housekeeping checklists and supporting busy dispatch and receiving bays",
+      "Working smoothly on fast assembly lines where speed and consistency matter"
     ],
     whyChooseThisTier: [
       "Faster work speed and fewer packing or sorting errors compared to untrained labour",
-      "Cost-effective workforce for high-volume assembly lines and warehouses",
-      "Easy to scale up during festive seasons, sales peaks, or urgent orders"
+      "Cost-effective workforce for high-volume assembly lines, 3PL parks, and warehouses",
+      "Easy to scale up quickly during festive seasons, sales peaks, or urgent client orders",
+      "Already familiar with workplace safety rules, attendance discipline, and team coordination"
     ],
     imageUrl: "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1000&q=85",
     colorScheme: "border-l-[#005CAB]",
@@ -847,17 +853,19 @@ export const MANPOWER_CATEGORIES: ManpowerCategory[] = [
     badge: "Physical Labor, Loading & Facility Hygiene",
     shortDesc: "General helpers, loaders, unloaders, cleaners, housekeeping workers and basic labour personnel.",
     fullDesc: "Our Unskilled workforce provides the vital physical muscle and hygiene foundation for industrial complexes, construction sites, and distribution facilities. Selected for physical stamina, discipline, and reliability, every worker is fully background-checked, insured, and supervised by our mobile field officers.",
-    simpleOverview: "Unskilled workers are hardworking, dependable helpers who handle essential physical and support work—like loading and unloading trucks, shifting materials, cleaning offices and factories, and helping on the shop floor. Every person is ID-verified, medically fit, and guided by our field supervisors so you never have to worry about attendance or discipline.",
+    simpleOverview: "Unskilled workers are hardworking, dependable helpers who handle essential physical and support work—like loading and unloading trucks, shifting materials, cleaning offices and factories, and helping on the shop floor. Every person is ID-verified, medically fit, and guided by our mobile field supervisors so you never have to worry about attendance, discipline, or daily management.",
     whereTheyHelp: [
       "Loading and unloading trucks, containers, and heavy cartons safely and on time",
-      "Keeping offices, factories, hospitals, and warehouses clean and hygienic every day",
-      "Moving raw materials, scrap, and packed goods from one area to another",
-      "Assisting pantry, cafeteria, gardening, and general facility upkeep"
+      "Keeping offices, factories, hospitals, malls, and warehouses clean and hygienic every day",
+      "Moving raw materials, scrap, and packed goods from one area to another smoothly",
+      "Assisting pantry, cafeteria, gardening, room shifting, and general facility upkeep",
+      "Providing extra helping hands wherever urgent physical work is needed on site"
     ],
     whyChooseThisTier: [
-      "100% background-verified and police-checked staff with full EPF & ESIC coverage",
-      "Quick replacement support from our standby pool if anyone is absent",
-      "Managed directly by our supervisors so your management stays completely stress-free"
+      "100% background-verified and police-checked staff with full EPF, ESIC, and legal compliance",
+      "Quick replacement support from our standby pool if any worker is absent or on leave",
+      "Managed directly by our mobile field supervisors so your management stays completely stress-free",
+      "Flexible hiring for daily, monthly, seasonal, or long-term contractual needs"
     ],
     imageUrl: "https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=1000&q=85",
     colorScheme: "border-l-[#171717]",

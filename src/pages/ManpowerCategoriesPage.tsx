@@ -204,39 +204,6 @@ export const ManpowerCategoriesPage: React.FC<ManpowerCategoriesPageProps> = ({
                       </div>
                     )}
 
-                    {/* Typical Roles Pills */}
-                    {cat.typicalRoles.length > 0 && (
-                      <div className="mb-6 pt-4 border-t border-[#F7F5EF]">
-                        <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#777777] mb-2.5">
-                          Common Job Titles Available
-                        </h4>
-                        <div className="flex flex-wrap gap-2">
-                          {cat.typicalRoles.map((role, rIdx) => (
-                            <span
-                              key={rIdx}
-                              className="text-[11px] font-semibold text-[#171717] bg-[#F7F5EF] border border-[#E8E4DC] px-2.5 py-1 rounded-xs"
-                            >
-                              {role}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Key Attributes */}
-                    <div className="mb-6 pt-4 border-t border-[#F7F5EF]">
-                      <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#777777] mb-2.5">
-                        Core Candidate Criteria
-                      </h4>
-                      <div className="space-y-1.5">
-                        {cat.keyAttributes.map((attr, aIdx) => (
-                          <div key={aIdx} className="flex items-start gap-2 text-xs text-[#555555]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#F36B21] shrink-0 mt-1.5"></span>
-                            <span>{attr}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
                   </div>
 
                   {/* Action Row */}
